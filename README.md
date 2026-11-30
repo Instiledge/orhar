@@ -124,7 +124,7 @@ To keep the GitHub repository and GitHub Pages site lightweight and fast:
   ```bash
   ffmpeg -y -i input.mp3 -c:a aac_at -b:a 40k -ar 32000 -ac 2 -movflags +faststart output.m4a
   ```
-- **Images**: Always use optimized **WebP** instead of raw PNG/JPG.
+- **Images (`WebP`)**: **HIGHLY recommended** for all screenshots, banners, and illustrations instead of raw PNG/JPG (drastically reduces page weight and repo size).
 - **Videos**: Host new trailers and long videos on **YouTube (`@orharapp`)** rather than adding heavy `.mp4` files to the repository.
 
 ---

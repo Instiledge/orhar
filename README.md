@@ -117,6 +117,16 @@ Before pushing any changes, run the validation test suite (550+ assertions):
 node scripts/check-site.mjs
 ```
 
+### 4. Audio & Media Optimization (HIGHLY Recommended)
+
+To keep the GitHub repository and GitHub Pages site lightweight and fast:
+- **Audio (`Profile B — AAC-LC .m4a`)**: **HIGHLY recommended** for all ambient tracks, meditations, and long-form audio instead of `.mp3` (reduces file size by ~60% with clean mobile/web playback).
+  ```bash
+  ffmpeg -y -i input.mp3 -c:a aac_at -b:a 40k -ar 32000 -ac 2 -movflags +faststart output.m4a
+  ```
+- **Images**: Always use optimized **WebP** instead of raw PNG/JPG.
+- **Videos**: Host new trailers and long videos on **YouTube (`@orharapp`)** rather than adding heavy `.mp4` files to the repository.
+
 ---
 
 ## 📁 Repository Structure

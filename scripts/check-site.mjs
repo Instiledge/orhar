@@ -33,8 +33,8 @@ for (const code of languages) {
   assert(appdemo.includes('VideoObject'), `${code}/appdemo.html: VideoObject schema missing`);
   assert(appdemo.includes('BreadcrumbList'), `${code}/appdemo.html: BreadcrumbList schema missing`);
   assert(appdemo.includes('google-play-app'), `${code}/appdemo.html: google-play-app meta missing`);
-  assert(appdemo.includes('/assets/audio/garden_of_god_ambient.mp3'), `${code}/appdemo.html: Garden of God audio missing`);
-  assert(appdemo.includes('/assets/audio/piano_sacre_ambient.mp3'), `${code}/appdemo.html: Piano Sacre audio missing`);
+  assert(appdemo.includes('/assets/audio/garden_of_god_ambient.m4a'), `${code}/appdemo.html: Garden of God audio missing`);
+  assert(appdemo.includes('/assets/audio/piano_sacre_ambient.m4a'), `${code}/appdemo.html: Piano Sacre audio missing`);
   assert(!appdemo.includes('/assets/audio/evening_prayer_ambient.mp3'), `${code}/appdemo.html: legacy short loop retained`);
   assert(!appdemo.includes('/assets/audio/romantic_piano_masterpiece.mp3'), `${code}/appdemo.html: legacy piano demo retained`);
   assert((appdemo.match(/class="soundscape-app-usage reveal"/g)||[]).length===1, `${code}/appdemo.html: shared intensity notice must appear exactly once`);
@@ -94,8 +94,8 @@ assert(rootIndex.includes('google-play-app'), 'root index.html: google-play-app 
 const sitemap = readFileSync(resolve(root,'sitemap.xml'),'utf8');
 assert(sitemap.includes('/appdemo'), 'sitemap.xml: appdemo missing');
 assert(!sitemap.includes('.html'), 'sitemap.xml: redirecting .html URL retained');
-assert(existsSync(resolve(root,'assets/audio/garden_of_god_ambient.mp3')), 'Garden of God audio file missing');
-assert(existsSync(resolve(root,'assets/audio/piano_sacre_ambient.mp3')), 'Piano Sacre audio file missing');
+assert(existsSync(resolve(root,'assets/audio/garden_of_god_ambient.m4a')), 'Garden of God audio file missing');
+assert(existsSync(resolve(root,'assets/audio/piano_sacre_ambient.m4a')), 'Piano Sacre audio file missing');
 assert(serviceWorker.includes("orhar-cache-v34"), 'Service worker cache version is stale');
 assert(sharedScript.includes("/service-worker.js?v=34"), 'Service worker URL must match the v34 release cache');
 assert(sharedScript.includes("updateViaCache: 'none'"), 'Service worker update must bypass HTTP cache');

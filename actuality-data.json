@@ -1,0 +1,170 @@
+{
+  "version": "1.3.1",
+  "lastUpdated": "2026-09-30",
+  "updates": [
+    {
+      "id": "update-004",
+      "date": "2026-09-30",
+      "translations": {
+        "en": {
+          "badge": "🎵 Ambient & Masterpieces",
+          "title": "Ambient Soundscapes & Original Masterpieces",
+          "content": "Deepen your prayer and meditation: ORHAR now introduces contemplative ambient soundscapes and original “Masterpieces” — 100% ORHAR-created musical compositions designed specifically for quiet reflection and scripture immersion."
+        },
+        "fr": {
+          "badge": "🎵 Ambiances & Masterpieces",
+          "title": "Sons d’ambiance et Masterpieces originaux",
+          "content": "Enrichissez votre prière et votre méditation : ORHAR intègre désormais des ambiances sonores contemplatives ainsi que des « Masterpieces », des compositions musicales originales créées à 100 % par ORHAR pour accompagner vos temps de recueillement."
+        },
+        "de": {
+          "badge": "🎵 Klangwelten & Masterpieces",
+          "title": "Klanglandschaften & originale Masterpieces",
+          "content": "Vertiefen Sie Ihr Gebet und Ihre Meditation: ORHAR bietet ab sofort kontemplative Klangwelten und originale „Masterpieces“ — zu 100 % von ORHAR komponierte Musikstücke, die Ihre Stillezeiten und Schriftlesungen begleiten."
+        },
+        "es": {
+          "badge": "🎵 Ambientes y Masterpieces",
+          "title": "Paisajes sonoros y Masterpieces originales",
+          "content": "Enriquece tu oración y meditación: ORHAR integra ahora paisajes sonoros contemplativos y «Masterpieces», composiciones musicales originales 100 % creadas por ORHAR para acompañar tus momentos de recogimiento."
+        },
+        "it": {
+          "badge": "🎵 Ambienti & Masterpieces",
+          "title": "Paesaggi sonori e Masterpieces originali",
+          "content": "Arricchisci la tua preghiera e meditazione: ORHAR include ora paesaggi sonori contemplativi e «Masterpieces», composizioni musicali originali create al 100% da ORHAR per accompagnare i tuoi momenti di raccoglimento."
+        },
+        "pt": {
+          "badge": "🎵 Ambientes e Masterpieces",
+          "title": "Paisagens sonoras e Masterpieces originais",
+          "content": "Enriqueça sua oração e meditação: o ORHAR agora traz paisagens sonoras contemplativas e «Masterpieces», composições musicais originais 100% criadas pelo ORHAR para acompanhar seus momentos de oração e leitura."
+        },
+        "pl": {
+          "badge": "🎵 Tło i Masterpieces",
+          "title": "Pejzaże dźwiękowe i oryginalne Masterpieces",
+          "content": "Wzbogać swoją modlitwę i medytację: ORHAR wprowadza kontemplacyjne pejzaże dźwiękowe oraz „Masterpieces” — oryginalne kompozycje muzyczne stworzone w 100% przez ORHAR, towarzyszące wyciszeniu i lekturze Pisma."
+        }
+      }
+    },
+    {
+      "id": "update-003",
+      "date": "2026-09-27",
+      "translations": {
+        "en": {
+          "badge": "⛰️ ORHAR 1.3",
+          "title": "A More Complete Daily Companion",
+          "content": "ORHAR now brings together a refreshed daily home, offline Bible reading, ParoBible and the Catechism, flexible reading plans, SianAQuiz progression, notes, bookmarks, spiritual books, prayers, natural voices and contemplative soundscapes."
+        },
+        "fr": {
+          "badge": "⛰️ ORHAR 1.3",
+          "title": "Un compagnon quotidien plus complet",
+          "content": "ORHAR réunit désormais un accueil quotidien renouvelé, la Bible hors ligne, ParoBible et le Catéchisme, des plans de lecture flexibles, la progression SianAQuiz, les notes, les signets, les livres spirituels, les prières, les voix naturelles et des ambiances contemplatives."
+        },
+        "de": {
+          "badge": "⛰️ ORHAR 1.3",
+          "title": "Ein umfassenderer täglicher Begleiter",
+          "content": "ORHAR vereint jetzt eine erneuerte tägliche Startseite, Offline-Bibellektüre, ParoBible und den Katechismus, flexible Lesepläne, SianAQuiz-Fortschritt, Notizen, Lesezeichen, geistliche Bücher, Gebete, natürliche Stimmen und kontemplative Klangwelten."
+        },
+        "es": {
+          "badge": "⛰️ ORHAR 1.3",
+          "title": "Un compañero diario más completo",
+          "content": "ORHAR reúne ahora un inicio diario renovado, lectura bíblica sin conexión, ParoBible y el Catecismo, planes de lectura flexibles, progreso en SianAQuiz, notas, marcadores, libros espirituales, oraciones, voces naturales y ambientes contemplativos."
+        },
+        "it": {
+          "badge": "⛰️ ORHAR 1.3",
+          "title": "Un compagno quotidiano più completo",
+          "content": "ORHAR riunisce ora una schermata quotidiana rinnovata, lettura biblica offline, ParoBible e il Catechismo, piani di lettura flessibili, progressi SianAQuiz, note, segnalibri, libri spirituali, preghiere, voci naturali e paesaggi sonori contemplativi."
+        },
+        "pt": {
+          "badge": "⛰️ ORHAR 1.3",
+          "title": "Um companheiro diário mais completo",
+          "content": "ORHAR reúne agora uma página diária renovada, leitura bíblica offline, ParoBible e o Catecismo, planos de leitura flexíveis, progresso no SianAQuiz, notas, marcadores, livros espirituais, orações, vozes naturais e ambientes contemplativos."
+        },
+        "pl": {
+          "badge": "⛰️ ORHAR 1.3",
+          "title": "Pełniejszy codzienny przewodnik",
+          "content": "ORHAR łączy teraz odświeżony ekran dnia, Biblię offline, ParoBible i Katechizm, elastyczne plany czytania, postępy SianAQuiz, notatki, zakładki, książki duchowe, modlitwy, naturalne głosy i kontemplacyjne pejzaże dźwiękowe."
+        }
+      }
+    },
+    {
+      "id": "update-001",
+      "date": "2025-06-11",
+      "translations": {
+        "en": {
+          "badge": "✨ New Feature",
+          "title": "Natural Voices Available!",
+          "content": "We're excited to announce that ORHAR now supports natural-sounding AI voices for Bible reading and prayer. Upgrade to Premium to unlock this immersive experience."
+        },
+        "fr": {
+          "badge": "✨ Nouvelle Fonctionnalité",
+          "title": "Voix Naturelles Disponibles !",
+          "content": "Nous sommes ravis d'annoncer qu'ORHAR prend désormais en charge des voix IA naturelles pour la lecture de la Bible et la prière. Passez à Premium pour débloquer cette expérience immersive."
+        },
+        "de": {
+          "badge": "✨ Neue Funktion",
+          "title": "Natürliche Stimmen Verfügbar!",
+          "content": "Wir freuen uns, bekannt zu geben, dass ORHAR jetzt natürlich klingende KI-Stimmen für Bibellesungen und Gebete unterstützt. Upgrade auf Premium, um dieses immersive Erlebnis freizuschalten."
+        },
+        "es": {
+          "badge": "✨ Nueva Función",
+          "title": "¡Voces Naturales Disponibles!",
+          "content": "Nos complace anunciar que ORHAR ahora admite voces de IA de sonido natural para la lectura de la Biblia y la oración. Actualiza a Premium para desbloquear esta experiencia inmersiva."
+        },
+        "it": {
+          "badge": "✨ Nuova Funzionalità",
+          "title": "Voci Naturali Disponibili!",
+          "content": "Siamo entusiasti di annunciare che ORHAR ora supporta voci AI dall'aspetto naturale per la lettura della Bibbia e la preghiera. Passa a Premium per sbloccare questa esperienza immersiva."
+        },
+        "pt": {
+          "badge": "✨ Nova Funcionalidade",
+          "title": "Vozes Naturais Disponíveis!",
+          "content": "Estamos animados em anunciar que o ORHAR agora suporta vozes de IA de som natural para leitura da Bíblia e oração. Atualize para Premium para desbloquear esta experiência imersiva."
+        },
+        "pl": {
+          "badge": "✨ Nowa Funkcja",
+          "title": "Naturalne Głosy Dostępne!",
+          "content": "Z przyjemnością ogłaszamy, że ORHAR obsługuje teraz naturalnie brzmiące głosy AI do czytania Biblii i modlitwy. Przejdź na Premium, aby odblokować to wciągające doświadczenie."
+        }
+      }
+    },
+    {
+      "id": "update-002",
+      "date": "2025-06-01",
+      "translations": {
+        "en": {
+          "badge": "📚 Content Update",
+          "title": "New Spiritual Books Added",
+          "content": "Three new spiritual books have been added to our library, including works by Thomas à Kempis and St. John of the Cross."
+        },
+        "fr": {
+          "badge": "📚 Mise à Jour du Contenu",
+          "title": "Nouveaux Livres Spirituels Ajoutés",
+          "content": "Trois nouveaux livres spirituels ont été ajoutés à notre bibliothèque, dont des œuvres de Thomas a Kempis et de saint Jean de la Croix."
+        },
+        "de": {
+          "badge": "📚 Inhaltsaktualisierung",
+          "title": "Neue Spirituelle Bücher Hinzugefügt",
+          "content": "Drei neue spirituelle Bücher wurden zu unserer Bibliothek hinzugefügt, darunter Werke von Thomas von Kempen und Johannes vom Kreuz."
+        },
+        "es": {
+          "badge": "📚 Actualización de Contenido",
+          "title": "Nuevos Libros Espirituales Agregados",
+          "content": "Se han agregado tres nuevos libros espirituales a nuestra biblioteca, incluyendo obras de Tomás de Kempis y San Juan de la Cruz."
+        },
+        "it": {
+          "badge": "📚 Aggiornamento dei Contenuti",
+          "title": "Aggiunti Nuovi Libri Spirituali",
+          "content": "Tre nuovi libri spirituali sono stati aggiunti alla nostra libreria, inclusi opere di Tommaso da Kempis e San Giovanni della Croce."
+        },
+        "pt": {
+          "badge": "📚 Atualização de Conteúdo",
+          "title": "Novos Livros Espirituais Adicionados",
+          "content": "Três novos livros espirituais foram adicionados à nossa biblioteca, incluindo obras de Tomás de Kempis e São João da Cruz."
+        },
+        "pl": {
+          "badge": "📚 Aktualizacja Treści",
+          "title": "Dodano Nowe Książki Duchowe",
+          "content": "Do naszej biblioteki dodano trzy nowe książki duchowe, w tym dzieła Tomasza a Kempis i św. Jana od Krzyża."
+        }
+      }
+    }
+  ]
+}

@@ -709,16 +709,16 @@ function shell(code, title, body, pageSlug = 'preview', metaDesc = '') {
         "@type": "AudioObject",
         "name": "ORHAR — Garden of God (Present intensity)",
         "description": "Complete sacred garden soundscape offered free in ORHAR for prayer and Scripture reading.",
-        "contentUrl": "https://orhar.com/assets/audio/garden_of_god_ambient.mp3",
-        "encodingFormat": "audio/mpeg",
+        "contentUrl": "https://orhar.com/assets/audio/garden_of_god_ambient.m4a",
+        "encodingFormat": "audio/mp4",
         "duration": "PT8M45S"
       },
       {
         "@type": "AudioObject",
         "name": "ORHAR — From Night to Dawn (Present intensity)",
         "description": "Complete sacred piano composition offered free in ORHAR for prayer, contemplation and Scripture reading.",
-        "contentUrl": "https://orhar.com/assets/audio/piano_sacre_ambient.mp3",
-        "encodingFormat": "audio/mpeg",
+        "contentUrl": "https://orhar.com/assets/audio/piano_sacre_ambient.m4a",
+        "encodingFormat": "audio/mp4",
         "duration": "PT8M30S"
       }
     );
@@ -850,7 +850,7 @@ export function writeSecondaryPages(root) {
             </div>
             <div class="soundscape-card-player">
               <audio controls preload="metadata" aria-label="${s.loopTitle}">
-                <source src="/assets/audio/garden_of_god_ambient.mp3" type="audio/mpeg">
+                <source src="/assets/audio/garden_of_god_ambient.m4a" type="audio/mp4">
               </audio>
             </div>
           </article>
@@ -870,7 +870,7 @@ export function writeSecondaryPages(root) {
             </div>
             <div class="soundscape-card-player">
               <audio controls preload="metadata" aria-label="${s.masterpieceTitle}">
-                <source src="/assets/audio/piano_sacre_ambient.mp3" type="audio/mpeg">
+                <source src="/assets/audio/piano_sacre_ambient.m4a" type="audio/mp4">
               </audio>
             </div>
           </article>

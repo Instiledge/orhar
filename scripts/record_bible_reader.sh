@@ -393,7 +393,7 @@ record_bible_choreography() {
   wait_for 1.4
 
   # --------------------------------------------------------------------------
-  # 12. LECTURE AUDIO TTS (Voix IA & surlignage synchronisé)
+  # 12. LECTURE AUDIO TTS (voix système & surlignage synchronisé)
   # --------------------------------------------------------------------------
   echo "👉 12. Démarrage de la lecture audio TTS"
   if ! tap_text_any "Écouter" "Listen" "Play" "Audio"; then

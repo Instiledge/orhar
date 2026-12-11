@@ -21,10 +21,10 @@ const locales = {
       ['Learn', 'Turn discovery into lasting knowledge with SianAQuiz.', ['Progressive levels', 'Several game modes', 'Custom quizzes and rankings']]
     ],
     real: ['Inside the app today', 'A home shaped around today', 'Your daily verse, spiritual quotation and liturgical path sit together on a living home screen. Notes, bookmarks and progress remain close at hand.', ['Verse and quotation of the day', 'Liturgical readings in My Path', 'Shareable cards and quick note-taking']],
-    depth: ['Scripture, without friction', 'Read the Bible your way', 'Move between Testaments, Psalms and downloadable versions. Adjust typography, listen aloud and keep meaningful passages with you.', ['Offline-first Bible library', 'System and natural voices', 'Notes, bookmarks and cross-device sync for eligible accounts']],
-    beyond: ['More than a reader', 'Practice, listen and go deeper', 'ORHAR connects structured plans, spiritual books, prayers, soundscapes and an evolving Bible quiz in one coherent experience.', ['Reading-plan library', 'Meditbrary, prayers and spiritual books', 'Natural voices and contemplative soundscapes']],
+    depth: ['Scripture, without friction', 'Read the Bible your way', 'Move between Testaments, Psalms and downloadable versions. Adjust typography, listen aloud and keep meaningful passages with you.', ['Offline-first Bible library', 'System voices', 'Notes, bookmarks and cross-device sync for eligible accounts']],
+    beyond: ['More than a reader', 'Practice, listen and go deeper', 'ORHAR connects structured plans, spiritual books, prayers, soundscapes and an evolving Bible quiz in one coherent experience.', ['Reading-plan library', 'Meditbrary, prayers and spiritual books', 'Contemplative soundscapes']],
     featureTitle: ['Built for a life of faith', 'Rich enough to grow with you, quiet enough to use every day.'],
-    features: [['Daily home', 'Verse, quotation and liturgical readings for the day.'], ['Bible versions', 'Choose the translation and edition that suit your reading.'], ['Bible reading', 'Focused reading, search and offline access.'], ['My Path', 'A daily liturgical path with readings and prayer.'], ['ParoBible', 'Explore Scripture, Catechism and recent passages.'], ['Reading plans', 'Build or download a plan and follow it at your pace.'], ['SianAQuiz', 'Levels, streaks, rankings and custom quizzes.'], ['System voices', 'Listen with the voices available on your device.'], ['Natural voices & sound', 'Premium narration and contemplative soundscapes.'], ['Spiritual books', 'Read a curated library of spiritual works.'], ['Meditbrary', 'Guided meditation and exercises for quiet reflection.'], ['Prayer', 'Return to prayers for different moments and needs.'], ['Personal space', 'Guest mode, profiles, premium and family options.']],
+    features: [['Daily home', 'Verse, quotation and liturgical readings for the day.'], ['Bible versions', 'Choose the translation and edition that suit your reading.'], ['Bible reading', 'Focused reading, search and offline access.'], ['My Path', 'A daily liturgical path with readings and prayer.'], ['ParoBible', 'Explore Scripture, Catechism and recent passages.'], ['Reading plans', 'Build or download a plan and follow it at your pace.'], ['SianAQuiz', 'Levels, streaks, rankings and custom quizzes.'], ['System voices', 'Listen with the voices available on your device.'], ['Soundscapes', 'Original contemplative soundscapes for prayer and reading.'], ['Spiritual books', 'Read a curated library of spiritual works.'], ['Meditbrary', 'Guided meditation and exercises for quiet reflection.'], ['Prayer', 'Return to prayers for different moments and needs.'], ['Personal space', 'Guest mode, profiles, premium and family options.']],
     theme: ['A space that feels like yours', 'Choose light or dark mode, tune text for comfort and select from nine color worlds drawn directly from ORHAR.', 'Default'],
     release: ['Current app', '1.3', 'The website now reflects the real ORHAR experience.', 'This update is grounded in the current application: its five main spaces, daily content, spiritual library, voice experience and account options.', ['Explore the gallery', 'Read the latest news']],
     footer: 'The Mountain of Light — Scripture, prayer and growth in one place.', legal: ['Privacy', 'Terms', 'Licenses', 'Contact', 'App preview', 'GitHub'], copyright: 'All rights reserved.'
@@ -43,10 +43,10 @@ const locales = {
       ['Apprendre', 'Transformez la découverte en connaissance durable avec SianAQuiz.', ['Niveaux progressifs', 'Plusieurs modes de jeu', 'Quiz personnalisés et classements']]
     ],
     real: ['Dans l’app aujourd’hui', 'Un accueil construit autour du jour présent', 'Le verset, la pensée spirituelle et le parcours liturgique du jour se rejoignent sur un accueil vivant. Notes, signets et progression restent à portée de main.', ['Verset et pensée du jour', 'Lectures liturgiques dans Mon Chemin', 'Cartes à partager et prise de notes rapide']],
-    depth: ['L’Écriture, sans friction', 'Lisez la Bible à votre manière', 'Passez des Testaments aux Psaumes et aux versions téléchargeables. Adaptez la typographie, écoutez le texte et gardez les passages importants.', ['Bibliothèque biblique hors ligne', 'Voix système et voix naturelles', 'Notes, signets et synchronisation pour les comptes éligibles']],
-    beyond: ['Bien plus qu’un lecteur', 'Pratiquez, écoutez et allez plus loin', 'ORHAR relie plans structurés, livres spirituels, prières, paysages sonores et quiz biblique évolutif dans une seule expérience.', ['Bibliothèque de plans', 'Meditbrary, prières et livres spirituels', 'Voix naturelles et ambiances contemplatives']],
+    depth: ['L’Écriture, sans friction', 'Lisez la Bible à votre manière', 'Passez des Testaments aux Psaumes et aux versions téléchargeables. Adaptez la typographie, écoutez le texte et gardez les passages importants.', ['Bibliothèque biblique hors ligne', 'Voix du système', 'Notes, signets et synchronisation pour les comptes éligibles']],
+    beyond: ['Bien plus qu’un lecteur', 'Pratiquez, écoutez et allez plus loin', 'ORHAR relie plans structurés, livres spirituels, prières, paysages sonores et quiz biblique évolutif dans une seule expérience.', ['Bibliothèque de plans', 'Meditbrary, prières et livres spirituels', 'Ambiances sonores contemplatives']],
     featureTitle: ['Pensée pour une vie de foi', 'Assez riche pour grandir avec vous, assez paisible pour vous accompagner chaque jour.'],
-    features: [['Accueil quotidien', 'Verset, pensée et lectures liturgiques du jour.'], ['Choix des Bibles', 'Sélectionnez la traduction et l’édition adaptées à votre lecture.'], ['Lecture biblique', 'Lecture attentive, recherche et accès hors ligne.'], ['Mon Chemin', 'Un parcours liturgique quotidien avec lectures et prière.'], ['ParoBible', 'Explorez l’Écriture, le Catéchisme et les passages récents.'], ['Plans de lecture', 'Créez ou téléchargez un plan et avancez à votre rythme.'], ['SianAQuiz', 'Niveaux, séries, classements et quiz personnalisés.'], ['Voix du système', 'Écoutez avec les voix disponibles sur votre appareil.'], ['Voix naturelles et ambiance', 'Narration Premium et paysages sonores contemplatifs.'], ['Livres spirituels', 'Découvrez une bibliothèque de lectures spirituelles.'], ['Meditbrary', 'Méditations guidées et exercices pour se recueillir.'], ['Prières', 'Retrouvez des prières pour différents moments et besoins.'], ['Espace personnel', 'Mode invité, profil, Premium et options Famille.']],
+    features: [['Accueil quotidien', 'Verset, pensée et lectures liturgiques du jour.'], ['Choix des Bibles', 'Sélectionnez la traduction et l’édition adaptées à votre lecture.'], ['Lecture biblique', 'Lecture attentive, recherche et accès hors ligne.'], ['Mon Chemin', 'Un parcours liturgique quotidien avec lectures et prière.'], ['ParoBible', 'Explorez l’Écriture, le Catéchisme et les passages récents.'], ['Plans de lecture', 'Créez ou téléchargez un plan et avancez à votre rythme.'], ['SianAQuiz', 'Niveaux, séries, classements et quiz personnalisés.'], ['Voix du système', 'Écoutez avec les voix disponibles sur votre appareil.'], ['Ambiances sonores', 'Paysages sonores contemplatifs originaux pour la prière et la lecture.'], ['Livres spirituels', 'Découvrez une bibliothèque de lectures spirituelles.'], ['Meditbrary', 'Méditations guidées et exercices pour se recueillir.'], ['Prières', 'Retrouvez des prières pour différents moments et besoins.'], ['Espace personnel', 'Mode invité, profil, Premium et options Famille.']],
     theme: ['Un espace qui vous ressemble', 'Choisissez le mode clair ou sombre, adaptez la lecture et sélectionnez l’un des neuf univers colorés issus directement d’ORHAR.', 'Défaut'],
     release: ['App actuelle', '1.3', 'Le site reflète désormais l’expérience ORHAR réelle.', 'Cette mise à jour s’appuie sur l’application actuelle : ses cinq espaces, ses contenus quotidiens, sa bibliothèque spirituelle, ses voix et ses options de compte.', ['Explorer la galerie', 'Lire l’actualité']],
     footer: 'La Montagne de Lumière — Écriture, prière et cheminement en un seul lieu.', legal: ['Confidentialité', 'Conditions', 'Licences', 'Contact', 'Aperçu de l’app', 'GitHub'], copyright: 'Tous droits réservés.'
@@ -56,11 +56,11 @@ const locales = {
 Object.assign(locales, overrides);
 
 const additionalModuleFeatures = {
-  es:[['Inicio diario','Versículo, reflexión y lecturas litúrgicas.'],['Versiones de la Biblia','Elige la traducción y edición para cada lectura.'],['Lectura bíblica','Lee, busca y accede sin conexión.'],['Mi Camino','Camino litúrgico diario con lecturas y oración.'],['ParoBible','Escritura, Catecismo e historial de lecturas.'],['Planes de lectura','Crea o descarga un plan a tu ritmo.'],['SianAQuiz','Niveles, rachas, clasificaciones y quizzes.'],['Voces del sistema','Escucha con las voces disponibles en tu dispositivo.'],['Voces naturales y sonido','Narración Premium y ambientes contemplativos.'],['Libros espirituales','Una biblioteca de lecturas para profundizar.'],['Meditbrary','Meditaciones guiadas y ejercicios espirituales.'],['Oración','Oraciones para distintos momentos y necesidades.'],['Espacio personal','Perfil, Premium y opciones familiares.']],
-  de:[['Tagesübersicht','Vers, Impuls und liturgische Lesungen.'],['Bibelausgaben','Wähle Übersetzung und Ausgabe für deine Lektüre.'],['Bibellektüre','Lesen, suchen und offline verfügbar.'],['Mein Weg','Täglicher liturgischer Weg mit Lesungen und Gebet.'],['ParoBible','Schrift, Katechismus und zuletzt gelesene Stellen.'],['Lesepläne','Erstelle oder lade einen Plan in deinem Tempo.'],['SianAQuiz','Stufen, Serien, Ranglisten und eigene Quiz.'],['Systemstimmen','Höre mit den Stimmen deines Geräts.'],['Natürliche Stimmen & Klang','Premium-Erzählstimmen und meditative Klangwelten.'],['Geistliche Bücher','Eine Bibliothek geistlicher Lektüre.'],['Meditbrary','Geführte Meditationen und geistliche Übungen.'],['Gebet','Gebete für verschiedene Momente und Anliegen.'],['Persönlicher Bereich','Profil, Premium und Familienoptionen.']],
-  it:[['Inizio quotidiano','Versetto, pensiero e letture liturgiche.'],['Versioni della Bibbia','Scegli la traduzione e l’edizione per la lettura.'],['Lettura biblica','Leggi, cerca e accedi offline.'],['Il mio cammino','Percorso liturgico quotidiano con letture e preghiera.'],['ParoBible','Scrittura, Catechismo e letture recenti.'],['Piani di lettura','Crea o scarica un piano al tuo ritmo.'],['SianAQuiz','Livelli, serie, classifiche e quiz.'],['Voci di sistema','Ascolta con le voci disponibili sul dispositivo.'],['Voci naturali e suoni','Voci Premium e paesaggi sonori contemplativi.'],['Libri spirituali','Una biblioteca di letture per approfondire.'],['Meditbrary','Meditazioni guidate ed esercizi spirituali.'],['Preghiere','Preghiere per diversi momenti e necessità.'],['Spazio personale','Profilo, Premium e opzioni Famiglia.']],
-  pt:[['Início diário','Versículo, reflexão e leituras litúrgicas.'],['Versões da Bíblia','Escolha a tradução e edição para sua leitura.'],['Leitura bíblica','Leia, pesquise e acesse offline.'],['Meu Caminho','Caminho litúrgico diário com leituras e oração.'],['ParoBible','Escritura, Catecismo e leituras recentes.'],['Planos de leitura','Crie ou baixe um plano no seu ritmo.'],['SianAQuiz','Níveis, sequências, classificações e quizzes.'],['Vozes do sistema','Ouça com as vozes disponíveis no dispositivo.'],['Vozes naturais e sons','Narração Premium e ambientes contemplativos.'],['Livros espirituais','Uma biblioteca de leituras para aprofundar.'],['Meditbrary','Meditações guiadas e exercícios espirituais.'],['Orações','Orações para diferentes momentos e necessidades.'],['Espaço pessoal','Perfil, Premium e opções Família.']],
-  pl:[['Ekran dnia','Werset, myśl i czytania liturgiczne.'],['Przekłady Biblii','Wybierz przekład i wydanie do swojej lektury.'],['Lektura Biblii','Czytaj, wyszukuj i korzystaj offline.'],['Moja Droga','Codzienna ścieżka liturgiczna z czytaniami i modlitwą.'],['ParoBible','Pismo, Katechizm i ostatnio czytane fragmenty.'],['Plany czytania','Utwórz lub pobierz plan we własnym tempie.'],['SianAQuiz','Poziomy, serie, rankingi i własne quizy.'],['Głosy systemowe','Słuchaj głosów dostępnych na urządzeniu.'],['Głosy naturalne i dźwięki','Narracja Premium i kontemplacyjne pejzaże dźwiękowe.'],['Książki duchowe','Biblioteka lektur pogłębiających wiarę.'],['Meditbrary','Prowadzone medytacje i ćwiczenia duchowe.'],['Modlitwa','Modlitwy na różne chwile i potrzeby.'],['Przestrzeń osobista','Profil, Premium i opcje rodzinne.']]
+  es:[['Inicio diario','Versículo, reflexión y lecturas litúrgicas.'],['Versiones de la Biblia','Elige la traducción y edición para cada lectura.'],['Lectura bíblica','Lee, busca y accede sin conexión.'],['Mi Camino','Camino litúrgico diario con lecturas y oración.'],['ParoBible','Escritura, Catecismo e historial de lecturas.'],['Planes de lectura','Crea o descarga un plan a tu ritmo.'],['SianAQuiz','Niveles, rachas, clasificaciones y quizzes.'],['Voces del sistema','Escucha con las voces disponibles en tu dispositivo.'],['Paisajes sonoros','Ambientes sonoros contemplativos originales para la oración y la lectura.'],['Libros espirituales','Una biblioteca de lecturas para profundizar.'],['Meditbrary','Meditaciones guiadas y ejercicios espirituales.'],['Oración','Oraciones para distintos momentos y necesidades.'],['Espacio personal','Perfil, Premium y opciones familiares.']],
+  de:[['Tagesübersicht','Vers, Impuls und liturgische Lesungen.'],['Bibelausgaben','Wähle Übersetzung und Ausgabe für deine Lektüre.'],['Bibellektüre','Lesen, suchen und offline verfügbar.'],['Mein Weg','Täglicher liturgischer Weg mit Lesungen und Gebet.'],['ParoBible','Schrift, Katechismus und zuletzt gelesene Stellen.'],['Lesepläne','Erstelle oder lade einen Plan in deinem Tempo.'],['SianAQuiz','Stufen, Serien, Ranglisten und eigene Quiz.'],['Systemstimmen','Höre mit den Stimmen deines Geräts.'],['Klanglandschaften','Meditative Original-Klangwelten für Gebet und Lesung.'],['Geistliche Bücher','Eine Bibliothek geistlicher Lektüre.'],['Meditbrary','Geführte Meditationen und geistliche Übungen.'],['Gebet','Gebete für verschiedene Momente und Anliegen.'],['Persönlicher Bereich','Profil, Premium und Familienoptionen.']],
+  it:[['Inizio quotidiano','Versetto, pensiero e letture liturgiche.'],['Versioni della Bibbia','Scegli la traduzione e l’edizione per la lettura.'],['Lettura biblica','Leggi, cerca e accedi offline.'],['Il mio cammino','Percorso liturgico quotidiano con letture e preghiera.'],['ParoBible','Scrittura, Catechismo e letture recenti.'],['Piani di lettura','Crea o scarica un piano al tuo ritmo.'],['SianAQuiz','Livelli, serie, classifiche e quiz.'],['Voci di sistema','Ascolta con le voci disponibili sul dispositivo.'],['Paesaggi sonori','Paesaggi sonori contemplativi originali per la preghiera e la lettura.'],['Libri spirituali','Una biblioteca di letture per approfondire.'],['Meditbrary','Meditazioni guidate ed esercizi spirituali.'],['Preghiere','Preghiere per diversi momenti e necessità.'],['Spazio personale','Profilo, Premium e opzioni Famiglia.']],
+  pt:[['Início diário','Versículo, reflexão e leituras litúrgicas.'],['Versões da Bíblia','Escolha a tradução e edição para sua leitura.'],['Leitura bíblica','Leia, pesquise e acesse offline.'],['Meu Caminho','Caminho litúrgico diário com leituras e oração.'],['ParoBible','Escritura, Catecismo e leituras recentes.'],['Planos de leitura','Crie ou baixe um plano no seu ritmo.'],['SianAQuiz','Níveis, sequências, classificações e quizzes.'],['Vozes do sistema','Ouça com as vozes disponíveis no dispositivo.'],['Paisagens sonoras','Ambientes sonoros contemplativos originais para a oração e a leitura.'],['Livros espirituais','Uma biblioteca de leituras para aprofundar.'],['Meditbrary','Meditações guiadas e exercícios espirituais.'],['Orações','Orações para diferentes momentos e necessidades.'],['Espaço pessoal','Perfil, Premium e opções Família.']],
+  pl:[['Ekran dnia','Werset, myśl i czytania liturgiczne.'],['Przekłady Biblii','Wybierz przekład i wydanie do swojej lektury.'],['Lektura Biblii','Czytaj, wyszukuj i korzystaj offline.'],['Moja Droga','Codzienna ścieżka liturgiczna z czytaniami i modlitwą.'],['ParoBible','Pismo, Katechizm i ostatnio czytane fragmenty.'],['Plany czytania','Utwórz lub pobierz plan we własnym tempie.'],['SianAQuiz','Poziomy, serie, rankingi i własne quizy.'],['Głosy systemowe','Słuchaj głosów dostępnych na urządzeniu.'],['Klimaty dźwiękowe','Oryginalne kontemplacyjne pejzaże dźwiękowe do modlitwy i lektury.'],['Książki duchowe','Biblioteka lektur pogłębiających wiarę.'],['Meditbrary','Prowadzone medytacje i ćwiczenia duchowe.'],['Modlitwa','Modlitwy na różne chwile i potrzeby.'],['Przestrzeń osobista','Profil, Premium i opcje rodzinne.']]
 };
 for (const [code, features] of Object.entries(additionalModuleFeatures)) locales[code].features = features;
 
@@ -350,8 +350,8 @@ export const faqData = {
         a: '« Mon Chemin » est un parcours spirituel quotidien structuré : il réunit les lectures liturgiques du jour, une pensée méditative et des prières thématiques pour nourrir votre vie de foi.'
       },
       {
-        q: 'Comment fonctionnent les voix naturelles et les ambiances sonores ?',
-        a: 'ORHAR combine des voix de narration fluides et respectueuses pour la lecture des chapitres avec des paysages sonores contemplatifs originaux (pluie douce, sanctuaire, piano acoustique) créés pour favoriser la prière.'
+        q: 'Comment fonctionnent la lecture à voix haute et les ambiances sonores ?',
+        a: 'ORHAR lit les Écritures avec les voix installées sur votre appareil et propose des paysages sonores contemplatifs originaux (pluie douce, sanctuaire, piano acoustique) créés pour favoriser la prière.'
       },
       {
         q: 'Mes notes personnelles et données spirituelles sont-elles sécurisées ?',
@@ -384,8 +384,8 @@ export const faqData = {
         a: '“My Path” is a structured daily spiritual journey: it brings together today’s liturgical readings, a contemplative reflection, and dedicated prayers for every moment of your day.'
       },
       {
-        q: 'How do natural voice narration and soundscapes work?',
-        a: 'ORHAR pairs fluent, reverent voice narration for Scripture chapters with original contemplative soundscapes (gentle rain, serene sanctuary, acoustic piano) designed to foster prayer.'
+        q: 'How do soundscapes and Scripture reading aloud work?',
+        a: 'ORHAR reads Scripture aloud with the voices installed on your device and offers original contemplative soundscapes (gentle rain, serene sanctuary, acoustic piano) designed to foster prayer.'
       },
       {
         q: 'Are my personal notes and data secure and private?',
@@ -418,8 +418,8 @@ export const faqData = {
         a: '«Mi Sendero» es un camino espiritual diario guiado que reúne las lecturas litúrgicas del día, una reflexión meditativa y oraciones temáticas para acompañar tu fe.'
       },
       {
-        q: '¿Cómo funcionan las voces naturales y los paisajes sonoros?',
-        a: 'ORHAR combina narración fluida y respetuosa para cada capítulo bíblico con paisajes sonoros y composiciones de piano originales para la oración.'
+        q: '¿Cómo funcionan la lectura en voz alta y los paisajes sonoros?',
+        a: 'ORHAR lee las Escrituras con las voces instaladas en tu dispositivo y ofrece paisajes sonoros y composiciones de piano originales para la oración.'
       },
       {
         q: '¿Mis notas personales y datos espirituales están seguros?',
@@ -452,8 +452,8 @@ export const faqData = {
         a: '«Mein Weg» ist ein strukturierter täglicher Glaubensweg: Er vereint die heutigen liturgischen Lesungen, eine besinnliche Meditation und persönliche Gebete.'
       },
       {
-        q: 'Wie funktionieren die natürlichen Vorlesestimmen und Klanglandschaften?',
-        a: 'ORHAR verbindet flüssige, andächtige Stimmen für jedes Bibelkapitel mit beruhigenden Original-Klanglandschaften (Sanfter Regen, Klavier, Heiligtum).'
+        q: 'Wie funktionieren das Vorlesen und die Klanglandschaften?',
+        a: 'ORHAR liest die Schrift mit den auf deinem Gerät installierten Stimmen vor und bietet beruhigende Original-Klanglandschaften (Sanfter Regen, Klavier, Heiligtum) für das Gebet.'
       },
       {
         q: 'Sind meine persönlichen Notizen und Daten sicher und geschützt?',
@@ -486,8 +486,8 @@ export const faqData = {
         a: '«Il Mio Percorso» è un cammino spirituale quotidiano strutturato con letture liturgiche del giorno, meditazioni e preghiere dedicate.'
       },
       {
-        q: 'Come funzionano le voci naturali e i paesaggi sonori?',
-        a: 'ORHAR unisce una narrazione vocale fluida e rispettosa della Scrittura a paesaggi sonori e melodie di pianoforte originali per favorire la preghiera.'
+        q: 'Come funzionano la lettura ad alta voce e i paesaggi sonori?',
+        a: 'ORHAR legge la Scrittura con le voci installate sul tuo dispositivo e offre paesaggi sonori e melodie di pianoforte originali per favorire la preghiera.'
       },
       {
         q: 'Le mie note personali e i miei dati spirituali sono al sicuro?',
@@ -520,8 +520,8 @@ export const faqData = {
         a: '«Meu Caminho» é uma jornada espiritual diária estruturada com as leituras litúrgicas do dia, reflexões meditativas e orações para fortalecer sua fé.'
       },
       {
-        q: 'Como funcionam as vozes naturais e as paisagens sonoras?',
-        a: 'O ORHAR combina narração bíblica fluida e respeitosa com paisagens sonoras contemplativas originais (chuva suave, piano, santuário) para momentos de oração.'
+        q: 'Como funcionam a leitura em voz alta e as paisagens sonoras?',
+        a: 'O ORHAR lê as Escrituras com as vozes instaladas no seu dispositivo e oferece paisagens sonoras contemplativas originais (chuva suave, piano, santuário) para momentos de oração.'
       },
       {
         q: 'Minhas notas pessoais e dados espirituais estão seguros?',
@@ -554,8 +554,8 @@ export const faqData = {
         a: '«Moja Ścieżka» to codzienna prowadzona droga duchowa łącząca czytania liturgiczne dnia, rozważania biblijne i modlitwy wspierające Twoje życie wiary.'
       },
       {
-        q: 'Jak działają naturalne głosy lektorskie i klimaty dźwiękowe?',
-        a: 'ORHAR łączy płynną i pełną szacunku lekturę rozdziałów biblijnych z oryginalnymi tłami dźwiękowymi i kompozycjami fortepianowymi sprzyjającymi modlitwie.'
+        q: 'Jak działa czytanie na głos i klimaty dźwiękowe?',
+        a: 'ORHAR czyta Pismo głosami zainstalowanymi na urządzeniu i oferuje oryginalne tła dźwiękowe oraz kompozycje fortepianowe sprzyjające modlitwie.'
       },
       {
         q: 'Czy moje notatki i dane duchowe są bezpieczne i poufne?',

@@ -81,9 +81,9 @@ export const demoLabels = {
     videoTitle: 'Aperçu Cinématique de l’App',
     videoSubtitle: 'Une découverte visuelle de l’ascension spirituelle et de l’interface épurée d’ORHAR.',
     audioTitle: 'Expérience Audio & Méditation',
-    audioSubtitle: 'Découvrez la narration par voix naturelle et les ambiances sonores contemplatives.',
+    audioSubtitle: 'Écoutez les Écritures avec la voix de votre appareil et découvrez des ambiances sonores contemplatives.',
     audioCards: [
-      ['fa-microphone-lines', 'Voix Naturelle', 'Une lecture biblique fluide avec intonation respectueuse et claire pour chaque chapitre.'],
+      ['fa-microphone-lines', 'Voix du système', 'Écoutez chaque chapitre lu à voix haute avec les voix installées sur votre appareil, le passage étant surligné au fil de la lecture.'],
       ['fa-mountain-sun', 'Ambiances Sonores', 'Des paysages sonores apaisants (Montagne de lumière, pluie douce, sanctuaire) pour accompagner votre prière.'],
       ['fa-compass', 'Mon Chemin', 'Parcours quotidien guidé, calendrier liturgique et méditations personnalisées.']
     ],
@@ -103,9 +103,9 @@ export const demoLabels = {
     videoTitle: 'Cinematic App Teaser',
     videoSubtitle: 'A visual discovery of the spiritual journey and the serene design of ORHAR.',
     audioTitle: 'Voice & Meditation Experience',
-    audioSubtitle: 'Discover natural voice narration and immersive ambient soundscapes.',
+    audioSubtitle: 'Listen to Scripture with your device’s voice and discover immersive ambient soundscapes.',
     audioCards: [
-      ['fa-microphone-lines', 'Natural Voice', 'Smooth Scripture reading with respectful, clear intonation for every chapter.'],
+      ['fa-microphone-lines', 'System Voice', 'Hear every chapter read aloud with the voices installed on your device, with the passage highlighted as it is read.'],
       ['fa-mountain-sun', 'Ambient Soundscapes', 'Peaceful background atmospheres (Mountain of Light, gentle rain, serene sanctuary) for your prayer time.'],
       ['fa-compass', 'My Path', 'Guided daily track, liturgical calendar, and personalised meditations.']
     ],
@@ -125,9 +125,9 @@ export const demoLabels = {
     videoTitle: 'Teaser Cinemático de la App',
     videoSubtitle: 'Un descubrimiento visual del ascenso espiritual y el diseño sereno de ORHAR.',
     audioTitle: 'Experiencia de Voz y Meditación',
-    audioSubtitle: 'Descubre la narración por voz natural y paisajes sonoros contemplativos.',
+    audioSubtitle: 'Escucha las Escrituras con la voz de tu dispositivo y descubre paisajes sonoros contemplativos.',
     audioCards: [
-      ['fa-microphone-lines', 'Voz Natural', 'Lectura fluida de las Escrituras con entonación clara y respetuosa para cada capítulo.'],
+      ['fa-microphone-lines', 'Voz del sistema', 'Escucha cada capítulo leído en voz alta con las voces instaladas en tu dispositivo, con el pasaje resaltado mientras se lee.'],
       ['fa-mountain-sun', 'Paisajes Sonoros', 'Ambientes de fondo relajantes para acompañar tu momento de oración.'],
       ['fa-compass', 'Mi Sendero', 'Itinerario diario guiado, calendario litúrgico y meditaciones personalizadas.']
     ],
@@ -147,9 +147,9 @@ export const demoLabels = {
     videoTitle: 'Kinoreifer App-Teaser',
     videoSubtitle: 'Eine visuelle Reise durch den geistlichen Aufstieg und das klare Design von ORHAR.',
     audioTitle: 'Stimm- & Meditationserlebnis',
-    audioSubtitle: 'Entdecke natürliche Stimmenlesung und beruhigende Klanglandschaften.',
+    audioSubtitle: 'Höre die Schrift mit der Stimme deines Geräts und entdecke beruhigende Klanglandschaften.',
     audioCards: [
-      ['fa-microphone-lines', 'Natürliche Stimme', 'Flüssiges Vorlesen der Schrift mit respektvoller und klarer Intonation.'],
+      ['fa-microphone-lines', 'Systemstimme', 'Höre jedes Kapitel mit den auf deinem Gerät installierten Stimmen; die Textstelle wird beim Vorlesen hervorgehoben.'],
       ['fa-mountain-sun', 'Klanglandschaften', 'Friedliche Hintergrundklänge für deine persönliche Gebetszeit.'],
       ['fa-compass', 'Mein Weg', 'Geführter Tagespfad, liturgischer Kalender und individuelle Meditationen.']
     ],
@@ -169,9 +169,9 @@ export const demoLabels = {
     videoTitle: 'Teaser Cinematico dell’App',
     videoSubtitle: 'Una scoperta visiva dell’ascesa spirituale e del design essenziale di ORHAR.',
     audioTitle: 'Esperienza Audio & Meditazione',
-    audioSubtitle: 'Scopri la narrazione con voce naturale e paesaggi sonori contemplativi.',
+    audioSubtitle: 'Ascolta la Scrittura con la voce del tuo dispositivo e scopri paesaggi sonori contemplativi.',
     audioCards: [
-      ['fa-microphone-lines', 'Voce Naturale', 'Lettura fluida della Scrittura con intonazione chiara e rispettosa per ogni capitolo.'],
+      ['fa-microphone-lines', 'Voce di sistema', 'Ascolta ogni capitolo letto ad alta voce con le voci installate sul tuo dispositivo, con il brano evidenziato durante la lettura.'],
       ['fa-mountain-sun', 'Paesaggi Sonori', 'Atmosfere di sottofondo rilassanti per accompagnare la tua preghiera.'],
       ['fa-compass', 'Il Mio Percorso', 'Cammino quotidiano guidato, calendario liturgico e meditazioni personalizzate.']
     ],
@@ -191,9 +191,9 @@ export const demoLabels = {
     videoTitle: 'Teaser Cinemático do App',
     videoSubtitle: 'Uma descoberta visual da subida espiritual e do design sereno do ORHAR.',
     audioTitle: 'Experiência de Voz e Meditação',
-    audioSubtitle: 'Descubra a narração por voz natural e paisagens sonoras contemplativas.',
+    audioSubtitle: 'Ouça as Escrituras com a voz do seu dispositivo e descubra paisagens sonoras contemplativas.',
     audioCards: [
-      ['fa-microphone-lines', 'Voz Natural', 'Leitura bíblica fluida com entonação clara e respeitosa para cada capítulo.'],
+      ['fa-microphone-lines', 'Voz do sistema', 'Ouça cada capítulo lido em voz alta com as vozes instaladas no seu dispositivo, com a passagem destacada durante a leitura.'],
       ['fa-mountain-sun', 'Paisagens Sonoras', 'Ambientes sonoros relaxantes para acompanhar seu momento de oração.'],
       ['fa-compass', 'Meu Caminho', 'Caminho diário guiado, calendário litúrgico e meditações personalizadas.']
     ],
@@ -213,9 +213,9 @@ export const demoLabels = {
     videoTitle: 'Filmowa Zapowiedź Aplikacji',
     videoSubtitle: 'Wizualne odkrycie duchowej wspinaczki i harmonijnego projektu ORHAR.',
     audioTitle: 'Głos i Medytacja',
-    audioSubtitle: 'Poznaj naturalne czytanie głosem oraz kojące tła dźwiękowe.',
+    audioSubtitle: 'Słuchaj Pisma głosem swojego urządzenia i poznaj kojące tła dźwiękowe.',
     audioCards: [
-      ['fa-microphone-lines', 'Naturalny Głos', 'Płynna lektura Pisma z szacunkiem i wyraźną intonacją dla każdego rozdziału.'],
+      ['fa-microphone-lines', 'Głos systemowy', 'Słuchaj każdego rozdziału czytanego na głos głosami zainstalowanymi na urządzeniu, z podświetlaniem czytanego fragmentu.'],
       ['fa-mountain-sun', 'Klimaty Dźwiękowe', 'Spokojne tła dźwiękowe do osobistej modlitwy.'],
       ['fa-compass', 'Moja Ścieżka', 'Prowadzona ścieżka codzienna, kalendarz liturgiczny i medytacje.']
     ],
@@ -650,13 +650,13 @@ export function interactiveQuizSection(root, code) {
 }
 
 const descriptions = {
- en:['Daily verse, reflection and quick access to your journey.','Browse books, Testaments and available Bible editions.','Read a chapter and keep meaningful verses close.','Explore Scripture, the Catechism and recent passages.','Follow the readings and prayers of the day.','Build a reading habit with a plan that fits your pace.','Learn through levels and different quiz modes.','Discover books for spiritual reflection.','A dedicated space for guided meditation.','Return to prayers for every moment.','Choose the complimentary welcome voice included with Premium.','Move easily between chapters in a Bible book.'],
- fr:['Verset, pensée du jour et accès rapide à votre parcours.','Parcourez les livres, Testaments et versions bibliques.','Lisez un chapitre et gardez les versets importants.','Explorez l’Écriture, le Catéchisme et les passages récents.','Suivez les lectures et prières du jour.','Construisez une habitude de lecture à votre rythme.','Apprenez avec des niveaux et plusieurs modes de quiz.','Découvrez des livres pour nourrir la réflexion spirituelle.','Un espace dédié à la méditation guidée.','Retrouvez des prières pour chaque moment.','Choisissez la voix de bienvenue offerte avec Premium.','Passez facilement d’un chapitre à l’autre.'],
- es:['Versículo y reflexión del día con acceso rápido a tu camino.','Explora libros, Testamentos y versiones bíblicas.','Lee un capítulo y guarda los versículos importantes.','Descubre la Escritura, el Catecismo y lecturas recientes.','Sigue las lecturas y oraciones del día.','Crea un hábito de lectura a tu ritmo.','Aprende con niveles y distintos modos de juego.','Descubre libros para la reflexión espiritual.','Un espacio dedicado a la meditación guiada.','Encuentra oraciones para cada momento.','Elige la voz de bienvenida incluida con Premium.','Navega fácilmente entre capítulos.'],
- de:['Tagesvers, Impuls und schneller Zugang zu deinem Weg.','Entdecke Bücher, Testamente und Bibelfassungen.','Lies ein Kapitel und bewahre wichtige Verse auf.','Erkunde Schrift, Katechismus und zuletzt gelesene Stellen.','Begleite die Lesungen und Gebete des Tages.','Entwickle eine Lesegewohnheit in deinem Tempo.','Lerne mit Stufen und verschiedenen Quizmodi.','Entdecke Bücher zur geistlichen Vertiefung.','Ein eigener Raum für geführte Meditation.','Finde Gebete für jeden Augenblick.','Wähle die in Premium enthaltene Begrüßungsstimme.','Wechsle einfach zwischen Bibelkapiteln.'],
- it:['Versetto e pensiero del giorno con accesso al tuo cammino.','Esplora libri, Testamenti e versioni della Bibbia.','Leggi un capitolo e conserva i versetti importanti.','Scopri Scrittura, Catechismo e letture recenti.','Segui le letture e le preghiere del giorno.','Crea un’abitudine di lettura al tuo ritmo.','Impara con livelli e diverse modalità di quiz.','Scopri libri per la riflessione spirituale.','Uno spazio dedicato alla meditazione guidata.','Ritrova preghiere per ogni momento.','Scegli la voce di benvenuto inclusa con Premium.','Passa facilmente da un capitolo all’altro.'],
- pt:['Versículo e reflexão do dia com acesso ao seu caminho.','Explore livros, Testamentos e versões da Bíblia.','Leia um capítulo e guarde os versículos importantes.','Descubra a Escritura, o Catecismo e leituras recentes.','Acompanhe as leituras e orações do dia.','Crie o hábito de leitura no seu próprio ritmo.','Aprenda com níveis e diferentes modos de quiz.','Descubra livros para a reflexão espiritual.','Um espaço dedicado à meditação guiada.','Encontre orações para cada momento.','Escolha a voz de boas-vindas incluída no Premium.','Navegue facilmente entre os capítulos.'],
- pl:['Werset i myśl dnia oraz szybki dostęp do twojej drogi.','Przeglądaj księgi, Testamenty i przekłady Biblii.','Czytaj rozdział i zachowuj ważne wersety.','Poznaj Pismo, Katechizm i ostatnio czytane fragmenty.','Podążaj za czytaniami i modlitwami dnia.','Buduj nawyk lektury we własnym tempie.','Ucz się przez poziomy i różne tryby quizu.','Odkrywaj książki do duchowej refleksji.','Osobna przestrzeń do prowadzonej medytacji.','Znajdź modlitwy na każdą chwilę.','Wybierz głos powitalny dostępny w Premium.','Łatwo przechodź między rozdziałami.']
+ en:['Daily verse, reflection and quick access to your journey.','Browse books, Testaments and available Bible editions.','Read a chapter and keep meaningful verses close.','Explore Scripture, the Catechism and recent passages.','Follow the readings and prayers of the day.','Build a reading habit with a plan that fits your pace.','Learn through levels and different quiz modes.','Discover books for spiritual reflection.','A dedicated space for guided meditation.','Return to prayers for every moment.','Listen to the chapter with your device voice.','Move easily between chapters in a Bible book.'],
+ fr:['Verset, pensée du jour et accès rapide à votre parcours.','Parcourez les livres, Testaments et versions bibliques.','Lisez un chapitre et gardez les versets importants.','Explorez l’Écriture, le Catéchisme et les passages récents.','Suivez les lectures et prières du jour.','Construisez une habitude de lecture à votre rythme.','Apprenez avec des niveaux et plusieurs modes de quiz.','Découvrez des livres pour nourrir la réflexion spirituelle.','Un espace dédié à la méditation guidée.','Retrouvez des prières pour chaque moment.','Écoutez le chapitre avec la voix de votre appareil.','Passez facilement d’un chapitre à l’autre.'],
+ es:['Versículo y reflexión del día con acceso rápido a tu camino.','Explora libros, Testamentos y versiones bíblicas.','Lee un capítulo y guarda los versículos importantes.','Descubre la Escritura, el Catecismo y lecturas recientes.','Sigue las lecturas y oraciones del día.','Crea un hábito de lectura a tu ritmo.','Aprende con niveles y distintos modos de juego.','Descubre libros para la reflexión espiritual.','Un espacio dedicado a la meditación guiada.','Encuentra oraciones para cada momento.','Escucha el capítulo con la voz de tu dispositivo.','Navega fácilmente entre capítulos.'],
+ de:['Tagesvers, Impuls und schneller Zugang zu deinem Weg.','Entdecke Bücher, Testamente und Bibelfassungen.','Lies ein Kapitel und bewahre wichtige Verse auf.','Erkunde Schrift, Katechismus und zuletzt gelesene Stellen.','Begleite die Lesungen und Gebete des Tages.','Entwickle eine Lesegewohnheit in deinem Tempo.','Lerne mit Stufen und verschiedenen Quizmodi.','Entdecke Bücher zur geistlichen Vertiefung.','Ein eigener Raum für geführte Meditation.','Finde Gebete für jeden Augenblick.','Höre das Kapitel mit der Stimme deines Geräts.','Wechsle einfach zwischen Bibelkapiteln.'],
+ it:['Versetto e pensiero del giorno con accesso al tuo cammino.','Esplora libri, Testamenti e versioni della Bibbia.','Leggi un capitolo e conserva i versetti importanti.','Scopri Scrittura, Catechismo e letture recenti.','Segui le letture e le preghiere del giorno.','Crea un’abitudine di lettura al tuo ritmo.','Impara con livelli e diverse modalità di quiz.','Scopri libri per la riflessione spirituale.','Uno spazio dedicato alla meditazione guidata.','Ritrova preghiere per ogni momento.','Ascolta il capitolo con la voce del tuo dispositivo.','Passa facilmente da un capitolo all’altro.'],
+ pt:['Versículo e reflexão do dia com acesso ao seu caminho.','Explore livros, Testamentos e versões da Bíblia.','Leia um capítulo e guarde os versículos importantes.','Descubra a Escritura, o Catecismo e leituras recentes.','Acompanhe as leituras e orações do dia.','Crie o hábito de leitura no seu próprio ritmo.','Aprenda com níveis e diferentes modos de quiz.','Descubra livros para a reflexão espiritual.','Um espaço dedicado à meditação guiada.','Encontre orações para cada momento.','Ouça o capítulo com a voz do seu dispositivo.','Navegue facilmente entre os capítulos.'],
+ pl:['Werset i myśl dnia oraz szybki dostęp do twojej drogi.','Przeglądaj księgi, Testamenty i przekłady Biblii.','Czytaj rozdział i zachowuj ważne wersety.','Poznaj Pismo, Katechizm i ostatnio czytane fragmenty.','Podążaj za czytaniami i modlitwami dnia.','Buduj nawyk lektury we własnym tempie.','Ucz się przez poziomy i różne tryby quizu.','Odkrywaj książki do duchowej refleksji.','Osobna przestrzeń do prowadzonej medytacji.','Znajdź modlitwy na każdą chwilę.','Posłuchaj rozdziału głosem swojego urządzenia.','Łatwo przechodź między rozdziałami.']
 };
 
 const pageCss = `<style>.gallery-hero{padding:105px 0 78px;color:#fff;background:radial-gradient(circle at 84% 24%,rgba(213,183,125,.2),transparent 30%),linear-gradient(135deg,rgba(7,17,30,.94),rgba(29,57,91,.88)),var(--orhar-bg-art);background-size:auto,auto,min(880px,90vw);background-position:center,center,right -120px center;background-repeat:no-repeat}.gallery-hero h1{max-width:850px;margin:0;font:600 clamp(3.5rem,8vw,7rem)/.97 var(--display)}.gallery-hero p{max-width:700px;color:rgba(255,255,255,.75);font-size:1.08rem}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.shot{margin:0;padding:13px 13px 24px;border:1px solid var(--line);border-radius:30px;background:#fff;box-shadow:0 18px 45px rgba(19,38,61,.09)}.shot img{display:block;width:100%;height:auto;aspect-ratio:9/20;object-fit:contain;border-radius:20px;background:var(--paper-deep)}.shot figcaption{padding:20px 8px 0}.shot h2{margin:0;font:600 1.8rem/1 var(--display)}.shot p{margin:9px 0 0;color:var(--ink-soft);font-size:.87rem}.gallery-cta{margin-top:55px;text-align:center}.download{min-height:calc(100vh - 78px);display:grid;place-items:center;padding:70px 20px;color:#fff;background:radial-gradient(circle at 70% 25%,rgba(213,183,125,.22),transparent 30%),linear-gradient(145deg,rgba(7,17,30,.94),rgba(29,57,91,.88)),var(--orhar-bg-art);background-size:auto,auto,min(900px,94vw);background-position:center,center,right -110px center;background-repeat:no-repeat}.download-card{width:min(920px,100%);display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:55px;padding:55px;border:1px solid rgba(255,255,255,.14);border-radius:36px;background:rgba(255,255,255,.07);backdrop-filter:blur(18px);box-shadow:0 35px 90px rgba(0,0,0,.3)}.download-phone{display:block;width:min(280px,100%);height:auto;object-fit:contain;margin:auto;border:7px solid #fff;border-radius:35px;box-shadow:0 24px 65px rgba(0,0,0,.35)}.download-copy h1{margin:0;font:600 clamp(3.4rem,7vw,6rem)/.94 var(--display)}.download-copy p{color:rgba(255,255,255,.7)}.download-copy .hero-actions{margin-top:28px}.download-note{margin-top:20px;font-size:.8rem;color:rgba(255,255,255,.52)}html[data-theme=dark] .shot{background:#121d2d;border-color:var(--line);box-shadow:0 18px 45px rgba(0,0,0,.28)}html[data-theme=dark] .shot h2{color:#f6efe4}html[data-theme=dark] .download-card{background:rgba(18,29,45,.72);border-color:rgba(255,255,255,.16)}@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.download-card{grid-template-columns:1fr;padding:30px}.download-phone{width:210px}.gallery-hero,.download{background-position:center,center,right -240px center}}@media(max-width:580px){.gallery{grid-template-columns:1fr}.gallery-hero{padding:70px 0}}@media(max-width:480px){.gallery-hero h1,.download-copy h1{font-size:clamp(2.2rem,8.5vw,3.4rem)}.download-card{padding:24px 18px;border-radius:24px}.download-phone{width:min(185px,65vw)}.download-copy .hero-actions{flex-direction:column;width:100%}.download-copy .hero-actions .button{width:100%}.shot{border-radius:22px;padding:12px 12px 18px}}</style>`;

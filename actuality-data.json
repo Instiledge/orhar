@@ -50,78 +50,37 @@
         "en": {
           "badge": "⛰️ ORHAR 1.3",
           "title": "A More Complete Daily Companion",
-          "content": "ORHAR now brings together a refreshed daily home, offline Bible reading, ParoBible and the Catechism, flexible reading plans, SianAQuiz progression, notes, bookmarks, spiritual books, prayers, natural voices and contemplative soundscapes."
+          "content": "ORHAR now brings together a refreshed daily home, offline Bible reading, ParoBible and the Catechism, flexible reading plans, SianAQuiz progression, notes, bookmarks, spiritual books, prayers and contemplative soundscapes."
         },
         "fr": {
           "badge": "⛰️ ORHAR 1.3",
           "title": "Un compagnon quotidien plus complet",
-          "content": "ORHAR réunit désormais un accueil quotidien renouvelé, la Bible hors ligne, ParoBible et le Catéchisme, des plans de lecture flexibles, la progression SianAQuiz, les notes, les signets, les livres spirituels, les prières, les voix naturelles et des ambiances contemplatives."
+          "content": "ORHAR réunit désormais un accueil quotidien renouvelé, la Bible hors ligne, ParoBible et le Catéchisme, des plans de lecture flexibles, la progression SianAQuiz, les notes, les signets, les livres spirituels, les prières et des ambiances contemplatives."
         },
         "de": {
           "badge": "⛰️ ORHAR 1.3",
           "title": "Ein umfassenderer täglicher Begleiter",
-          "content": "ORHAR vereint jetzt eine erneuerte tägliche Startseite, Offline-Bibellektüre, ParoBible und den Katechismus, flexible Lesepläne, SianAQuiz-Fortschritt, Notizen, Lesezeichen, geistliche Bücher, Gebete, natürliche Stimmen und kontemplative Klangwelten."
+          "content": "ORHAR vereint jetzt eine erneuerte tägliche Startseite, Offline-Bibellektüre, ParoBible und den Katechismus, flexible Lesepläne, SianAQuiz-Fortschritt, Notizen, Lesezeichen, geistliche Bücher, gebete und kontemplative Klangwelten."
         },
         "es": {
           "badge": "⛰️ ORHAR 1.3",
           "title": "Un compañero diario más completo",
-          "content": "ORHAR reúne ahora un inicio diario renovado, lectura bíblica sin conexión, ParoBible y el Catecismo, planes de lectura flexibles, progreso en SianAQuiz, notas, marcadores, libros espirituales, oraciones, voces naturales y ambientes contemplativos."
+          "content": "ORHAR reúne ahora un inicio diario renovado, lectura bíblica sin conexión, ParoBible y el Catecismo, planes de lectura flexibles, progreso en SianAQuiz, notas, marcadores, libros espirituales, oraciones y ambientes contemplativos."
         },
         "it": {
           "badge": "⛰️ ORHAR 1.3",
           "title": "Un compagno quotidiano più completo",
-          "content": "ORHAR riunisce ora una schermata quotidiana rinnovata, lettura biblica offline, ParoBible e il Catechismo, piani di lettura flessibili, progressi SianAQuiz, note, segnalibri, libri spirituali, preghiere, voci naturali e paesaggi sonori contemplativi."
+          "content": "ORHAR riunisce ora una schermata quotidiana rinnovata, lettura biblica offline, ParoBible e il Catechismo, piani di lettura flessibili, progressi SianAQuiz, note, segnalibri, libri spirituali, preghiere e paesaggi sonori contemplativi."
         },
         "pt": {
           "badge": "⛰️ ORHAR 1.3",
           "title": "Um companheiro diário mais completo",
-          "content": "ORHAR reúne agora uma página diária renovada, leitura bíblica offline, ParoBible e o Catecismo, planos de leitura flexíveis, progresso no SianAQuiz, notas, marcadores, livros espirituais, orações, vozes naturais e ambientes contemplativos."
+          "content": "ORHAR reúne agora uma página diária renovada, leitura bíblica offline, ParoBible e o Catecismo, planos de leitura flexíveis, progresso no SianAQuiz, notas, marcadores, livros espirituais, orações e ambientes contemplativos."
         },
         "pl": {
           "badge": "⛰️ ORHAR 1.3",
           "title": "Pełniejszy codzienny przewodnik",
-          "content": "ORHAR łączy teraz odświeżony ekran dnia, Biblię offline, ParoBible i Katechizm, elastyczne plany czytania, postępy SianAQuiz, notatki, zakładki, książki duchowe, modlitwy, naturalne głosy i kontemplacyjne pejzaże dźwiękowe."
-        }
-      }
-    },
-    {
-      "id": "update-001",
-      "date": "2025-06-11",
-      "translations": {
-        "en": {
-          "badge": "✨ New Feature",
-          "title": "Natural Voices Available!",
-          "content": "We're excited to announce that ORHAR now supports natural-sounding AI voices for Bible reading and prayer. Upgrade to Premium to unlock this immersive experience."
-        },
-        "fr": {
-          "badge": "✨ Nouvelle Fonctionnalité",
-          "title": "Voix Naturelles Disponibles !",
-          "content": "Nous sommes ravis d'annoncer qu'ORHAR prend désormais en charge des voix IA naturelles pour la lecture de la Bible et la prière. Passez à Premium pour débloquer cette expérience immersive."
-        },
-        "de": {
-          "badge": "✨ Neue Funktion",
-          "title": "Natürliche Stimmen Verfügbar!",
-          "content": "Wir freuen uns, bekannt zu geben, dass ORHAR jetzt natürlich klingende KI-Stimmen für Bibellesungen und Gebete unterstützt. Upgrade auf Premium, um dieses immersive Erlebnis freizuschalten."
-        },
-        "es": {
-          "badge": "✨ Nueva Función",
-          "title": "¡Voces Naturales Disponibles!",
-          "content": "Nos complace anunciar que ORHAR ahora admite voces de IA de sonido natural para la lectura de la Biblia y la oración. Actualiza a Premium para desbloquear esta experiencia inmersiva."
-        },
-        "it": {
-          "badge": "✨ Nuova Funzionalità",
-          "title": "Voci Naturali Disponibili!",
-          "content": "Siamo entusiasti di annunciare che ORHAR ora supporta voci AI dall'aspetto naturale per la lettura della Bibbia e la preghiera. Passa a Premium per sbloccare questa esperienza immersiva."
-        },
-        "pt": {
-          "badge": "✨ Nova Funcionalidade",
-          "title": "Vozes Naturais Disponíveis!",
-          "content": "Estamos animados em anunciar que o ORHAR agora suporta vozes de IA de som natural para leitura da Bíblia e oração. Atualize para Premium para desbloquear esta experiência imersiva."
-        },
-        "pl": {
-          "badge": "✨ Nowa Funkcja",
-          "title": "Naturalne Głosy Dostępne!",
-          "content": "Z przyjemnością ogłaszamy, że ORHAR obsługuje teraz naturalnie brzmiące głosy AI do czytania Biblii i modlitwy. Przejdź na Premium, aby odblokować to wciągające doświadczenie."
+          "content": "ORHAR łączy teraz odświeżony ekran dnia, Biblię offline, ParoBible i Katechizm, elastyczne plany czytania, postępy SianAQuiz, notatki, zakładki, książki duchowe, modlitwy i kontemplacyjne pejzaże dźwiękowe."
         }
       }
     },

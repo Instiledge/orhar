@@ -1,1 +1,0 @@
-The upstream MODEL_CARD identifies this training corpus as public domain. Preserve MODEL_CARD and original source URLs for provenance. No exclusive ownership over the public-domain material is claimed by ORHAR.

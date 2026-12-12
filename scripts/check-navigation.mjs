@@ -2,7 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, extname } from 'node:path';
 import { languages, registry } from './site-shell.mjs';
 const root=resolve(import.meta.dirname,'..');
-const pages=['index','bible','quest','app','videos','preview','appdemo','actuality'];
+const pages=['index','bible','quest','tts','app','videos','preview','appdemo','actuality'];
 let checks=0;
 const assert=(condition,message)=>{if(!condition)throw new Error(message);checks++;};
 const htmlFile=pathname=>{

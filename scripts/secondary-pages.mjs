@@ -1,6 +1,7 @@
 import { writeFileSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { questTranslations, youtubeUrl } from './quest-content.mjs';
+import { ttsTranslations } from './tts-content.mjs';
 import { applyChrome, header, footer } from './site-shell.mjs';
 import { appsHub, brandDocument } from './brand-pages.mjs';
 import { questCollections } from './quest-collections.mjs';
@@ -743,6 +744,15 @@ function shell(code, title, body, pageSlug = 'preview', metaDesc = '') {
         "priceCurrency": "EUR"
       }
     });
+  } else if (pageSlug === 'tts') {
+    schemas.push({
+      "@type": "SoftwareApplication",
+      "name": "Orhar TTS",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android",
+      "description": desc,
+      "url": canonicalUrl
+    });
   } else if (pageSlug === 'quest') {
     schemas.push({
       "@type": "SoftwareApplication",
@@ -762,10 +772,12 @@ function shell(code, title, body, pageSlug = 'preview', metaDesc = '') {
     "@context": "https://schema.org",
     "@graph": schemas
   };
-  const cssVersion = '39';
+  const cssVersion = '40';
 
   return `<!doctype html><html lang="${code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — ORHAR</title><meta name="description" content="${desc}"><meta name="theme-color" content="#0b182a"><meta name="author" content="ORHAR"><meta name="google-play-app" content="app-id=com.orhar.bible"><meta property="og:type" content="website"><meta property="og:title" content="${title} — ORHAR"><meta property="og:description" content="${desc}"><meta property="og:url" content="${canonicalUrl}"><meta property="og:image" content="https://orhar.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@orhar_app"><meta name="twitter:title" content="${title} — ORHAR"><meta name="twitter:image" content="https://orhar.com/og-image.png"><link rel="canonical" href="${canonicalUrl}"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#1A2E4A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="/site.css?v=${cssVersion}">${pageCss}<script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script></head><body${pageSlug === 'quest' ? ' class="quest-page"' : ''}><a class="skip-link" href="#main">${u.skip}</a>${header(code, pageSlug)}<main id="main">${body}</main>${footer(code)}<script src="/site.js?v=40" defer></script></body></html>`;
 }
+
+const ttsCredits = {"en": "Voice credits and licenses", "fr": "Crédits et licences des voix", "es": "Créditos y licencias de las voces", "de": "Stimmen-Credits und Lizenzen", "it": "Crediti e licenze delle voci", "pt": "Créditos e licenças das vozes", "pl": "Informacje o głosach i licencje"};
 
 export function writeSecondaryPages(root) {
   for (const code of Object.keys(copy)) {
@@ -864,6 +876,63 @@ export function writeSecondaryPages(root) {
       </div>
     </section>`;
     writeFileSync(resolve(root, code, 'quest.html'), applyChrome(shell(code, q.heroTitle, questPage, 'quest', q.heroDesc), code, 'quest'));
+
+    // 2c. Orhar TTS Dedicated Page (tts.html)
+    const t = ttsTranslations[code];
+    const ttsApp = JSON.parse(readFileSync(new URL('../data/apps.json', import.meta.url), 'utf8')).apps.find(app => app.id === 'orhar-tts');
+    const ttsShots = t.shots.map(([title, description], index) => `<figure class="shot reveal"><img src="/screenshots/tts/${t.shotsLang}/0${index + 1}.webp" alt="Orhar TTS — ${escapeHtml(title)}" loading="lazy" width="720" height="1600"><figcaption><h2>${escapeHtml(title)}</h2><p>${escapeHtml(description)}</p></figcaption></figure>`).join('');
+    const ttsPage = `
+    <section class="quest-hero tts-hero">
+      <div class="section-inner quest-hero-grid">
+        <div>
+          <p class="eyebrow">${t.heroBadge}</p>
+          <h1>Orhar TTS</h1>
+          <p class="quest-subtitle">${t.heroSubtitle}</p>
+          <p class="hero-copy">${t.heroDesc}</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#tts-how">${t.ctaHow}</a>
+            <a class="button button-secondary" href="/${code}/index.html#newsletter">${t.ctaNotify}</a>
+          </div>
+        </div>
+        <div class="quest-hero-visual">
+          <img class="tts-hero-logo" src="${ttsApp.logo}" alt="Orhar TTS" width="816" height="640">
+        </div>
+      </div>
+    </section>
+    <section class="section" id="tts-how">
+      <div class="section-inner">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">${t.howEyebrow}</p>
+          <h2 class="section-title">${t.howTitle}</h2>
+        </div>
+        <div class="icon-story-grid">
+          ${t.steps.map(([icon, title, text]) => `<article class="icon-story-card reveal"><span class="icon-story-symbol"><i class="fa-solid ${icon}"></i></span><h3>${title}</h3><p>${text}</p></article>`).join('')}
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">${t.pillarsEyebrow}</p>
+          <h2 class="section-title">${t.pillarsTitle}</h2>
+        </div>
+        <div class="icon-story-grid">
+          ${t.pillars.map(([icon, title, text]) => `<article class="icon-story-card reveal"><span class="icon-story-symbol"><i class="fa-solid ${icon}"></i></span><h3>${title}</h3><p>${text}</p></article>`).join('')}
+        </div>
+      </div>
+    </section>
+    <section class="section" id="tts-gallery">
+      <div class="section-inner">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">${t.galleryEyebrow}</p>
+          <h2 class="section-title">${t.galleryTitle}</h2>
+          <p class="section-intro">${t.galleryIntro}</p>
+        </div>
+        <div class="gallery quest-gallery" id="tts-shots">${ttsShots}</div>
+        <div class="brand-section-action"><a class="button button-secondary" href="/voice-credits">${ttsCredits[code]} <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>`;
+    writeFileSync(resolve(root, code, 'tts.html'), applyChrome(shell(code, 'Orhar TTS', ttsPage, 'tts', t.heroDesc), code, 'tts').replace('app-id=com.orhar.bible', 'app-id=org.orhar.tts'));
 
     // 3. Interactive App Demo Page (appdemo.html)
     const appdemo = `

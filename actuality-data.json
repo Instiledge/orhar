@@ -1,7 +1,48 @@
 {
   "version": "1.4.0",
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-12",
   "updates": [
+    {
+      "id": "update-006",
+      "date": "2026-12-12",
+      "translations": {
+        "en": {
+          "badge": "✨ ORHAR Universe",
+          "title": "Orhar TTS joins the ORHAR Universe",
+          "content": "Orhar TTS is ready: offline voices that read any text aloud on your Android phone. Orhar Quest is now in internal testing, and Orhar Bible is ready and moving into internal testing next."
+        },
+        "fr": {
+          "badge": "✨ Univers ORHAR",
+          "title": "Orhar TTS rejoint l’univers ORHAR",
+          "content": "Orhar TTS est prête : des voix hors ligne qui lisent n’importe quel texte à voix haute sur votre téléphone Android. Orhar Quest est désormais en test interne, et Orhar Bible est prête et passe bientôt en test interne."
+        },
+        "es": {
+          "badge": "✨ Universo ORHAR",
+          "title": "Orhar TTS se une al universo ORHAR",
+          "content": "Orhar TTS está lista: voces sin conexión que leen cualquier texto en voz alta en tu teléfono Android. Orhar Quest ya está en pruebas internas y Orhar Bible está lista y pasará pronto a pruebas internas."
+        },
+        "de": {
+          "badge": "✨ ORHAR-Universum",
+          "title": "Orhar TTS erweitert das ORHAR-Universum",
+          "content": "Orhar TTS ist fertig: Offline-Stimmen, die jeden Text auf deinem Android-Telefon vorlesen. Orhar Quest befindet sich jetzt im internen Test, und Orhar Bible ist fertig und geht als Nächstes in den internen Test."
+        },
+        "it": {
+          "badge": "✨ Universo ORHAR",
+          "title": "Orhar TTS entra nell’universo ORHAR",
+          "content": "Orhar TTS è pronta: voci offline che leggono qualsiasi testo ad alta voce sul tuo telefono Android. Orhar Quest è ora in test interno e Orhar Bible è pronta e passa presto al test interno."
+        },
+        "pt": {
+          "badge": "✨ Universo ORHAR",
+          "title": "O Orhar TTS junta-se ao universo ORHAR",
+          "content": "O Orhar TTS está pronto: vozes offline que leem qualquer texto em voz alta no teu telemóvel Android. O Orhar Quest está agora em teste interno e o Orhar Bible está pronto e passa em breve a teste interno."
+        },
+        "pl": {
+          "badge": "✨ Uniwersum ORHAR",
+          "title": "Orhar TTS dołącza do uniwersum ORHAR",
+          "content": "Orhar TTS jest gotowa: głosy offline czytające dowolny tekst na głos na telefonie z Androidem. Orhar Quest jest teraz w testach wewnętrznych, a Orhar Bible jest gotowa i wkrótce trafi do testów wewnętrznych."
+        }
+      }
+    },
     {
       "id": "update-005",
       "date": "2026-11-30",

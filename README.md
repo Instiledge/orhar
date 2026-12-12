@@ -1,6 +1,6 @@
 # ORHAR — The Mountain of Light ⛰️✨
 
-The localized entrance now presents the **ORHAR brand**. **Orhar Bible** is the flagship application at `/[lang]/bible`; **Orhar Quest** is the second application at `/[lang]/quest`. Both are currently in development. Their galleries, demos, audio previews and trailers remain accessible through the shared application hierarchy.
+The localized entrance now presents the **ORHAR brand**. **Orhar Bible** is the flagship application at `/[lang]/bible`; **Orhar Quest** (in internal testing) is at `/[lang]/quest` and **Orhar TTS** (ready) at `/[lang]/tts`. Orhar Bible is ready, with internal testing next. Their galleries, demos, audio previews and trailers remain accessible through the shared application hierarchy.
 
 Local preview with production-style clean URLs and audio/video range requests:
 
@@ -54,6 +54,7 @@ The website is structured with dedicated localized sections and centralized supp
 | :--- | :--- | :--- |
 | **🏠 Brand homepage** | `/[lang]/` | ORHAR vision, flagship Bible application, Quest, listening previews, video spotlight, news and newsletter. |
 | **📖 Orhar Bible** | `/[lang]/bible` | Dedicated presentation with the existing Scripture carousel, features, reading tools, themes and FAQ. |
+| **🔊 Orhar TTS** | `/[lang]/tts` | Offline speech engine for Android: how it works, pillars, screenshots and link to the voice credits. |
 | **📱 Applications** | `/[lang]/app` | Catalogue of applications and their current development status. |
 | **🎬 Videos** | `/[lang]/videos` | Official FR/EN trailers, loaded only after a click. |
 | **🖼️ Gallery Showcase** | `/[lang]/preview.html` | Interactive showcase displaying real, high-resolution application screenshots in each language. |

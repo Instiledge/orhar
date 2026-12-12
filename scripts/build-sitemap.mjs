@@ -16,6 +16,7 @@ const localizedPages = [
   { path: 'bible', priority: '0.9', changefreq: 'weekly' },
   { path: 'videos', priority: '0.8', changefreq: 'weekly' },
   { path: 'quest', priority: '0.9', changefreq: 'weekly' },
+  { path: 'tts', priority: '0.9', changefreq: 'weekly' },
   { path: 'appdemo', priority: '0.9', changefreq: 'weekly' },
   { path: 'preview', priority: '0.8', changefreq: 'monthly' },
   { path: 'app', priority: '0.8', changefreq: 'monthly' },

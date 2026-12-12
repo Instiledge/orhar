@@ -12,18 +12,19 @@ const questSeasons = JSON.parse(readFileSync(resolve(root, 'data/quest-seasons.j
 const questChapters = JSON.parse(readFileSync(resolve(root, 'data/quest-chapters.json'), 'utf8'));
 const questGallery = JSON.parse(readFileSync(resolve(root, 'data/quest-gallery.json'), 'utf8'));
 const questApp = JSON.parse(readFileSync(resolve(root, 'data/apps.json'), 'utf8')).apps.find(app => app.id === 'orhar-quest');
+const newsCount = JSON.parse(readFileSync(resolve(root,'actuality-data.json'),'utf8')).updates.length;
 let checks = 0;
 function assert(condition, message) { if (!condition) throw new Error(message); checks++; }
 for (const code of languages) {
-  for (const page of ['index.html','bible.html','videos.html','quest.html','preview.html','app.html','actuality.html','appdemo.html']) {
+  for (const page of ['index.html','bible.html','videos.html','quest.html','tts.html','preview.html','app.html','actuality.html','appdemo.html']) {
     const fullPath = resolve(root, code, page);
     const html = readFileSync(fullPath, 'utf8');
     assert(html.includes(`<html lang="${code}">`), `${code}/${page}: language missing`);
-    assert(html.includes('/site.css?v=39'), `${code}/${page}: current stylesheet version missing`);
+    assert(html.includes('/site.css?v=40'), `${code}/${page}: current stylesheet version missing`);
     assert(html.includes('/site.js?v=40'), `${code}/${page}: shared header/footer script missing`);
     assert(html.includes('<img src="/logo.png" alt=""><img class="brand-wordmark"'), `${code}/${page}: original icon and image lettering missing`);
     assert(html.includes('data-shared-navigation'), `${code}/${page}: shared application navigation missing`);
-    assert(html.includes(`href="/${code}/bible"`) && html.includes(`href="/${code}/quest"`), `${code}/${page}: application hierarchy incomplete`);
+    assert(html.includes(`href="/${code}/bible"`) && html.includes(`href="/${code}/quest"`) && html.includes(`href="/${code}/tts"`), `${code}/${page}: application hierarchy incomplete`);
     if (page !== 'app.html') assert(html.includes(`/${code}/app`), `${code}/${page}: app link missing`);
     assert(!oldShots.some(name => html.includes(name)), `${code}/${page}: old screenshot linked`);
     for (const image of html.matchAll(/src="(\/screenshots\/[^"?]+)(?:\?[^"]*)?"/g)) {
@@ -129,7 +130,7 @@ for (const code of languages) {
     assert(questPage.includes(shot.translations[code][0]), `${code}/quest.html: localized caption missing for ${shot.id}`);
   }
   const news = readFileSync(resolve(root,code,'actuality.html'),'utf8');
-  assert((news.match(/class="news-card reveal"/g)||[]).length===5, `${code}: news incomplete`);
+  assert((news.match(/class="news-card reveal"/g)||[]).length===newsCount, `${code}: news incomplete`);
   assert(news.includes('BreadcrumbList'), `${code}/actuality.html: BreadcrumbList schema missing`);
   assert(news.includes('google-play-app'), `${code}/actuality.html: google-play-app meta missing`);
   if (code !== 'en') assert(!home.includes('A home shaped around today'), `${code}: English fallback found`);
@@ -160,7 +161,7 @@ for (const mode of ['light', 'dark']) {
 }
 assert(existsSync(resolve(root,'assets/brand/orhar-wordmark.webp')), 'ORHAR image lettering missing');
 assert(serviceWorker.includes('/assets/brand/orhar-wordmark.webp'), 'ORHAR lettering not cached');
-assert(serviceWorker.includes("orhar-cache-v44"), 'Service worker cache version is stale');
+assert(serviceWorker.includes("orhar-cache-v45"), 'Service worker cache version is stale');
 assert(sharedScript.includes("/service-worker.js?v=44"), 'Service worker URL must match the v44 release cache');
 assert(sharedScript.includes("updateViaCache: 'none'"), 'Service worker update must bypass HTTP cache');
 assert(sharedScript.includes("controllerchange"), 'Service worker activation must refresh the current page');

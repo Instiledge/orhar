@@ -130,7 +130,7 @@
     language.addEventListener('change', event => {
       const code = event.target.value;
       localStorage.setItem('orhar_lang', code);
-      const current = window.location.pathname.match(/^\/(en|fr|es|de|it|pt|pl)\/(preview|app|actuality|appdemo|quest|bible|videos)(?:\.html)?\/?$/);
+      const current = window.location.pathname.match(/^\/(en|fr|es|de|it|pt|pl)\/(preview|app|actuality|appdemo|quest|bible|tts|videos)(?:\.html)?\/?$/);
       window.location.href = current ? `/${code}/${current[2]}` : `/${code}/`;
     });
   }

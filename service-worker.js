@@ -1,5 +1,5 @@
 // ORHAR — Service Worker for offline caching
-const CACHE_NAME = 'orhar-cache-v44';
+const CACHE_NAME = 'orhar-cache-v45';
 
 const LOCALIZED_SCREEN_MODULES = {
     en: ['home','bible','reader','parobible','plan','quiz','books','mypath','meditbrary'],
@@ -17,10 +17,12 @@ const LOCALIZED_NEWSLETTER_QR = ['en','fr','es','de','it','pt','pl'].map(code =>
 const LOCALIZED_QUIZ_BUNDLES = ['en','fr','es','de','it','pt','pl'].map(code => `/assets/quiz/bundle_${code}.json`);
 
 const ASSETS_TO_CACHE = [
-    ...['en','fr','es','de','it','pt','pl'].flatMap(code => [`/${code}/`, `/${code}/bible`, `/${code}/videos`, `/${code}/quest`, `/${code}/preview`, `/${code}/appdemo`, `/${code}/app`, `/${code}/actuality`]),
+    ...['en','fr','es','de','it','pt','pl'].flatMap(code => [`/${code}/`, `/${code}/bible`, `/${code}/videos`, `/${code}/quest`, `/${code}/tts`, `/${code}/preview`, `/${code}/appdemo`, `/${code}/app`, `/${code}/actuality`]),
     '/data/apps.json',
     '/data/site-chrome.json',
     '/assets/brand/orhar-wordmark.webp',
+    '/assets/tts/tts-icon.webp',
+    '/assets/tts/tts-logo.webp',
     '/assets/quest/quest-logo.webp',
     '/assets/quest/quest-logo-text.webp',
     '/assets/quest/galilee-light.webp',

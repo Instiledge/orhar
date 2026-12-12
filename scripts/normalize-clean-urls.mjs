@@ -3,7 +3,7 @@ import { extname, join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const languages = '(?:en|fr|es|de|it|pt|pl)';
-const localizedPages = '(?:preview|appdemo|app|actuality|quest|bible|videos)';
+const localizedPages = '(?:preview|appdemo|app|actuality|quest|bible|tts|videos)';
 const staticPages = '(?:contact|privacy|terms|licenses|preview|app|actuality|updates|action|404)';
 const textExtensions = new Set(['.html', '.xml', '.js', '.txt']);
 const skippedDirectories = new Set(['.git', 'assets', 'screenshots', 'scripts', '.github', '.well-known']);
@@ -36,7 +36,7 @@ function cleanPublicUrls(input) {
 
     // Template strings in inline scripts.
     .replace(/\/\$\{([^}]+)\}\/index\.html/g, '/${$1}/')
-    .replace(/\/\$\{([^}]+)\}\/(preview|appdemo|app|actuality|quest|bible|videos)\.html/g, '/${$1}/$2');
+    .replace(/\/\$\{([^}]+)\}\/(preview|appdemo|app|actuality|quest|bible|tts|videos)\.html/g, '/${$1}/$2');
 }
 
 function collectFiles(directory, files = []) {

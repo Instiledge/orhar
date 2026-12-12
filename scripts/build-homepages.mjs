@@ -1,8 +1,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { overrides } from './locale-overrides.mjs';
-import { ui, brandStory, navGalleryLabels, navDemoLabels, navFaqLabels, localizedScreenshotPaths, writeSecondaryPages } from './secondary-pages.mjs';
+import { ui, brandStory, localizedScreenshotPaths, writeSecondaryPages } from './secondary-pages.mjs';
 import { writeNewsPages } from './build-news.mjs';
+import { applyChrome, writeChromeData, header, footer, registry } from './site-shell.mjs';
+import { brandContent } from './brand-content.mjs';
+import { brandHome, brandDocument, videosHub } from './brand-pages.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 
@@ -65,15 +68,6 @@ const additionalModuleFeatures = {
 for (const [code, features] of Object.entries(additionalModuleFeatures)) locales[code].features = features;
 
 const languages = [['en','🇬🇧'],['fr','🇫🇷'],['es','🇪🇸'],['de','🇩🇪'],['it','🇮🇹'],['pt','🇵🇹'],['pl','🇵🇱']];
-const appsLabel = {
-  "en": "Our apps",
-  "fr": "Nos applications",
-  "es": "Nuestras aplicaciones",
-  "de": "Unsere Apps",
-  "it": "Le nostre app",
-  "pt": "Nossos aplicativos",
-  "pl": "Nasze aplikacje"
-};
 const icons = ['fa-house-chimney','fa-book-bible','fa-book-open-reader','fa-route','fa-book-open','fa-calendar-check','fa-puzzle-piece','fa-robot','fa-headphones','fa-book','fa-compass','fa-hands-praying','fa-user-shield'];
 const themeColors = [['Default','#915b27'],['Blue','#0b9ac3'],['Sunset','#ef476f'],['Forest','#38a169'],['Violet','#845ec2'],['Oceanic','#088395'],['Earthy','#ac7060'],['Graphite','#4a4a4a'],['Sakura','#cc929d']];
 const newsletter = {
@@ -580,11 +574,11 @@ function faqSection(code) {
 
 const ogLocale = {en:'en_US',fr:'fr_FR',es:'es_ES',de:'de_DE',it:'it_IT',pt:'pt_PT',pl:'pl_PL'};
 
-function render(code, t) {
+function renderBible(code, t) {
   const u = ui[code];
   const brand = brandStory[code];
   const screens = localizedScreenshotPaths[code];
-  const title = `ORHAR — ${t.title} ${t.accent}`;
+  const title = `Orhar Bible — ${t.title} ${t.accent}`;
   const faq = faqData[code] || faqData.en;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -620,7 +614,8 @@ function render(code, t) {
         "url": "https://orhar.com",
         "logo": "https://orhar.com/logo.png",
         "sameAs": [
-          "https://play.google.com/store/apps/details?id=com.orhar.bible"
+          "https://play.google.com/store/apps/details?id=com.orhar.bible",
+          registry.universe.youtubeUrl
         ]
       },
       {
@@ -637,6 +632,8 @@ function render(code, t) {
     ]
   };
 
+
+
   return `<!doctype html>
 <html lang="${code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${t.hero}"><meta name="theme-color" content="#0b182a"><meta name="author" content="ORHAR">
@@ -645,11 +642,11 @@ function render(code, t) {
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${t.hero}"><meta property="og:url" content="https://orhar.com/${code}/"><meta property="og:image" content="https://orhar.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="ORHAR"><meta property="og:locale" content="${ogLocale[code]||'en_US'}"><meta property="fb:app_id" content="826566160013437">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@orhar_app"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${t.hero}"><meta name="twitter:image" content="https://orhar.com/og-image.png">
 <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#1A2E4A"><meta name="msapplication-TileColor" content="#1A2E4A"><link rel="apple-touch-startup-image" href="/apple-splash-2048.png" media="(device-width:1024px) and (device-height:1366px) and (-webkit-device-pixel-ratio:2)"><link rel="apple-touch-startup-image" href="/apple-splash-2048.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)"><link rel="apple-touch-startup-image" href="/apple-splash-2048.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)"><link rel="apple-touch-startup-image" href="/apple-splash-2048.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)"><link rel="manifest" href="/manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="/site.css?v=31">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="/site.css?v=39">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script>
 </head><body><a class="skip-link" href="#main">${u.skip}</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="/${code}/index.html"><img src="/logo.png" alt=""><strong>ORHAR</strong></a><nav class="nav" data-nav aria-label="${u.nav}"><a href="#experience">${t.nav[0]}</a><a href="#daily">${t.nav[1]}</a><a href="#features">${t.nav[2]}</a><a href="#faq">${navFaqLabels[code]||'FAQ'}</a><a href="/${code}/preview.html">${navGalleryLabels[code]}</a><a href="/${code}/appdemo.html">${navDemoLabels[code]}</a><a href="/${code}/actuality.html">${t.nav[3]}</a><a href="/contact.html">${u.contact}</a></nav><select class="language" data-language aria-label="${u.language}">${languages.map(([value, flag]) => `<option value="${value}" ${value === code ? 'selected' : ''}>${flag} ${value.toUpperCase()}</option>`).join('')}</select><button class="mode-toggle" data-mode-toggle type="button"><span aria-hidden="true">☾</span></button><button class="menu-button" data-menu aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div></header>
-<main id="main"><a id="update-container" href="/${code}/actuality.html" style="display:none"></a><section class="hero"><div class="hero-inner"><div><p class="eyebrow">${t.eyebrow}</p><h1>${t.title} <em>${t.accent}</em></h1><p class="hero-copy">${t.hero}</p><p class="hero-copy"><small>${appsLabel[code]}<span aria-hidden="true"> · </span>Orhar Bible <span aria-hidden="true">|</span> Orhar Quest</small></p><div class="hero-actions"><a class="button button-primary" href="#experience">${t.actions[0]} <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="/${code}/app.html">${t.actions[1]} <span aria-hidden="true">↗</span></a></div><div class="status-line">${t.status.map(value => `<span><i></i>${value}</span>`).join('')}</div></div><div class="phone-stage" aria-label="${u.phone}"><span class="orb orb-a"></span><span class="orb orb-b"></span><figure class="phone phone-left"><img src="${screens.bible}" alt="ORHAR — ${u.bible}" width="720" height="1600"></figure><figure class="phone phone-main"><video autoplay loop muted playsinline webkit-playsinline preload="auto" poster="${screens.home}" width="720" height="1600" aria-label="ORHAR — ${u.home}"><source src="/assets/videos/${code}/teaser.mp4" type="video/mp4"><source src="/assets/videos/${code}/teaser.webm" type="video/webm"><img src="${screens.home}" alt="ORHAR — ${u.home}" width="720" height="1600"></video></figure><figure class="phone phone-right"><img src="${screens.parobible}" alt="ORHAR — ${u.phone}" width="720" height="1600"></figure></div></div></section>
+${header(code, 'bible')}
+<main id="main"><a id="update-container" href="/${code}/actuality.html" style="display:none"></a><section class="hero"><div class="hero-inner"><div><p class="eyebrow">${t.eyebrow}</p><h1>${t.title} <em>${t.accent}</em></h1><p class="hero-copy">${t.hero}</p><div class="hero-actions"><a class="button button-primary" href="#experience">${t.actions[0]} <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="/${code}/app.html">${t.actions[1]} <span aria-hidden="true">↗</span></a></div><div class="status-line">${t.status.map(value => `<span><i></i>${value}</span>`).join('')}</div></div><div class="phone-stage" aria-label="${u.phone}"><span class="orb orb-a"></span><span class="orb orb-b"></span><figure class="phone phone-left"><img src="${screens.bible}" alt="ORHAR — ${u.bible}" width="720" height="1600"></figure><figure class="phone phone-main"><video autoplay loop muted playsinline webkit-playsinline preload="auto" poster="${screens.home}" width="720" height="1600" aria-label="ORHAR — ${u.home}"><source src="/assets/videos/${code}/teaser.mp4" type="video/mp4"><source src="/assets/videos/${code}/teaser.webm" type="video/webm"><img src="${screens.home}" alt="ORHAR — ${u.home}" width="720" height="1600"></video></figure><figure class="phone phone-right"><img src="${screens.parobible}" alt="ORHAR — ${u.phone}" width="720" height="1600"></figure></div></div></section>
 <aside class="facts"><div class="facts-inner">${t.facts.map(([big,small]) => `<div class="fact"><strong>${big}</strong><span>${small}</span></div>`).join('')}</div></aside>
 <section class="brand-story section"><div class="section-inner brand-story-grid"><div class="brand-mark reveal"><img src="/logo.png" alt="" loading="lazy" width="300" height="300"><span>אוֹר הַר</span></div><div class="reveal"><p class="eyebrow">${brand[0]}</p><h2 class="section-title">${brand[1]}</h2><p class="section-intro">${brand[2]}</p></div></div></section>
 ${iconStorySection(code)}
@@ -661,12 +658,28 @@ ${biblicalAnchorsSection(code)}
 ${faqSection(code)}
 ${newsletterSection(code)}
 <section class="section"><div class="section-inner"><article class="release-card reveal"><div class="release-side"><span>${t.release[0]}</span><strong>${t.release[1]}</strong></div><div class="release-body"><h2>${t.release[2]}</h2><p>${t.release[3]}</p><div class="release-links"><a class="button button-primary" href="/${code}/preview.html">${t.release[4][0]}</a><a class="button button-secondary" href="/${code}/actuality.html">${t.release[4][1]}</a></div></div></article></div></section></main>
-<footer class="site-footer"><div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${code}/index.html"><img src="/logo.png" alt=""><strong>ORHAR</strong></a><p>${t.footer}</p><p class="footer-verse">« ${u.quote} » <span class="footer-verse-ref">— ${u.psalm}:105</span></p></div><nav class="footer-links" aria-label="${u.footer}">${[['/privacy.html',t.legal[0]],['/terms.html',t.legal[1]],['/licenses.html',t.legal[2]],['/contact.html',t.legal[3]],[`/${code}/preview.html`,t.legal[4]]].map(([href,label]) => `<a href="${href}">${label}</a>`).join('')}</nav></div><div class="footer-bottom"><span>© 2026 ORHAR. ${t.copyright}</span><span>אוֹר הַר · The Mountain of Light</span></div></div></footer><script src="/site.js?v=32" defer></script><script>(function(){fetch('/actuality-data.json').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.updates||!d.updates.length)return;var lang=document.documentElement.lang||'en';var latest=d.updates.sort(function(a,b){return b.date.localeCompare(a.date);})[0];var tr=latest.translations[lang]||latest.translations['en'];if(!tr)return;var el=document.getElementById('update-container');if(!el)return;el.innerHTML='<div class="update-badge">'+tr.badge+'</div><p class="update-text">'+tr.title+'</p>';el.style.display='';}).catch(function(){});})();</script></body></html>`;
+${footer(code)}<script src="/site.js?v=40" defer></script><script>(function(){fetch('/actuality-data.json').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.updates||!d.updates.length)return;var lang=document.documentElement.lang||'en';var latest=d.updates.sort(function(a,b){return b.date.localeCompare(a.date);})[0];var tr=latest.translations[lang]||latest.translations['en'];if(!tr)return;var el=document.getElementById('update-container');if(!el)return;el.innerHTML='<div class="update-badge">'+tr.badge+'</div><p class="update-text">'+tr.title+'</p>';el.style.display='';}).catch(function(){});})();</script></body></html>`;
 }
 
 for (const [code, locale] of Object.entries(locales)) {
-  writeFileSync(resolve(root, code, 'index.html'), render(code, locale));
+  const template = renderBible(code, locale);
+  let bible = applyChrome(template, code, 'bible');
+  bible = bible.replace(/(<link rel="canonical" href=")([^"]+)\/(">)/, '$1$2/bible$3')
+    .replace(/(<meta property="og:url" content=")([^"]+)\/(">)/, '$1$2/bible$3')
+    .replace(/(<link rel="alternate" hreflang="[^"]+" href="https:\/\/orhar\.com\/\w+)\/(">)/g, '$1/bible$2')
+    .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (_, json) => {
+      const data = JSON.parse(json);
+      const app = data['@graph'].find(item => item['@type'] === 'SoftwareApplication');
+      app.name = 'Orhar Bible'; app.url = `https://orhar.com/${code}/bible`;
+      data['@graph'].push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'ORHAR',item:`https://orhar.com/${code}/`},{'@type':'ListItem',position:2,name:'Orhar Bible',item:app.url}]});
+      return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+    });
+  writeFileSync(resolve(root, code, 'bible.html'), bible);
+  const c = brandContent[code];
+  writeFileSync(resolve(root, code, 'index.html'), brandDocument(template, code, 'index', `ORHAR — ${c.title}`, c.intro, brandHome(code, localizedScreenshotPaths[code], newsletterSection(code))));
+  writeFileSync(resolve(root, code, 'videos.html'), brandDocument(template, code, 'videos', `${c.videosTitle} — ORHAR`, c.videosIntro, videosHub(code)));
 }
+writeChromeData(root);
 writeSecondaryPages(root);
 writeNewsPages(root, locales);
 await import('./build-sitemap.mjs');

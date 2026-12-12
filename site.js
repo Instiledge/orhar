@@ -1,4 +1,5 @@
 (function () {
+  let sharedChromeData = null;
   const supportedLanguages = ['en','fr','es','de','it','pt','pl'];
   const languageNames = { en:'🇬🇧 EN', fr:'🇫🇷 FR', es:'🇪🇸 ES', de:'🇩🇪 DE', it:'🇮🇹 IT', pt:'🇵🇹 PT', pl:'🇵🇱 PL' };
   const initialLocale = (() => {
@@ -129,10 +130,157 @@
     language.addEventListener('change', event => {
       const code = event.target.value;
       localStorage.setItem('orhar_lang', code);
-      const current = window.location.pathname.match(/^\/(en|fr|es|de|it|pt|pl)\/(preview|app|actuality|appdemo)(?:\.html)?$/);
+      const current = window.location.pathname.match(/^\/(en|fr|es|de|it|pt|pl)\/(preview|app|actuality|appdemo|quest|bible|videos)(?:\.html)?\/?$/);
       window.location.href = current ? `/${code}/${current[2]}` : `/${code}/`;
     });
   }
+
+  document.addEventListener('click', event => {
+    document.querySelectorAll('[data-app-menu][open]').forEach(menu => {
+      if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('[data-app-menu][open]').forEach(menu => {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  });
+  if (document.body.classList.contains('brand-home') && /^#(experience|daily|features|story|anchors)$/.test(location.hash)) {
+    location.replace(`/${initialLocale}/bible${location.hash}`);
+  }
+
+  document.querySelectorAll('[data-season-carousel]').forEach(carousel => {
+    const track = carousel.querySelector('[data-season-track]');
+    const cards = [...track.children];
+    const prev = carousel.querySelector('[data-season-prev]');
+    const next = carousel.querySelector('[data-season-next]');
+    const toggle = carousel.querySelector('[data-season-toggle]');
+    const count = carousel.querySelector('[data-season-count]');
+    const loop = carousel.dataset.loop === 'true';
+    const autoplay = carousel.querySelector('[data-season-autoplay]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const delay = Number(carousel.dataset.autoplayDelay) || 7000;
+    let timer = null;
+    let inView = !('IntersectionObserver' in window);
+    let hovered = false;
+    let interacting = false;
+    let userPaused = reducedMotion.matches;
+    const motion = () => reducedMotion.matches ? 'instant' : 'smooth';
+    const stride = () => cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+    const pageSize = () => Math.max(1, Math.round((track.clientWidth + parseFloat(getComputedStyle(track).columnGap)) / stride()));
+    function updateSeasonControls() {
+      const expanded = carousel.dataset.expanded === 'true';
+      const first = Math.min(cards.length - 1, Math.round(track.scrollLeft / stride()));
+      const last = Math.min(cards.length, first + pageSize());
+      const visible = first + 1 === last ? `${last}` : `${first + 1}–${last}`;
+      const label = expanded ? `${cards.length} / ${cards.length}` : `${visible} / ${cards.length}`;
+      if (count.textContent !== label) count.textContent = label;
+      prev.disabled = expanded || (!loop && track.scrollLeft <= 2);
+      next.disabled = expanded || (!loop && track.scrollLeft + track.clientWidth >= track.scrollWidth - 2);
+    }
+    function moveSeasons(direction, step = pageSize()) {
+      const maximum = track.scrollWidth - track.clientWidth;
+      if (loop && direction > 0 && track.scrollLeft >= maximum - 2) { track.scrollTo({ left: 0, behavior: 'auto' }); return; }
+      if (loop && direction < 0 && track.scrollLeft <= 2) { track.scrollTo({ left: maximum, behavior: 'auto' }); return; }
+      track.scrollBy({ left: direction * stride() * step, behavior: motion() });
+    }
+    function canAutoplay() {
+      const focused = carousel.contains(document.activeElement) && document.activeElement !== autoplay;
+      return autoplay && !userPaused && inView && !document.hidden && !hovered && !interacting && !focused && carousel.dataset.expanded !== 'true' && track.scrollWidth > track.clientWidth + 2;
+    }
+    function syncAutoplay() {
+      clearTimeout(timer);
+      timer = null;
+      const running = Boolean(canAutoplay());
+      carousel.dataset.autoplayState = running ? 'playing' : 'paused';
+      count.setAttribute('aria-live', running ? 'off' : 'polite');
+      if (autoplay) {
+        autoplay.setAttribute('aria-pressed', String(userPaused));
+        autoplay.setAttribute('aria-label', userPaused ? autoplay.dataset.resumeDescription : autoplay.dataset.pauseDescription);
+        autoplay.querySelector('[data-autoplay-label]').textContent = userPaused ? autoplay.dataset.resumeLabel : autoplay.dataset.pauseLabel;
+        autoplay.querySelector('[data-autoplay-icon]').textContent = userPaused ? '▶' : 'Ⅱ';
+        autoplay.disabled = carousel.dataset.expanded === 'true';
+      }
+      if (running) timer = setTimeout(() => {
+        if (canAutoplay()) moveSeasons(1, 1);
+        syncAutoplay();
+      }, delay);
+    }
+    autoplay?.addEventListener('click', () => { userPaused = !userPaused; syncAutoplay(); });
+    prev.addEventListener('click', () => { moveSeasons(-1); syncAutoplay(); });
+    next.addEventListener('click', () => { moveSeasons(1); syncAutoplay(); });
+    toggle.addEventListener('click', () => {
+      const expanded = carousel.dataset.expanded !== 'true';
+      carousel.dataset.expanded = String(expanded);
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? toggle.dataset.collapseLabel : toggle.dataset.expandLabel;
+      track.scrollLeft = 0;
+      updateSeasonControls();
+      syncAutoplay();
+    });
+    track.addEventListener('keydown', event => {
+      if (carousel.dataset.expanded === 'true' || event.target !== track) return;
+      if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        if (event.key === 'Home' || event.key === 'End') {
+          track.scrollTo({ left: event.key === 'Home' ? 0 : track.scrollWidth, behavior: motion() });
+        } else moveSeasons(event.key === 'ArrowLeft' ? -1 : 1);
+        syncAutoplay();
+      }
+    });
+    track.addEventListener('scroll', updateSeasonControls, { passive: true });
+    track.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') { hovered = true; syncAutoplay(); } });
+    track.addEventListener('pointerleave', () => { hovered = false; syncAutoplay(); });
+    track.addEventListener('pointerdown', () => { interacting = true; syncAutoplay(); }, { passive: true });
+    const endInteraction = () => { if (interacting) { interacting = false; syncAutoplay(); } };
+    window.addEventListener('pointerup', endInteraction, { passive: true });
+    window.addEventListener('pointercancel', endInteraction, { passive: true });
+    track.addEventListener('wheel', syncAutoplay, { passive: true });
+    carousel.addEventListener('focusin', syncAutoplay);
+    carousel.addEventListener('focusout', () => queueMicrotask(syncAutoplay));
+    document.addEventListener('visibilitychange', syncAutoplay);
+    reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) userPaused = true; syncAutoplay(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting && entries[0].intersectionRatio >= .15;
+      syncAutoplay();
+    }, { threshold: [0, .15] }).observe(carousel);
+    new ResizeObserver(() => { updateSeasonControls(); syncAutoplay(); }).observe(track);
+    carousel.querySelector('[data-season-controls]').hidden = false;
+    updateSeasonControls();
+    syncAutoplay();
+  });
+
+  // Keep the preview local; create the third-party player only after a click.
+  document.querySelectorAll('[data-youtube-trigger]').forEach(trigger => {
+    const videoId = trigger.dataset.videoId;
+    if (!/^[\w-]{11}$/.test(videoId || '')) return;
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      const player = trigger.closest('[data-youtube-player]');
+      if (!player || player.querySelector('iframe')) return;
+      const iframe = document.createElement('iframe');
+      const params = new URLSearchParams({ autoplay: '1', playsinline: '1', rel: '0', hl: document.documentElement.lang || 'en' });
+      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
+      iframe.title = trigger.dataset.playerTitle || 'Orhar Quest';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.replaceChildren(iframe);
+      iframe.focus({ preventScroll: true });
+    });
+  });
+  document.querySelectorAll('[data-trailer-open]').forEach(link => {
+    link.addEventListener('click', event => {
+      const section = document.getElementById('quest-trailer');
+      if (!section) return;
+      event.preventDefault();
+      section.querySelector('[data-youtube-trigger]')?.click();
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      section.scrollIntoView({ behavior, block: 'center' });
+    });
+  });
 
   const preview = document.querySelector('[data-theme-preview]');
   const themeLabel = document.querySelector('[data-theme-label]');
@@ -198,7 +346,7 @@
     });
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('/service-worker.js?v=34', { updateViaCache: 'none' })
+        .register('/service-worker.js?v=44', { updateViaCache: 'none' })
         .then(registration => registration.update())
         .catch(() => {});
     });
@@ -544,7 +692,7 @@
     if (!page) return;
     const t = notFoundCopy[code] || notFoundCopy.en;
     const links = document.querySelector('header .nav')?.querySelectorAll('a');
-    if (links?.length >= 3) {
+    if (links?.length >= 3 && !document.querySelector('header .nav[data-shared-navigation]')) {
       [0,1,2].forEach(i => links[i].textContent = t[i]);
       links[0].href = `/${code}/`; links[1].href = `/${code}/preview`; links[2].href = '/contact';
     }
@@ -605,11 +753,19 @@
       ['/terms', f[7], 'terms'],
       ['/licenses', f[8], 'licenses']
     ];
-    return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${footerLocale}/"><img src="/logo.png" alt=""><strong>ORHAR</strong></a><p>${f[0]}</p><p class="footer-verse">« ${v[0]} » <span class="footer-verse-ref">— ${v[1]}</span></p><span class="footer-script">אוֹר הַר · The Mountain of Light</span></div><nav class="footer-links" aria-label="${f[1]}">${footerLinks.map(([url,label,icon]) => `<a href="${url}">${svg(icon)}<span>${label}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© 2026 ORHAR. ${f[9]}</span><span>אוֹר הַר</span></div></div>`;
+    return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${footerLocale}/"><img src="/logo.png" alt=""><img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp" alt="ORHAR" width="768" height="134"></a><p>${f[0]}</p><p class="footer-verse">« ${v[0]} » <span class="footer-verse-ref">— ${v[1]}</span></p><span class="footer-script">אוֹר הַר · The Mountain of Light</span></div><nav class="footer-links" aria-label="${f[1]}">${footerLinks.map(([url,label,icon]) => `<a href="${url}">${svg(icon)}<span>${label}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© 2026 ORHAR. ${f[9]}</span><span>אוֹר הַר</span></div></div>`;
   }
   const footerContainer = document.querySelector('#footer-container');
   const footerElement = document.querySelector('.site-footer') || document.querySelector('body > footer');
   function renderFooter() {
+    if (footerElement?.hasAttribute('data-static-footer')) return;
+    const code = document.querySelector('#langSwitch')?.value || initialLocale;
+    const sharedFooter = sharedChromeData?.[code]?.footer;
+    if (sharedFooter) {
+      if (footerContainer) footerContainer.innerHTML = `<footer class="site-footer unified-footer" data-unified-footer>${sharedFooter}</footer>`;
+      else if (footerElement) { footerElement.className = 'site-footer unified-footer'; footerElement.innerHTML = sharedFooter; }
+      return;
+    }
     if (footerContainer) {
       footerContainer.innerHTML = `<footer class="site-footer unified-footer" data-unified-footer>${buildFooterMarkup()}</footer>`;
     } else if (footerElement) {
@@ -626,6 +782,26 @@
   document.querySelector('#langSwitch')?.addEventListener('change', renderFooter);
   document.querySelector('[data-language]')?.addEventListener('change', renderFooter);
   renderFooter();
+
+  // Utility pages keep their forms and translations; use the same public navigation.
+  if (legacyHeader && !/^\/action(?:\.html)?$/.test(location.pathname)) {
+    function applySharedChrome() {
+      const code = document.querySelector('#langSwitch')?.value || initialLocale;
+      const markup = sharedChromeData?.[code];
+      const nav = legacyHeader.querySelector('[data-nav]');
+      if (markup && nav) {
+        nav.innerHTML = markup.navigation;
+        nav.dataset.sharedNavigation = '';
+        nav.classList.remove('nav-links');
+      }
+      renderFooter();
+    }
+    const chromeReady = fetch('/data/site-chrome.json').then(response => response.ok ? response.json() : null).then(data => {
+      sharedChromeData = data;
+      if (data) applySharedChrome();
+    }).catch(() => {});
+    document.querySelector('#langSwitch')?.addEventListener('change', () => chromeReady.then(applySharedChrome));
+  }
 
   // Accordion exclusive behavior: close other open items when one is opened
   document.addEventListener('toggle', function(e) {

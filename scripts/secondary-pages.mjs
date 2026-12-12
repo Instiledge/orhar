@@ -1,5 +1,12 @@
 import { writeFileSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { questTranslations, youtubeUrl } from './quest-content.mjs';
+import { applyChrome, header, footer } from './site-shell.mjs';
+import { appsHub, brandDocument } from './brand-pages.mjs';
+import { questCollections } from './quest-collections.mjs';
+
+const questGallery = JSON.parse(readFileSync(new URL('../data/quest-gallery.json', import.meta.url), 'utf8'));
+const questApp = JSON.parse(readFileSync(new URL('../data/apps.json', import.meta.url), 'utf8')).apps.find(app => app.id === 'orhar-quest');
 
 const spiritualBooksDemo = JSON.parse(
   readFileSync(resolve(import.meta.dirname, 'spiritual-books-demo-data.json'), 'utf8')
@@ -20,7 +27,7 @@ export const brandStory = {
   fr:['Le nom derrière le chemin','OR signifie lumière. HAR signifie montagne.','La Bible ouverte, le chemin doré et la montagne de l’emblème ORHAR racontent une même histoire : la Parole éclaire chaque pas de l’ascension. Ce sens demeure au cœur de l’app.'],
   es:['El nombre detrás del camino','OR significa luz. HAR significa montaña.','La Biblia abierta, el sendero dorado y la montaña del emblema ORHAR cuentan una historia: la Palabra ilumina cada paso del ascenso. Ese sentido sigue en el corazón de la app.'],
   de:['Der Name hinter dem Weg','OR bedeutet Licht. HAR bedeutet Berg.','Die offene Bibel, der goldene Pfad und der Berg im ORHAR-Zeichen erzählen eine Geschichte: Das Wort erhellt jeden Schritt des Aufstiegs. Dieser Gedanke bleibt das Herz der App.'],
-  it:['Il nome dietro il cammino','OR significa luce. HAR means mountain.','La Bibbia aperta, il sentiero dorato e il monte dell’emblema ORHAR raccontano una storia: la Parola illumina ogni passo della salita. Questo significato resta al cuore dell’app.'],
+  it:['Il nome dietro il cammino','OR significa luce. HAR significa montagna.','La Bibbia aperta, il sentiero dorato e il monte dell’emblema ORHAR raccontano una storia: la Parola illumina ogni passo della salita. Questo significato resta al cuore dell’app.'],
   pt:['O nome por trás do caminho','OR significa luz. HAR significa monte.','A Bíblia aberta, a trilha dourada e o monte do emblema ORHAR contam uma história: a Palavra ilumina cada passo da subida. Esse significado continua no coração do app.'],
   pl:['Nazwa stojąca za drogą','OR oznacza światło. HAR oznacza górę.','Otwarta Biblia, złota ścieżka i góra w znaku ORHAR opowiadają jedną historię: Słowo rozświetla każdy krok wspinaczki. Ta myśl pozostaje sercem aplikacji.']
 };
@@ -727,7 +734,21 @@ function shell(code, title, body, pageSlug = 'preview', metaDesc = '') {
       "@type": "SoftwareApplication",
       "name": "ORHAR",
       "applicationCategory": "ReligiousApplication",
-      "operatingSystem": "Android",
+      "operatingSystem": "Android, iOS",
+      "description": desc,
+      "url": canonicalUrl,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    });
+  } else if (pageSlug === 'quest') {
+    schemas.push({
+      "@type": "SoftwareApplication",
+      "name": "Orhar Quest",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Android, iOS",
       "description": desc,
       "url": canonicalUrl,
       "offers": {
@@ -737,14 +758,13 @@ function shell(code, title, body, pageSlug = 'preview', metaDesc = '') {
       }
     });
   }
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": schemas
   };
-  const cssVersion = '31';
+  const cssVersion = '39';
 
-  return `<!doctype html><html lang="${code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — ORHAR</title><meta name="description" content="${desc}"><meta name="theme-color" content="#0b182a"><meta name="author" content="ORHAR"><meta name="google-play-app" content="app-id=com.orhar.bible"><meta property="og:type" content="website"><meta property="og:title" content="${title} — ORHAR"><meta property="og:description" content="${desc}"><meta property="og:url" content="${canonicalUrl}"><meta property="og:image" content="https://orhar.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@orhar_app"><meta name="twitter:title" content="${title} — ORHAR"><meta name="twitter:image" content="https://orhar.com/og-image.png"><link rel="canonical" href="${canonicalUrl}"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#1A2E4A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="/site.css?v=${cssVersion}">${pageCss}<script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script></head><body><a class="skip-link" href="#main">${u.skip}</a><header class="site-header"><div class="header-inner"><a class="brand" href="/${code}/index.html"><img src="/logo.png" alt=""><strong>ORHAR</strong></a><nav class="nav" data-nav aria-label="${u.nav}"><a href="/${code}/index.html">${c.back}</a><a href="/${code}/preview.html">${c.gallery}</a><a href="/${code}/appdemo.html">${d.nav}</a><a href="/${code}/actuality.html">${newsNavLabels[code]}</a><a href="/contact.html">${u.contact}</a></nav><select class="language" data-language aria-label="${u.language}">${Object.keys(copy).map(lang=>`<option value="${lang}" ${lang===code?'selected':''}>${flags[lang]} ${lang.toUpperCase()}</option>`).join('')}</select><button class="mode-toggle" data-mode-toggle type="button"><span aria-hidden="true">☾</span></button><button class="menu-button" data-menu aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div></header><main id="main">${body}</main><footer class="site-footer"><div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${code}/index.html"><img src="/logo.png" alt=""><strong>ORHAR</strong></a><p>${c.back}</p><p class="footer-verse">« ${u.quote} » <span class="footer-verse-ref">— ${u.psalm}:105</span></p></div><nav class="footer-links" aria-label="${u.footer}"><a href="/${code}/index.html">${c.back}</a><a href="/${code}/preview.html">${c.gallery}</a><a href="/${code}/appdemo.html">${d.nav}</a><a href="/${code}/app.html">${c.get}</a><a href="/contact.html">${u.contact}</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/licenses.html">Licenses</a></nav></div><div class="footer-bottom"><span>© 2026 ORHAR.</span><a href="/${code}/index.html">${c.back}</a></div></div></footer><script src="/site.js?v=32" defer></script></body></html>`;
+  return `<!doctype html><html lang="${code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — ORHAR</title><meta name="description" content="${desc}"><meta name="theme-color" content="#0b182a"><meta name="author" content="ORHAR"><meta name="google-play-app" content="app-id=com.orhar.bible"><meta property="og:type" content="website"><meta property="og:title" content="${title} — ORHAR"><meta property="og:description" content="${desc}"><meta property="og:url" content="${canonicalUrl}"><meta property="og:image" content="https://orhar.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@orhar_app"><meta name="twitter:title" content="${title} — ORHAR"><meta name="twitter:image" content="https://orhar.com/og-image.png"><link rel="canonical" href="${canonicalUrl}"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#1A2E4A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="/site.css?v=${cssVersion}">${pageCss}<script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script></head><body${pageSlug === 'quest' ? ' class="quest-page"' : ''}><a class="skip-link" href="#main">${u.skip}</a>${header(code, pageSlug)}<main id="main">${body}</main>${footer(code)}<script src="/site.js?v=40" defer></script></body></html>`;
 }
 
 export function writeSecondaryPages(root) {
@@ -756,11 +776,94 @@ export function writeSecondaryPages(root) {
 
     // 1. Gallery Page (preview.html)
     const gallery = `<section class="gallery-hero"><div class="section-inner"><p class="eyebrow">${c.eyebrow}</p><h1>${c.title}</h1><p>${c.intro}</p></div></section><section class="section"><div class="section-inner"><div class="gallery">${localeKeys.map((key)=>{const sourceIndex=galleryCardIndex[key];const src=localizedScreenshotPaths[code][key];const label=c.cards[sourceIndex];const description=descriptions[code][sourceIndex];return `<figure class="shot reveal"><img src="${src}" alt="ORHAR — ${label}" loading="lazy" width="720" height="1600"><figcaption><h2>${label}</h2><p>${description}</p></figcaption></figure>`}).join('')}</div><div class="gallery-cta"><a class="button button-primary" href="/${code}/app.html">${c.get} ↗</a><a class="button button-secondary" href="/${code}/appdemo.html" style="margin-left: 12px;">${d.title}</a></div></div></section>`;
-    writeFileSync(resolve(root, code, 'preview.html'), shell(code, c.gallery, gallery, 'preview'));
+    writeFileSync(resolve(root, code, 'preview.html'), applyChrome(shell(code, c.gallery, gallery, 'preview'), code, 'preview'));
 
-    // 2. Download App Page (app.html)
-    const download = `<section class="download"><article class="download-card"><img class="download-phone" src="${localizedScreenshotPaths[code].home}" alt="ORHAR — ${c.cards[0]}"><div class="download-copy"><p class="eyebrow">ORHAR 1.3 · Android</p><h1>${c.download}</h1><p>${c.downloadBody}</p><div class="hero-actions"><a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.orhar.bible">${c.store} ↗</a><a class="button button-secondary" href="/${code}/preview.html">${c.view}</a></div><p class="download-note">${c.note}</p></div></article></section>`;
-    writeFileSync(resolve(root, code, 'app.html'), shell(code, c.get, download, 'app'));
+    // 2. Download / Pre-Launch Apps Hub (app.html)
+    const q = questTranslations[code] || questTranslations.en;
+    const trailerLanguage = questApp.trailers[code] ? code : 'en';
+    const trailerId = questApp.trailers[trailerLanguage];
+    const trailerUrl = `https://www.youtube.com/watch?v=${trailerId}`;
+    writeFileSync(resolve(root, code, 'app.html'), brandDocument(shell(code, c.get, '', 'app'), code, 'app', `${q.appsHubTitle} — ORHAR`, q.appsHubIntro, appsHub(code)));
+
+    // 2b. Orhar Quest Dedicated Page (quest.html)
+    const questSlides = questGallery.map(({ id, translations }) => {
+      const [title, description] = translations[code];
+      return `<figure class="shot reveal"><img src="/screenshots/quest/${q.slideLang}/${id}.webp" alt="Orhar Quest — ${escapeHtml(title)}" loading="lazy" width="720" height="1515"><figcaption><h2>${escapeHtml(title)}</h2><p>${escapeHtml(description)}</p></figcaption></figure>`;
+    }).join('');
+    const questPage = `
+    <section class="quest-hero">
+      <div class="section-inner quest-hero-grid">
+        <div>
+          <p class="eyebrow">${q.heroBadge}</p>
+          <h1>${q.heroTitle}</h1>
+          <p class="quest-subtitle">${q.heroSubtitle}</p>
+          <p class="hero-copy">${q.heroDesc}</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#quest-trailer" data-trailer-open><i class="fa-brands fa-youtube" aria-hidden="true"></i> ${q.heroCtaTrailer}</a>
+            <a class="button button-secondary" href="/${code}/index.html#newsletter">${q.heroCtaWaitlist}</a>
+          </div>
+        </div>
+        <div class="quest-hero-visual">
+          <img class="quest-mascot-hero" src="/assets/quest/quest-logo-text.webp" alt="Orhar Quest" width="720" height="423">
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">${q.howEyebrow}</p>
+          <h2 class="section-title">${q.howTitle}</h2>
+        </div>
+        <div class="icon-story-grid">
+          ${q.howSteps.map(([icon, title, text]) => `<article class="icon-story-card reveal"><span class="icon-story-symbol"><i class="fa-solid ${icon}"></i></span><h3>${title}</h3><p>${text}</p></article>`).join('')}
+        </div>
+      </div>
+    </section>
+    ${questCollections(code)}
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">${q.pillarsEyebrow}</p>
+          <h2 class="section-title">${q.pillarsTitle}</h2>
+        </div>
+        <div class="icon-story-grid">
+          ${q.pillars.map(([icon, title, text]) => `<article class="icon-story-card reveal"><span class="icon-story-symbol"><i class="fa-solid ${icon}"></i></span><h3>${title}</h3><p>${text}</p></article>`).join('')}
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-inner">
+        <article class="quest-trailer-card reveal" id="quest-trailer">
+          <div class="quest-trailer-player" data-youtube-player>
+            <a class="quest-trailer-thumb" href="${trailerUrl}" data-youtube-trigger data-video-id="${trailerId}" data-player-title="${escapeHtml(q.trailerTitle)}" target="_blank" rel="noopener noreferrer" aria-label="${q.heroCtaTrailer}">
+              <img src="${questApp.trailerThumb}" alt="${q.trailerTitle}" loading="lazy" width="1280" height="720">
+              <span class="quest-play-badge"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+            </a>
+          </div>
+          <div>
+            <p class="eyebrow">${q.ytCardTag}</p>
+            <h2 class="section-title" style="font-size:clamp(1.7rem,3vw,2.3rem)">${q.trailerTitle}</h2>
+            <span class="status-pill" lang="${trailerLanguage}">${trailerLanguage === 'fr' ? 'Français' : 'English'}</span>
+            <p>${q.trailerDesc}</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="${youtubeUrl}" target="_blank" rel="noopener noreferrer">${q.ytCardCta} ↗</a>
+              <a class="button button-secondary" href="/${code}/index.html#newsletter">${q.heroCtaWaitlist}</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">${q.galleryEyebrow}</p>
+          <h2 class="section-title">${q.galleryTitle}</h2>
+          <p class="section-intro">${q.galleryIntro}</p>
+        </div>
+        <div class="gallery quest-gallery" id="quest-gallery">${questSlides}</div>
+      </div>
+    </section>`;
+    writeFileSync(resolve(root, code, 'quest.html'), applyChrome(shell(code, q.heroTitle, questPage, 'quest', q.heroDesc), code, 'quest'));
 
     // 3. Interactive App Demo Page (appdemo.html)
     const appdemo = `
@@ -923,6 +1026,6 @@ export function writeSecondaryPages(root) {
       </div>
     </section>
     `;
-    writeFileSync(resolve(root, code, 'appdemo.html'), shell(code, d.title, appdemo, 'appdemo', d.intro));
+    writeFileSync(resolve(root, code, 'appdemo.html'), applyChrome(shell(code, d.title, appdemo, 'appdemo', d.intro), code, 'appdemo'));
   }
 }

@@ -1,5 +1,5 @@
 // ORHAR — Service Worker for offline caching
-const CACHE_NAME = 'orhar-cache-v34';
+const CACHE_NAME = 'orhar-cache-v44';
 
 const LOCALIZED_SCREEN_MODULES = {
     en: ['home','bible','reader','parobible','plan','quiz','books','mypath','meditbrary'],
@@ -17,7 +17,15 @@ const LOCALIZED_NEWSLETTER_QR = ['en','fr','es','de','it','pt','pl'].map(code =>
 const LOCALIZED_QUIZ_BUNDLES = ['en','fr','es','de','it','pt','pl'].map(code => `/assets/quiz/bundle_${code}.json`);
 
 const ASSETS_TO_CACHE = [
-    ...['en','fr','es','de','it','pt','pl'].flatMap(code => [`/${code}/`, `/${code}/preview`, `/${code}/appdemo`, `/${code}/app`, `/${code}/actuality`]),
+    ...['en','fr','es','de','it','pt','pl'].flatMap(code => [`/${code}/`, `/${code}/bible`, `/${code}/videos`, `/${code}/quest`, `/${code}/preview`, `/${code}/appdemo`, `/${code}/app`, `/${code}/actuality`]),
+    '/data/apps.json',
+    '/data/site-chrome.json',
+    '/assets/brand/orhar-wordmark.webp',
+    '/assets/quest/quest-logo.webp',
+    '/assets/quest/quest-logo-text.webp',
+    '/assets/quest/galilee-light.webp',
+    '/assets/quest/galilee-dark.webp',
+    '/assets/quest/quest-trailer-thumb.webp',
     '/preview',
     '/app',
     '/action',
@@ -32,6 +40,7 @@ const ASSETS_TO_CACHE = [
     '/manifest.json',
     '/actuality-data.json',
     '/site.css',
+    '/navigation.css?v=2',
     '/legacy-layout.css',
     '/site.js',
     '/logo.png',

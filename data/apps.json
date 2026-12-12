@@ -1,0 +1,137 @@
+{
+  "universe": {
+    "youtubeUrl": "https://www.youtube.com/@orharapp",
+    "youtubeHandle": "@orharapp"
+  },
+  "apps": [
+    {
+      "id": "orhar-bible",
+      "packageId": "com.orhar.bible",
+      "status": "in-development",
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "icon": "/logo.png",
+      "routes": {
+        "home": "/{lang}/bible",
+        "preview": "/{lang}/preview.html",
+        "demo": "/{lang}/appdemo.html",
+        "download": "/{lang}/app.html"
+      },
+      "name": "Orhar Bible",
+      "featured": true,
+      "locales": {
+        "en": {
+          "tag": "Flagship App · Android & iOS",
+          "description": "Offline Bible reading, liturgy, guided prayers, flexible plans, SianAQuiz, and contemplative Masterpieces.",
+          "discover": "Explore Orhar Bible",
+          "status": "In Development"
+        },
+        "fr": {
+          "tag": "Application phare · Android & iOS",
+          "description": "Lecture biblique hors ligne, liturgie, prières guidées, plans flexibles, SianAQuiz et Masterpieces contemplatifs.",
+          "discover": "Découvrir Orhar Bible",
+          "status": "En développement"
+        },
+        "es": {
+          "tag": "App principal · Android & iOS",
+          "description": "Lectura bíblica sin conexión, liturgia, oraciones guiadas, planes flexibles, SianAQuiz y Masterpieces contemplativos.",
+          "discover": "Explorar Orhar Bible",
+          "status": "En desarrollo"
+        },
+        "de": {
+          "tag": "Haupt-App · Android & iOS",
+          "description": "Offline-Bibellektüre, Liturgie, geführte Gebete, flexible Lesepläne, SianAQuiz und kontemplative Masterpieces.",
+          "discover": "Orhar Bible entdecken",
+          "status": "In Entwicklung"
+        },
+        "it": {
+          "tag": "App principale · Android & iOS",
+          "description": "Lettura biblica offline, liturgia, preghiere guidate, piani flessibili, SianAQuiz e Masterpieces contemplativi.",
+          "discover": "Scopri Orhar Bible",
+          "status": "In sviluppo"
+        },
+        "pt": {
+          "tag": "App principal · Android & iOS",
+          "description": "Leitura bíblica offline, liturgia, orações guiadas, planos flexíveis, SianAQuiz e Masterpieces contemplativos.",
+          "discover": "Explorar Orhar Bible",
+          "status": "Em desenvolvimento"
+        },
+        "pl": {
+          "tag": "Główna aplikacja · Android i iOS",
+          "description": "Czytanie Biblii offline, liturgia, prowadzone modlitwy, elastyczne plany, SianAQuiz i kontemplacyjne Masterpieces.",
+          "discover": "Poznaj Orhar Bible",
+          "status": "W trakcie tworzenia"
+        }
+      }
+    },
+    {
+      "id": "orhar-quest",
+      "packageId": "com.orhar.quest",
+      "status": "in-development",
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "icon": "/assets/quest/quest-logo.webp",
+      "logoText": "/assets/quest/quest-logo-text.webp",
+      "mascot": "/assets/quest/mascot-lamp.webp",
+      "trailerThumb": "/assets/quest/quest-trailer-thumb.webp",
+      "trailers": {
+        "en": "M1YNMJeorsU",
+        "fr": "EB7XIiti0sY"
+      },
+      "routes": {
+        "home": "/{lang}/quest",
+        "download": "/{lang}/app.html"
+      },
+      "name": "Orhar Quest",
+      "featured": false,
+      "locales": {
+        "en": {
+          "tag": "Narrative Puzzle Game · Family",
+          "description": "Gestures of the Word — explore Bible stories together through illustrated scenes, Scripture passages, and hands-on puzzles.",
+          "discover": "Discover Orhar Quest",
+          "status": "In Development"
+        },
+        "fr": {
+          "tag": "Jeu de puzzle narratif · Famille",
+          "description": "Les Gestes de la Parole — explorez les récits bibliques en famille à travers des scènes illustrées et des puzzles tactiles.",
+          "discover": "Découvrir Orhar Quest",
+          "status": "En développement"
+        },
+        "es": {
+          "tag": "Rompecabezas narrativo · Familia",
+          "description": "Los Gestos de la Palabra — explora en familia los relatos bíblicos mediante escenas ilustradas y rompecabezas táctiles.",
+          "discover": "Descubrir Orhar Quest",
+          "status": "En desarrollo"
+        },
+        "de": {
+          "tag": "Narratives Rätselspiel · Familie",
+          "description": "Die Gesten des Wortes — entdeckt als Familie biblische Geschichten durch illustrierte Szenen und Rätsel zum Anfassen.",
+          "discover": "Orhar Quest entdecken",
+          "status": "In Entwicklung"
+        },
+        "it": {
+          "tag": "Puzzle narrativo · Famiglia",
+          "description": "I Gesti della Parola — scoprite in famiglia i racconti della Bibbia attraverso scene illustrate e puzzle tattili.",
+          "discover": "Scopri Orhar Quest",
+          "status": "In sviluppo"
+        },
+        "pt": {
+          "tag": "Puzzle narrativo · Família",
+          "description": "Os Gestos da Palavra — descobre em família os relatos da Bíblia com cenas ilustradas e puzzles táteis.",
+          "discover": "Descobrir Orhar Quest",
+          "status": "Em desenvolvimento"
+        },
+        "pl": {
+          "tag": "Narracyjna gra logiczna · Rodzina",
+          "description": "Gesty Słowa — odkrywajcie wspólnie historie biblijne dzięki ilustrowanym scenom i dotykowym łamigłówkom.",
+          "discover": "Odkryj Orhar Quest",
+          "status": "W trakcie tworzenia"
+        }
+      }
+    }
+  ]
+}

@@ -8,16 +8,22 @@ const serviceWorker = readFileSync(resolve(root,'service-worker.js'),'utf8');
 const sharedScript = readFileSync(resolve(root,'site.js'),'utf8');
 const headers = readFileSync(resolve(root,'_headers'),'utf8');
 const oldShots = ['bible-reader.jpg','bible-versions.jpg','home-daily-verse.jpg','notes.jpg','quiz.jpg','random-verse.jpg','reading-plan.jpg','spiritual-books.jpg'];
+const questSeasons = JSON.parse(readFileSync(resolve(root, 'data/quest-seasons.json'), 'utf8'));
+const questChapters = JSON.parse(readFileSync(resolve(root, 'data/quest-chapters.json'), 'utf8'));
+const questGallery = JSON.parse(readFileSync(resolve(root, 'data/quest-gallery.json'), 'utf8'));
+const questApp = JSON.parse(readFileSync(resolve(root, 'data/apps.json'), 'utf8')).apps.find(app => app.id === 'orhar-quest');
 let checks = 0;
 function assert(condition, message) { if (!condition) throw new Error(message); checks++; }
 for (const code of languages) {
-  for (const page of ['index.html','preview.html','app.html','actuality.html','appdemo.html']) {
+  for (const page of ['index.html','bible.html','videos.html','quest.html','preview.html','app.html','actuality.html','appdemo.html']) {
     const fullPath = resolve(root, code, page);
     const html = readFileSync(fullPath, 'utf8');
     assert(html.includes(`<html lang="${code}">`), `${code}/${page}: language missing`);
-    assert(html.includes('/site.css?v=31'), `${code}/${page}: current stylesheet version missing`);
-    assert(html.includes('/site.js?v=32'), `${code}/${page}: shared header/footer script missing`);
-    assert(html.includes(`/${code}/preview`), `${code}/${page}: gallery link missing`);
+    assert(html.includes('/site.css?v=39'), `${code}/${page}: current stylesheet version missing`);
+    assert(html.includes('/site.js?v=40'), `${code}/${page}: shared header/footer script missing`);
+    assert(html.includes('<img src="/logo.png" alt=""><img class="brand-wordmark"'), `${code}/${page}: original icon and image lettering missing`);
+    assert(html.includes('data-shared-navigation'), `${code}/${page}: shared application navigation missing`);
+    assert(html.includes(`href="/${code}/bible"`) && html.includes(`href="/${code}/quest"`), `${code}/${page}: application hierarchy incomplete`);
     if (page !== 'app.html') assert(html.includes(`/${code}/app`), `${code}/${page}: app link missing`);
     assert(!oldShots.some(name => html.includes(name)), `${code}/${page}: old screenshot linked`);
     for (const image of html.matchAll(/src="(\/screenshots\/[^"?]+)(?:\?[^"]*)?"/g)) {
@@ -48,16 +54,17 @@ for (const code of languages) {
   }
   const home = readFileSync(resolve(root,code,'index.html'),'utf8');
   assert(home.includes('id="faq"'), `${code}: FAQ section missing`);
-  assert(home.includes('href="#faq"'), `${code}: FAQ nav link missing`);
+  const bible = readFileSync(resolve(root,code,'bible.html'),'utf8');
+  assert(bible.includes('href="#faq"') || bible.includes(`/bible#faq`), `${code}: Bible FAQ link missing`);
   assert(home.includes('FAQPage'), `${code}: FAQPage JSON-LD schema missing`);
   assert(home.includes('google-play-app'), `${code}: google-play-app meta missing`);
-  assert(home.includes(`/assets/videos/${code}/teaser.mp4`), `${code}: localized mp4 teaser missing`);
-  assert(home.includes(`/assets/videos/${code}/teaser.webm`), `${code}: localized webm teaser missing`);
+  assert(bible.includes(`/assets/videos/${code}/teaser.mp4`), `${code}: localized mp4 teaser missing`);
+  assert(bible.includes(`/assets/videos/${code}/teaser.webm`), `${code}: localized webm teaser missing`);
   assert(existsSync(resolve(root, 'assets', 'videos', code, 'teaser.mp4')), `${code}: teaser.mp4 missing on disk`);
   assert(existsSync(resolve(root, 'assets', 'videos', code, 'teaser.webm')), `${code}: teaser.webm missing on disk`);
   assert(existsSync(resolve(root, 'assets', 'videos', code, 'reader.mp4')), `${code}: reader.mp4 missing on disk`);
   assert(existsSync(resolve(root, 'assets', 'videos', code, 'reader.webm')), `${code}: reader.webm missing on disk`);
-  assert((home.match(/class="feature reveal"/g)||[]).length===13, `${code}: module grid incomplete`);
+  assert((bible.match(/class="feature reveal"/g)||[]).length===13, `${code}: module grid incomplete`);
   const gallery = readFileSync(resolve(root,code,'preview.html'),'utf8');
   assert((gallery.match(/class="shot reveal"/g)||[]).length===Object.keys(localizedScreenshotPaths[code]).length, `${code}: localized gallery incomplete`);
   for (const [module, path] of Object.entries(localizedScreenshotPaths[code])) {
@@ -74,8 +81,55 @@ for (const code of languages) {
   assert(!Object.hasOwn(localizedScreenshotPaths[code], 'prayers'), `${code}: prayers should not appear in the gallery`);
   assert(!gallery.includes('/screenshots/app-home-2026.webp'), `${code}: shared Home image found in localized gallery`);
   assert(!gallery.includes('/screenshots/app-quiz-2026.webp'), `${code}: account-specific quiz image found`);
+  assert(home.includes('id="universe"'), `${code}: ORHAR Universe section missing`);
+  assert(home.indexOf('class="brand-featured-app') < home.indexOf('id="quest-discovery"'), `${code}: Bible must precede Quest`);
+  assert(!/<video\b|autoplay/.test(home), `${code}: brand entrance must not autoplay media`);
+  assert((home.match(/<audio controls preload="none"/g) || []).length === 2, `${code}: audio must wait for interaction`);
+  assert(!/amazon\.|amzn\.to/i.test(home), `${code}: unapproved external publishing link in brand entrance`);
+  assert(home.includes('id="spirit"') && home.includes('id="newsletter"'), `${code}: brand story/newsletter missing`);
+  assert(bible.includes(`href="https://orhar.com/${code}/bible"`), `${code}: Bible canonical incorrect`);
+  assert(bible.includes('"name":"Orhar Bible"'), `${code}: Bible application schema missing`);
+  const videos = readFileSync(resolve(root,code,'videos.html'),'utf8');
+  assert(videos.includes('data-video-id="EB7XIiti0sY"') && videos.includes('data-video-id="M1YNMJeorsU"'), `${code}: video catalogue incomplete`);
+  assert(!/<iframe\b/i.test(videos), `${code}: video catalogue loaded a player before interaction`);
+  assert(home.includes('https://www.youtube.com/@orharapp'), `${code}: YouTube link missing`);
+  const questPage = readFileSync(resolve(root,code,'quest.html'),'utf8');
+  assert(questPage.includes('/assets/quest/quest-logo-text.webp'), `${code}/quest.html: Quest logo-text missing`);
+  assert(questPage.includes('/assets/quest/quest-trailer-thumb.webp'), `${code}/quest.html: trailer thumb missing`);
+  assert(questPage.includes('https://www.youtube.com/@orharapp'), `${code}/quest.html: YouTube link missing`);
+  const trailerId = questApp.trailers[code] || questApp.trailers.en;
+  assert(/^[\w-]{11}$/.test(trailerId), `${code}/quest.html: invalid trailer ID`);
+  assert(questPage.includes(`data-video-id="${trailerId}"`), `${code}/quest.html: incorrect trailer language`);
+  assert(questPage.includes('href="#quest-trailer" data-trailer-open'), `${code}/quest.html: hero must open the inline trailer`);
+  assert(questPage.includes(`href="https://www.youtube.com/watch?v=${trailerId}"`), `${code}/quest.html: no-JavaScript video fallback missing`);
+  assert(!/<iframe\b/i.test(questPage), `${code}/quest.html: third-party player must wait for a click`);
+  assert(questPage.includes('data-season-carousel'), `${code}/quest.html: season carousel missing`);
+  assert(questPage.includes('class="quest-page"'), `${code}/quest.html: themed Galilee background scope missing`);
+  assert(questPage.includes('data-season-toggle'), `${code}/quest.html: full season collection toggle missing`);
+  assert((questPage.match(/class="quest-banner-card quest-journey-card"/g) || []).length === questSeasons.length, `${code}/quest.html: season journey maps incomplete`);
+  assert((questPage.match(/class="quest-banner-card quest-chapter-card"/g) || []).length === questChapters.length, `${code}/quest.html: chapter banners incomplete`);
+  assert((questPage.match(/data-season-carousel data-loop="true"/g) || []).length === 2, `${code}/quest.html: both collections must loop independently`);
+  assert((questPage.match(/data-autoplay-delay="7000"/g) || []).length === 2, `${code}/quest.html: both collections must advance every seven seconds`);
+  assert((questPage.match(/data-season-autoplay aria-controls=/g) || []).length === 2, `${code}/quest.html: both collections need independent pause controls`);
+  for (const season of questSeasons) {
+    assert(questPage.includes(`src="${season.image}"`) && existsSync(resolve(root, season.image.slice(1))), `${code}/quest.html: missing banner ${season.id}`);
+    assert(season.image.startsWith('/assets/quest/journeys/') && season.height > season.width, `${code}/quest.html: season must use its portrait journey map`);
+    assert(questPage.includes(season.titles[code].replaceAll('&', '&amp;')), `${code}/quest.html: season title not localized: ${season.id}`);
+  }
+  for (const chapter of questChapters) {
+    assert(chapter.chapterNumber === (chapter.seasonOrder - 1) % 15 + 1, `${code}: incorrect chapter progression for ${chapter.seasonId}`);
+    assert(questPage.includes(`data-chapter-id="${chapter.chapterId}"`) && questPage.includes(`src="${chapter.image}"`), `${code}: chapter mapping missing`);
+    assert(existsSync(resolve(root,chapter.image.slice(1))), `${code}: chapter artwork missing`);
+    assert(questPage.includes(chapter.titles[code].replaceAll('&','&amp;').replaceAll('"','&quot;')), `${code}: chapter title not localized`);
+  }
+  assert((questPage.match(/<figcaption><h2>/g) || []).length === questGallery.length, `${code}/quest.html: mockup captions incomplete`);
+  assert(!/\/screenshots\/quest\/\w+\/(06|08)\.webp/.test(questPage), `${code}/quest.html: duplicate mockups retained`);
+  for (const shot of questGallery) {
+    assert(questPage.includes(`/screenshots/quest/${code === 'fr' ? 'fr' : 'en'}/${shot.id}.webp`), `${code}/quest.html: incorrect screenshot locale for ${shot.id}`);
+    assert(questPage.includes(shot.translations[code][0]), `${code}/quest.html: localized caption missing for ${shot.id}`);
+  }
   const news = readFileSync(resolve(root,code,'actuality.html'),'utf8');
-  assert((news.match(/class="news-card reveal"/g)||[]).length===4, `${code}: news incomplete`);
+  assert((news.match(/class="news-card reveal"/g)||[]).length===5, `${code}: news incomplete`);
   assert(news.includes('BreadcrumbList'), `${code}/actuality.html: BreadcrumbList schema missing`);
   assert(news.includes('google-play-app'), `${code}/actuality.html: google-play-app meta missing`);
   if (code !== 'en') assert(!home.includes('A home shaped around today'), `${code}: English fallback found`);
@@ -84,7 +138,7 @@ for (const name of oldShots) assert(!existsSync(resolve(root,'screenshots',name)
 for (const page of ['404.html','action.html','contact.html','privacy.html','terms.html','licenses.html']) {
   const html = readFileSync(resolve(root,page),'utf8');
   assert(html.includes('/legacy-layout.css'), `${page}: shared layout missing`);
-  assert(html.includes('/site.js?v=32'), `${page}: shared header/footer script missing`);
+  assert(/\/site\.js\?v=\d+/.test(html), `${page}: shared header/footer script missing`);
   assert(html.includes('class="logo-container"'), `${page}: brand link missing`);
 }
 assert(readFileSync(resolve(root,'updates.html'),'utf8').includes('/actuality'), 'Updates route does not lead to current news');
@@ -96,8 +150,18 @@ assert(sitemap.includes('/appdemo'), 'sitemap.xml: appdemo missing');
 assert(!sitemap.includes('.html'), 'sitemap.xml: redirecting .html URL retained');
 assert(existsSync(resolve(root,'assets/audio/garden_of_god_ambient.m4a')), 'Garden of God audio file missing');
 assert(existsSync(resolve(root,'assets/audio/piano_sacre_ambient.m4a')), 'Piano Sacre audio file missing');
-assert(serviceWorker.includes("orhar-cache-v34"), 'Service worker cache version is stale');
-assert(sharedScript.includes("/service-worker.js?v=34"), 'Service worker URL must match the v34 release cache');
+assert(existsSync(resolve(root,'data/apps.json')), 'data/apps.json missing');
+assert(existsSync(resolve(root,'assets/quest/quest-logo.webp')), 'Quest logo missing');
+assert(existsSync(resolve(root,'assets/quest/quest-logo-text.webp')), 'Quest logo-text missing');
+assert(existsSync(resolve(root,'assets/quest/quest-trailer-thumb.webp')), 'Quest trailer thumb missing');
+for (const mode of ['light', 'dark']) {
+  assert(existsSync(resolve(root, `assets/quest/galilee-${mode}.webp`)), `Quest ${mode} background missing`);
+  assert(serviceWorker.includes(`/assets/quest/galilee-${mode}.webp`), `Quest ${mode} background not cached`);
+}
+assert(existsSync(resolve(root,'assets/brand/orhar-wordmark.webp')), 'ORHAR image lettering missing');
+assert(serviceWorker.includes('/assets/brand/orhar-wordmark.webp'), 'ORHAR lettering not cached');
+assert(serviceWorker.includes("orhar-cache-v44"), 'Service worker cache version is stale');
+assert(sharedScript.includes("/service-worker.js?v=44"), 'Service worker URL must match the v44 release cache');
 assert(sharedScript.includes("updateViaCache: 'none'"), 'Service worker update must bypass HTTP cache');
 assert(sharedScript.includes("controllerchange"), 'Service worker activation must refresh the current page');
 assert(headers.includes('/service-worker.js') && headers.includes('no-cache, no-store, must-revalidate'), 'Service worker cache headers are not strict enough');

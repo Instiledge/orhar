@@ -1,0 +1,65 @@
+[
+  {"id":"01","translations":{
+    "fr":["Votre voyage commence ici","Retrouvez les saisons, les chapitres et votre parcours sur une carte illustrée des récits bibliques."],
+    "en":["Your journey starts here","Explore seasons, chapters, and your progress on an illustrated map of Bible stories."],
+    "es":["Tu viaje empieza aquí","Descubre temporadas, capítulos y tu recorrido en un mapa ilustrado de relatos bíblicos."],
+    "de":["Hier beginnt deine Reise","Entdecke Staffeln, Kapitel und deinen Fortschritt auf einer illustrierten Karte biblischer Geschichten."],
+    "it":["Il tuo viaggio inizia qui","Scopri stagioni, capitoli e il tuo percorso su una mappa illustrata dei racconti biblici."],
+    "pt":["A sua viagem começa aqui","Explore temporadas, capítulos e o seu percurso num mapa ilustrado de histórias bíblicas."],
+    "pl":["Tutaj zaczyna się twoja podróż","Odkrywaj sezony, rozdziały i swoje postępy na ilustrowanej mapie opowieści biblijnych."]
+  }},
+  {"id":"02","translations":{
+    "fr":["Un récit, une mission","Découvrez le passage biblique, les objectifs et la difficulté avant de vous lancer dans chaque puzzle."],
+    "en":["A story, a mission","Discover the Scripture passage, objectives, and difficulty before starting each puzzle."],
+    "es":["Un relato, una misión","Descubre el pasaje bíblico, los objetivos y la dificultad antes de empezar cada rompecabezas."],
+    "de":["Eine Geschichte, eine Aufgabe","Entdecke die Bibelstelle, die Ziele und den Schwierigkeitsgrad vor jedem Rätsel."],
+    "it":["Un racconto, una missione","Scopri il passo biblico, gli obiettivi e la difficoltà prima di iniziare ogni puzzle."],
+    "pt":["Uma história, uma missão","Descubra a passagem bíblica, os objetivos e a dificuldade antes de começar cada puzzle."],
+    "pl":["Opowieść i zadanie","Poznaj fragment Pisma, cele i poziom trudności przed rozpoczęciem każdej łamigłówki."]
+  }},
+  {"id":"03","translations":{
+    "fr":["Les gestes font avancer le récit","Reliez les symboles voisins, remplissez les objectifs et découvrez la scène biblique au fil du jeu."],
+    "en":["Gestures bring the story to life","Connect neighbouring symbols, complete objectives, and discover the biblical scene as you play."],
+    "es":["Los gestos dan vida al relato","Conecta símbolos vecinos, completa los objetivos y descubre la escena bíblica mientras juegas."],
+    "de":["Gesten machen die Geschichte lebendig","Verbinde benachbarte Symbole, erreiche die Ziele und entdecke beim Spielen die biblische Szene."],
+    "it":["I gesti danno vita al racconto","Collega i simboli vicini, completa gli obiettivi e scopri la scena biblica mentre giochi."],
+    "pt":["Os gestos dão vida à história","Ligue símbolos vizinhos, cumpra os objetivos e descubra a cena bíblica enquanto joga."],
+    "pl":["Gesty ożywiają opowieść","Łącz sąsiadujące symbole, realizuj cele i odkrywaj scenę biblijną podczas gry."]
+  }},
+  {"id":"04","translations":{
+    "fr":["Une victoire à méditer","Célébrez les étoiles gagnées et prenez le temps de relire la Parole avant de poursuivre le voyage."],
+    "en":["A victory to reflect on","Celebrate the stars you earned and pause with Scripture before continuing your journey."],
+    "es":["Una victoria para meditar","Celebra las estrellas ganadas y vuelve a la Palabra antes de continuar tu viaje."],
+    "de":["Ein Sieg zum Innehalten","Freue dich über deine Sterne und verweile bei der Schrift, bevor deine Reise weitergeht."],
+    "it":["Una vittoria da meditare","Festeggia le stelle conquistate e soffermati sulla Parola prima di continuare il viaggio."],
+    "pt":["Uma vitória para meditar","Celebre as estrelas conquistadas e releia a Palavra antes de continuar a viagem."],
+    "pl":["Zwycięstwo i chwila refleksji","Ciesz się zdobytymi gwiazdami i zatrzymaj się przy Słowie, zanim wyruszysz dalej."]
+  }},
+  {"id":"05","translations":{
+    "fr":["La Parole au cœur du jeu","Dépliez le passage biblique directement dans le puzzle pour relier chaque geste au récit qui l’inspire."],
+    "en":["Scripture at the heart of play","Expand the Bible passage within the puzzle and connect each gesture to the story that inspires it."],
+    "es":["La Palabra en el centro del juego","Despliega el pasaje bíblico en el rompecabezas y conecta cada gesto con el relato que lo inspira."],
+    "de":["Die Schrift mitten im Spiel","Öffne die Bibelstelle direkt im Rätsel und verbinde jede Geste mit ihrer Geschichte."],
+    "it":["La Parola al centro del gioco","Apri il passo biblico nel puzzle e collega ogni gesto al racconto che lo ispira."],
+    "pt":["A Palavra no centro do jogo","Abra a passagem bíblica no puzzle e ligue cada gesto à história que o inspira."],
+    "pl":["Słowo w sercu gry","Rozwiń fragment Biblii w łamigłówce i połącz każdy gest z opowieścią, która go inspiruje."]
+  }},
+  {"id":"07","translations":{
+    "fr":["Chaque pas compte","Suivez votre série quotidienne, votre progression par difficulté et les étoiles réunies au fil des saisons."],
+    "en":["Every step counts","Track your daily streak, progress by difficulty, and stars collected across the seasons."],
+    "es":["Cada paso cuenta","Sigue tu racha diaria, tu progreso por dificultad y las estrellas reunidas durante las temporadas."],
+    "de":["Jeder Schritt zählt","Verfolge deine Tagesserie, deinen Fortschritt nach Schwierigkeit und die gesammelten Sterne."],
+    "it":["Ogni passo conta","Segui la tua serie quotidiana, i progressi per difficoltà e le stelle raccolte nelle stagioni."],
+    "pt":["Cada passo conta","Acompanhe a sua sequência diária, o progresso por dificuldade e as estrelas reunidas nas temporadas."],
+    "pl":["Każdy krok się liczy","Śledź codzienną serię, postępy według trudności i gwiazdy zebrane w kolejnych sezonach."]
+  }},
+  {"id":"09","translations":{
+    "fr":["Prolonger le récit dans la prière","Écoutez une méditation guidée liée au chapitre et retrouvez un moment de calme après le jeu."],
+    "en":["Continue the story in prayer","Listen to a guided meditation inspired by the chapter and enjoy a quiet moment after playing."],
+    "es":["Continúa el relato en la oración","Escucha una meditación guiada vinculada al capítulo y disfruta de un momento de calma tras jugar."],
+    "de":["Die Geschichte im Gebet weitertragen","Höre eine geführte Meditation zum Kapitel und finde nach dem Spielen einen Moment der Ruhe."],
+    "it":["Proseguire il racconto nella preghiera","Ascolta una meditazione guidata legata al capitolo e ritrova un momento di calma dopo il gioco."],
+    "pt":["Continuar a história na oração","Ouça uma meditação guiada ligada ao capítulo e encontre um momento de calma depois de jogar."],
+    "pl":["Kontynuuj opowieść w modlitwie","Posłuchaj medytacji związanej z rozdziałem i znajdź chwilę spokoju po grze."]
+  }}
+]

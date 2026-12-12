@@ -1,7 +1,48 @@
 {
-  "version": "1.3.1",
-  "lastUpdated": "2026-09-30",
+  "version": "1.4.0",
+  "lastUpdated": "2026-11-30",
   "updates": [
+    {
+      "id": "update-005",
+      "date": "2026-11-30",
+      "translations": {
+        "en": {
+          "badge": "✨ ORHAR Universe",
+          "title": "Orhar Quest & Official YouTube Channel (@orharapp)",
+          "content": "The ORHAR Universe expands! Discover Orhar Quest — our upcoming family narrative Bible puzzle game — and watch the official FR & EN trailers on our new YouTube channel @orharapp."
+        },
+        "fr": {
+          "badge": "✨ Univers ORHAR",
+          "title": "Orhar Quest & Chaîne YouTube officielle (@orharapp)",
+          "content": "L’univers ORHAR s’agrandit ! Découvrez Orhar Quest — notre futur jeu familial de puzzles bibliques narratifs — et regardez les trailers officiels FR & EN sur notre nouvelle chaîne YouTube @orharapp."
+        },
+        "de": {
+          "badge": "✨ ORHAR-Universum",
+          "title": "Orhar Quest & offizieller YouTube-Kanal (@orharapp)",
+          "content": "Das ORHAR-Universum wächst! Entdeckt Orhar Quest — unser kommendes narratives Bibel-Rätselspiel für Familien — und seht die offiziellen Trailer (FR & EN) auf @orharapp."
+        },
+        "es": {
+          "badge": "✨ Universo ORHAR",
+          "title": "Orhar Quest y canal oficial de YouTube (@orharapp)",
+          "content": "¡El universo ORHAR crece! Descubre Orhar Quest — nuestro próximo juego narrativo de rompecabezas bíblicos en familia — y mira los tráileres oficiales (FR y EN) en @orharapp."
+        },
+        "it": {
+          "badge": "✨ Universo ORHAR",
+          "title": "Orhar Quest e canale YouTube ufficiale (@orharapp)",
+          "content": "L’universo ORHAR cresce! Scopri Orhar Quest — il nostro prossimo puzzle game biblico narrativo per famiglie — e guarda i trailer ufficiali (FR e EN) su @orharapp."
+        },
+        "pt": {
+          "badge": "✨ Universo ORHAR",
+          "title": "Orhar Quest e canal oficial do YouTube (@orharapp)",
+          "content": "O universo ORHAR está a crescer! Descobre Orhar Quest — o nosso futuro jogo narrativo de puzzles bíblicos em família — e vê os trailers oficiais (FR e EN) em @orharapp."
+        },
+        "pl": {
+          "badge": "✨ Uniwersum ORHAR",
+          "title": "Orhar Quest i oficjalny kanał YouTube (@orharapp)",
+          "content": "Uniwersum ORHAR się powiększa! Poznaj Orhar Quest — naszą nadchodzącą rodzinną grę z biblijnymi łamigłówkami narracyjnymi — i zobacz oficjalne zwiastuny (FR i EN) na @orharapp."
+        }
+      }
+    },
     {
       "id": "update-004",
       "date": "2026-09-30",

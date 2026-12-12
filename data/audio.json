@@ -1,0 +1,14 @@
+[
+  {
+    "id": "garden-of-god",
+    "title": "Garden of God",
+    "src": "/assets/audio/garden_of_god_ambient.m4a",
+    "icon": "fa-leaf"
+  },
+  {
+    "id": "piano-sacre",
+    "title": "Piano Sacré",
+    "src": "/assets/audio/piano_sacre_ambient.m4a",
+    "icon": "fa-music"
+  }
+]

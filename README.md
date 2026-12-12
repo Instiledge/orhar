@@ -1,5 +1,26 @@
 # ORHAR — The Mountain of Light ⛰️✨
 
+The localized entrance now presents the **ORHAR brand**. **Orhar Bible** is the flagship application at `/[lang]/bible`; **Orhar Quest** is the second application at `/[lang]/quest`. Both are currently in development. Their galleries, demos, audio previews and trailers remain accessible through the shared application hierarchy.
+
+Local preview with production-style clean URLs and audio/video range requests:
+
+```bash
+node scripts/serve-local.mjs
+# http://127.0.0.1:8098/fr/
+```
+
+Build and verify:
+
+```bash
+node scripts/build-homepages.mjs
+node scripts/check-site.mjs
+node scripts/check-navigation.mjs
+```
+
+Shared navigation and footers are rendered by `scripts/site-shell.mjs`. Application metadata and localized descriptions live in `data/apps.json`; `data/audio.json` and `data/videos.json` select public media. The brand entrance is authored in `scripts/brand-content.mjs` and `scripts/brand-pages.mjs`. `data/site-chrome.json` is generated for the existing utility pages.
+
+Use only approved brand assets in website data registries.
+
 <div align="center">
   <img src="logo.png" alt="ORHAR Logo" width="130" />
   <br />
@@ -31,8 +52,10 @@ The website is structured with dedicated localized sections and centralized supp
 
 | Section / Page | Route | Description |
 | :--- | :--- | :--- |
-| **🏠 Homepage** | `/[lang]/index.html` | Hero banner, news alert, daily Scripture carousel, core feature highlights, reading tools, interactive theme picker, and newsletter. |
-| **📱 App & Download** | `/[lang]/app.html` | Official Android download hub with Google Play deep-linking and store fallbacks. |
+| **🏠 Brand homepage** | `/[lang]/` | ORHAR vision, flagship Bible application, Quest, listening previews, video spotlight, news and newsletter. |
+| **📖 Orhar Bible** | `/[lang]/bible` | Dedicated presentation with the existing Scripture carousel, features, reading tools, themes and FAQ. |
+| **📱 Applications** | `/[lang]/app` | Catalogue of applications and their current development status. |
+| **🎬 Videos** | `/[lang]/videos` | Official FR/EN trailers, loaded only after a click. |
 | **🖼️ Gallery Showcase** | `/[lang]/preview.html` | Interactive showcase displaying real, high-resolution application screenshots in each language. |
 | **📰 News & Updates** | `/[lang]/actuality.html` | Dynamic feed of new releases, feature announcements, and updates powered by `actuality-data.json`. |
 | **💌 Contact & Support** | `contact.html` | Support center with contact form, FAQ, volunteer contribution info, and donation details. |
@@ -105,7 +128,7 @@ Open `http://localhost:8080/fr/index.html` (or any other language route) in your
 When updating translations, navigation headers, or templates, re-run the build generator:
 
 ```bash
-# Rebuilds all 7 localized homepages, preview, app and actuality pages
+# Rebuilds the 8 localized page types in all 7 languages
 node scripts/build-homepages.mjs
 ```
 
@@ -170,7 +193,7 @@ To keep the GitHub repository and GitHub Pages site lightweight and fast:
 
 ## 📱 Mobile Application
 
-The official Android package identifier is `com.orhar.bible`. The website links to Google Play, with automatic detection and fallbacks for regions where rollout is in progress.
+The Android package identifiers are `com.orhar.bible` and `com.orhar.quest`. Both applications are currently in development; store availability is configured through the application catalogue when a release is ready.
 
 ---
 
@@ -189,7 +212,7 @@ The official Android package identifier is `com.orhar.bible`. The website links 
 | 🌐 **Official Website** | [orhar.com](https://orhar.com) |
 | 📧 **Contact & Support** | [contact@orhar.com](mailto:contact@orhar.com) |
 | 🔒 **Security Inquiries** | [contact@orhar.com](mailto:contact@orhar.com) |
-| 📱 **Android App** | Available on [Google Play](https://play.google.com/store/apps/details?id=com.orhar.bible) |
+| 📱 **Applications** | In development — see the application catalogue for launch updates. |
 
 ---
 

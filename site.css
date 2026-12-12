@@ -1,3 +1,4 @@
+@import url("/navigation.css?v=2");
 :root {
   color-scheme: light;
   --ink: #13263d;
@@ -1865,7 +1866,7 @@ html[data-theme="dark"] .brand-mark {
   background-position: center;
   border-color: var(--line);
 }
-html[data-theme="dark"] .brand img,
+html[data-theme="dark"] .brand img:not(.brand-wordmark),
 html[data-theme="dark"] .brand-mark img {
   background: #fffaf0;
 }
@@ -2049,4 +2050,350 @@ html[data-theme="dark"] .icon-story-symbol {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* ========== ORHAR UNIVERSE & ORHAR QUEST ========== */
+.hero-app-pills {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-top: 16px;
+}
+.hero-app-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 999px;
+  font-size: .82rem; font-weight: 600; text-decoration: none;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  color: rgba(255,255,255,.92);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.hero-app-pill:hover, .hero-app-pill:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  background: rgba(213,183,125,.16);
+}
+.status-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 999px;
+  font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  background: rgba(213,183,125,.16); color: var(--gold-deep);
+  border: 1px solid rgba(154,99,44,.26);
+}
+html[data-theme="dark"] .status-pill {
+  color: var(--gold);
+  border-color: rgba(223,197,141,.3);
+}
+
+.universe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.universe-card {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 36px rgba(18,35,57,.06);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.universe-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow);
+}
+.universe-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 18px;
+}
+.universe-card-icon {
+  width: 58px; height: 58px; border-radius: 16px; object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+.universe-card-mascot {
+  width: 64px; height: 64px; object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.18));
+}
+.universe-card-yt-badge {
+  width: 58px; height: 58px; border-radius: 16px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, #c4302b, #8f1d19);
+  color: #fff; font-size: 1.5rem;
+  box-shadow: 0 8px 20px rgba(196,48,43,.28);
+}
+.universe-card .eyebrow { margin-bottom: 6px; }
+.universe-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--display); font-size: 1.75rem; line-height: 1.15;
+}
+.universe-card p { margin: 0 0 20px; color: var(--ink-soft); font-size: .95rem; }
+.universe-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+
+.quest-page {
+  --orhar-bg-art: url('/assets/quest/galilee-light.webp');
+  background-image: linear-gradient(color-mix(in srgb, var(--paper) 90%, transparent), color-mix(in srgb, var(--paper) 90%, transparent)), var(--orhar-bg-art);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+html[data-theme="dark"] .quest-page { --orhar-bg-art: url('/assets/quest/galilee-dark.webp'); }
+.quest-hero {
+  position: relative; isolation: isolate;
+  padding: 76px 0 68px;
+  background: linear-gradient(155deg, var(--navy-deep), var(--navy) 65%, #2d241c);
+  color: #fff;
+}
+.quest-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--orhar-bg-art) right top / min(780px, 90vw) no-repeat;
+  opacity: .38;
+  mask-image: linear-gradient(to right, transparent, #000 70%);
+  mask-size: min(780px, 90vw) 100%;
+  mask-position: right;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+.quest-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr);
+  gap: 40px; align-items: center;
+}
+.quest-hero h1 {
+  margin: 10px 0 8px;
+  font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05;
+}
+.quest-subtitle {
+  margin: 0 0 18px;
+  font-family: var(--display); font-style: italic; font-size: 1.45rem;
+  color: var(--gold);
+}
+.quest-hero-visual {
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+}
+.quest-mascot-hero {
+  width: min(260px, 70%); height: auto;
+  filter: drop-shadow(0 24px 44px rgba(0,0,0,.45));
+}
+.quest-banners-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 40px) / 3);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+  padding-bottom: 12px;
+}
+.quest-banner-card {
+  margin: 0; border-radius: 20px; overflow: hidden;
+  background: var(--paper-deep); border: 1px solid var(--line);
+  scroll-snap-align: start;
+}
+.quest-banner-card img {
+  width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; object-position: center;
+}
+.quest-gallery .shot img {
+  aspect-ratio: 720 / 1515;
+  object-fit: contain;
+}
+.quest-banner-card figcaption {
+  padding: 12px 16px; font-weight: 600; font-size: .92rem; text-align: center;
+}
+.quest-banner-card figcaption > span { display: block; color: var(--gold-deep); font-size: .73rem; font-weight: 600; }
+.quest-banner-card figcaption > strong { display: block; margin-top: 7px; color: var(--ink); font-size: 1rem; line-height: 1.4; }
+.quest-journeys-grid { grid-auto-columns: calc((100% - 60px) / 4); }
+.quest-map-visual { display: block; background: var(--paper-deep); }
+.quest-journey-card img { height: clamp(360px, 64vh, 580px); aspect-ratio: auto; object-fit: contain; padding: 16px; }
+.quest-map-full { display: inline-block; margin-top: 14px; color: var(--ink-soft); font-size: .72rem; font-weight: 500; text-underline-offset: 3px; }
+.quest-map-visual:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: -3px; }
+.quest-chapters-section { padding-top: 0; }
+#quest-seasons, #quest-chapters { scroll-margin-top: 130px; }
+.quest-trailer-card {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 28px; align-items: center;
+  padding: 28px; border-radius: var(--radius);
+  background: var(--paper-deep); border: 1px solid var(--line);
+}
+.quest-trailer-thumb {
+  position: relative; display: block; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0,0,0,.22);
+}
+.quest-trailer-player {
+  position: relative; width: 100%; min-width: 0; aspect-ratio: 16 / 9; min-height: 200px;
+  border-radius: 18px; overflow: hidden; background: #07111e;
+}
+.quest-trailer-player .quest-trailer-thumb { width: 100%; height: 100%; }
+.quest-trailer-player .quest-trailer-thumb img { height: 100%; }
+.quest-trailer-player iframe { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#quest-trailer { scroll-margin-top: 160px; }
+.quest-trailer-thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.quest-play-badge {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(11,24,42,.32); color: #fff; font-size: 3.2rem;
+  transition: background .2s ease;
+}
+.quest-trailer-thumb:hover .quest-play-badge { background: rgba(196,48,43,.45); }
+
+.apps-hub-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px;
+}
+
+@media (max-width: 960px) {
+  .universe-grid, .quest-hero-grid, .quest-trailer-card, .apps-hub-grid {
+    grid-template-columns: 1fr;
+  }
+  .quest-hero::before { background-size: cover; background-position: center; mask-image: none; opacity: .28; }
+  .quest-banners-grid {
+    grid-auto-columns: calc((100% - 20px) / 2);
+  }
+}
+@media (max-width: 580px) {
+  .quest-banners-grid {
+    grid-auto-columns: 100%;
+  }
+}
+
+.quest-season-controls {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px; margin-top: 20px;
+}
+.quest-season-controls[hidden] { display: none; }
+.quest-season-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.quest-autoplay-toggle { display: inline-flex; align-items: center; gap: 8px; }
+.quest-autoplay-toggle [data-autoplay-icon] { width: 14px; text-align: center; color: var(--gold-deep); }
+.quest-season-toggle:disabled { opacity: .4; cursor: default; }
+.quest-season-navigation { display: flex; align-items: center; gap: 14px; }
+.quest-season-arrow, .quest-season-toggle {
+  border: 1px solid var(--line); background: var(--paper-deep); color: var(--ink);
+  font: 600 .85rem var(--body); cursor: pointer;
+}
+.quest-season-arrow { width: 44px; height: 44px; border-radius: 50%; font-size: 1.2rem; }
+.quest-season-toggle { min-height: 44px; padding: 10px 18px; border-radius: 999px; }
+.quest-season-arrow:hover:not(:disabled), .quest-season-toggle:hover { border-color: var(--gold); }
+.quest-season-arrow:disabled { opacity: .35; cursor: default; }
+.quest-season-count { min-width: 82px; text-align: center; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.quest-banners-grid:focus-visible, .quest-season-controls button:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 4px; }
+.quest-seasons[data-expanded="true"] .quest-banners-grid {
+  grid-auto-flow: row; grid-auto-columns: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible;
+}
+.quest-seasons[data-expanded="true"] .quest-season-arrow { display: none; }
+
+/* Keep the existing app icon; only the adjacent ORHAR lettering is an image. */
+.brand .brand-wordmark {
+  width: 128px; height: auto; padding: 0; border-radius: 0;
+  background: transparent; box-shadow: none; flex: 0 0 auto;
+  filter: brightness(0) invert(1);
+}
+html[data-theme="dark"] .gallery .shot { background: #121d2d; }
+@media (max-width: 960px) {
+  .quest-seasons[data-expanded="true"] .quest-banners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .quest-seasons[data-expanded="true"] .quest-banners-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .brand .brand-wordmark { width: 108px; }
+  .quest-season-controls { justify-content: center; }
+  .quest-season-actions { justify-content: center; }
+}
+
+/* ORHAR brand entrance; product pages retain their own visual identities. */
+.brand-hero {
+  position: relative; overflow: hidden; color: #fff;
+  background: radial-gradient(ellipse at 78% 30%, rgba(213,183,125,.13), transparent 46%), linear-gradient(130deg,#091728,#19304a);
+}
+.brand-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 52px; align-items: center; padding-top: 95px; padding-bottom: 80px; }
+.brand-hero-copy h1 { margin: 0; max-width: 700px; font: 600 clamp(3.5rem,6.1vw,6.6rem)/1.02 var(--display); letter-spacing: -.025em; }
+.brand-hero-copy > p:not(.eyebrow) { max-width: 580px; color: rgba(255,255,255,.74); font-size: 1.05rem; line-height: 1.85; margin: 26px 0 0; }
+.brand-landscape { position: relative; aspect-ratio: 640/440; color: var(--gold); isolation: isolate; }
+.brand-landscape svg { width: 100%; height: 100%; display: block; position: relative; }
+.brand-sun { position: absolute; width: 120px; height: 120px; border-radius: 50%; left: 47%; top: -1%; background: radial-gradient(circle,#fff5d5,rgba(213,183,125,.5) 25%,rgba(213,183,125,.05) 65%,transparent 70%); filter: blur(2px); }
+.brand-hero-wordmark { position: absolute; width: 53%; height: auto; left: 25%; top: 52%; filter: brightness(0) invert(1); }
+.brand-paths { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid rgba(255,255,255,.14); }
+.brand-paths a { display: flex; align-items: center; justify-content: center; gap: 13px; padding: 26px 16px; color: rgba(255,255,255,.85); text-decoration: none; font-size: .9rem; font-weight: 500; }
+.brand-paths a + a { border-left: 1px solid rgba(255,255,255,.14); }
+.brand-paths i { color: var(--gold); font-size: 1.1rem; }
+.brand-featured-app, .brand-quest-card { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; padding: 54px; border: 1px solid var(--line); border-radius: 36px; overflow: hidden; background: var(--paper-deep); }
+.brand-featured-app { min-height: 590px; background: linear-gradient(110deg,var(--paper-deep) 46%,color-mix(in srgb,var(--paper-deep) 88%,transparent)),var(--orhar-bg-art) right center/55% auto no-repeat; }
+.brand-app-copy { position: relative; z-index: 1; }
+.brand-app-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 25px; }
+.brand-app-heading img { flex: 0 0 60px; width: 60px; height: 60px; border-radius: 16px; background: #fffaf0; object-fit: contain; }
+.brand-app-heading .eyebrow { font-size: .65rem; letter-spacing: .1em; margin: 0 0 7px; }
+.brand-app-heading .eyebrow::before { width: 18px; }
+.brand-app-heading h3 { margin: 0; font: 600 1.6rem var(--display); }
+.brand-app-copy > h2 { font: 600 clamp(2.4rem,3.8vw,3.7rem)/1.05 var(--display); margin: 0 0 22px; }
+.brand-app-copy > p { color: var(--ink-soft); line-height: 1.8; margin-bottom: 22px; }
+.brand-home .button-secondary, .brand-page .brand-section-action .button-secondary { color: var(--ink); border-color: var(--line); }
+.brand-home .brand-hero .button-secondary, .brand-home .brand-listen .button-secondary { color: white; border-color: rgba(255,255,255,.25); }
+.brand-text-link { display: inline-flex; gap: 8px; font-size: .85rem; font-weight: 600; text-decoration: none; color: var(--gold-deep); }
+.brand-app-copy > .brand-text-link { margin-top: 22px; }
+.brand-bible-phones { display: flex; justify-content: center; align-items: center; min-width: 0; padding: 10px 10px 20px; }
+.brand-bible-phones img { width: 54%; height: auto; border: 6px solid #172b46; border-radius: 27px; box-shadow: 0 25px 48px rgba(0,0,0,.22); }
+.brand-bible-phones img:first-child { transform: rotate(-8deg) translateY(28px); margin-right: -15%; }
+.brand-bible-phones img:last-child { transform: rotate(5deg); }
+.brand-quest-section { padding-top: 0; }
+.brand-quest-card { min-height: 470px; background: linear-gradient(100deg,var(--paper-deep) 48%,color-mix(in srgb,var(--paper-deep) 65%,transparent)),url('/assets/quest/galilee-light.webp') right center/50% auto no-repeat; }
+html[data-theme="dark"] .brand-quest-card { background-image: linear-gradient(100deg,var(--paper-deep) 48%,color-mix(in srgb,var(--paper-deep) 65%,transparent)),url('/assets/quest/galilee-dark.webp'); }
+.brand-quest-art { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; }
+.brand-quest-logo { width: 47%; height: auto; filter: drop-shadow(0 10px 20px rgba(0,0,0,.13)); }
+.brand-quest-phone { width: 43%; height: auto; max-width: 180px; border: 5px solid #172b46; border-radius: 24px; transform: rotate(5deg); box-shadow: 0 22px 40px rgba(0,0,0,.22); }
+.brand-listen { color: #fff; background: radial-gradient(ellipse at 15% 50%,rgba(213,183,125,.1),transparent 55%),#0b182a; }
+.brand-listen .section-title { color: #fff; }
+.brand-listen-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: end; margin-bottom: 42px; }
+.brand-listen-heading .section-intro { color: rgba(255,255,255,.7); }
+.brand-audio-grid, .brand-news-grid, .brand-video-library { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px; }
+.brand-audio-card { border: 1px solid rgba(255,255,255,.16); border-radius: 25px; padding: 28px; background: rgba(255,255,255,.035); }
+.brand-audio-icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(213,183,125,.4); border-radius: 50%; color: var(--gold); }
+.brand-audio-card h3 { font: 600 1.8rem var(--display); margin: 16px 0 22px; }
+.brand-audio-card audio { width: 100%; display: block; }
+.brand-section-action { margin-top: 35px; text-align: center; }
+.brand-video-spotlight { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 50px; }
+.brand-video-spotlight > * { min-width: 0; }
+.brand-video-spotlight .section-title, .brand-listen .section-title, .brand-news-heading .section-title, .brand-spirit .section-title { font-size: clamp(2.5rem,4.4vw,4.5rem); }
+.brand-spirit { background: var(--paper-deep); }
+.brand-spirit-grid { display: grid; grid-template-columns: .65fr 1.35fr; gap: 85px; align-items: center; }
+.brand-spirit-emblem { text-align: center; }
+.brand-spirit-emblem img { width: min(230px,80%); height: auto; margin: 0 auto 15px; border-radius: 30px; box-shadow: var(--shadow); }
+.brand-spirit-emblem span { font-size: 1.5rem; color: var(--gold-deep); }
+.brand-news-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 40px; }
+.brand-news-heading .brand-text-link { flex: 0 0 auto; }
+.brand-news-card { padding: 32px; border: 1px solid var(--line); border-radius: 26px; background: var(--paper-deep); }
+.brand-news-card time { font-size: .73rem; font-weight: 600; color: var(--gold-deep); }
+.brand-news-card h3 { margin: 16px 0; font: 600 1.8rem/1.15 var(--display); }
+.brand-news-card h3 a { text-decoration: none; }
+.brand-news-card p { color: var(--ink-soft); font-size: .9rem; line-height: 1.8; }
+.brand-page .gallery-hero { padding: 90px 0; color: #fff; background: radial-gradient(ellipse at 80% 10%,rgba(213,183,125,.15),transparent 50%),linear-gradient(130deg,#091728,#19304a); }
+.brand-page .gallery-hero h1 { margin: 0; max-width: 900px; font: 600 clamp(3rem,6vw,6rem)/1 var(--display); }
+.brand-page .gallery-hero p:not(.eyebrow) { max-width: 720px; margin: 24px 0 0; color: rgba(255,255,255,.72); }
+.brand-video-card { border: 1px solid var(--line); border-radius: 26px; overflow: hidden; background: var(--paper-deep); }
+.brand-video-card .quest-trailer-player { border-radius: 0; }
+.brand-video-card > div:last-child { padding: 25px; }
+.brand-video-card h2 { font: 600 1.9rem/1.1 var(--display); }
+.apps-hub-grid .universe-card h2 { margin: 0 0 16px; font: 600 2.2rem var(--display); }
+.apps-hub-grid .button-secondary { color: var(--ink); border-color: var(--line); }
+@media (max-width: 980px) {
+  .brand-hero-grid { gap: 10px; grid-template-columns: 1.2fr .8fr; padding-top: 65px; padding-bottom: 65px; }
+  .brand-featured-app, .brand-quest-card { padding: 36px; gap: 28px; }
+  .brand-video-spotlight { gap: 32px; grid-template-columns: 1fr; }
+  .brand-spirit-grid { gap: 45px; }
+  .brand-listen-heading { gap: 35px; }
+}
+@media (max-width: 720px) {
+  .brand-hero-grid { grid-template-columns: 1fr; padding-top: 54px; padding-bottom: 30px; }
+  .brand-hero-copy h1 { font-size: clamp(3rem,9vw,4.7rem); max-width: 600px; }
+  .brand-landscape { width: min(380px,85%); margin: 24px auto 0; }
+  .brand-paths a { flex-direction: column; text-align: center; gap: 12px; padding: 22px 8px; font-size: .76rem; }
+  .brand-featured-app, .brand-quest-card { grid-template-columns: 1fr; padding: 32px 24px; }
+  .brand-bible-phones { width: min(340px,88%); margin: 15px auto 25px; }
+  .brand-quest-art { width: min(340px,95%); margin: 10px auto 15px; }
+  .brand-listen-heading, .brand-spirit-grid, .brand-audio-grid, .brand-news-grid, .brand-video-library { grid-template-columns: 1fr; }
+  .brand-listen-heading { gap: 16px; }
+  .brand-spirit-grid { gap: 38px; }
+  .brand-news-heading { flex-direction: column; align-items: flex-start; }
+  .brand-audio-card { padding: 24px 18px; }
+  .brand-page .gallery-hero { padding: 65px 0; }
 }

@@ -22,6 +22,7 @@ const localizedPages = [
 const staticPages = [
   { url: 'https://orhar.com/contact', priority: '0.8', changefreq: 'monthly' },
   { url: 'https://orhar.com/privacy', priority: '0.5', changefreq: 'yearly' },
+  { url: 'https://orhar.com/delete-account', priority: '0.3', changefreq: 'yearly' },
   { url: 'https://orhar.com/terms', priority: '0.5', changefreq: 'yearly' },
   { url: 'https://orhar.com/licenses', priority: '0.5', changefreq: 'yearly' },
 ];

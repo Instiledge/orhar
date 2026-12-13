@@ -1,130 +1,848 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delete your ORHAR account · Supprimer votre compte ORHAR</title>
-<meta name="description" content="How to delete your account for Orhar Bible, Orhar Quest and Orhar TTS, and which data is deleted or retained.">
-<link rel="canonical" href="https://orhar.com/delete-account">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-96x96.png">
-<style>
-  body{margin:0;background:#FAF7F0;color:#14213D;font:17px/1.6 system-ui,-apple-system,"Work Sans",sans-serif}
-  header,main,footer{max-width:720px;margin:0 auto;padding:20px}
-  header{display:flex;justify-content:space-between;align-items:center}
-  header a{font-weight:700;letter-spacing:.2em;text-decoration:none;color:inherit}
-  h1{font-size:1.8rem;line-height:1.25} h2{font-size:1.15rem;margin-top:2rem}
-  dt{font-weight:700;margin-top:.8rem} dd{margin:0} a{color:#8A6A2E}
-  select{font:inherit;padding:4px 8px}
-  .js section{display:none} .js section.active{display:block}
-  section+section{border-top:1px solid #d9cfb8;margin-top:3rem} .js section+section{border:0;margin:0}
-  @media (prefers-color-scheme:dark){body{background:#0A1322;color:#F4EFE2} a{color:#D6B67D} section+section{border-color:#26334d}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete your account — ORHAR</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ========== PRIMARY META TAGS ========== -->
+    <meta name="description" content="How to delete your account for Orhar Bible, Orhar Quest and Orhar TTS, and which data is deleted or retained.">
+    <meta name="author" content="ORHAR">
+    <meta name="theme-color" content="#1A2E4A">
+    <link rel="canonical" href="https://orhar.com/delete-account">
+
+    <!-- ========== OPEN GRAPH (Facebook, LinkedIn, WhatsApp, Telegram) ========== -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://orhar.com/delete-account">
+    <meta property="og:title" content="Delete your account — ORHAR">
+    <meta property="og:description" content="How to delete your account for Orhar Bible, Orhar Quest and Orhar TTS, and which data is deleted or retained.">
+    <meta property="og:image" content="https://orhar.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="ORHAR">
+    <meta property="og:locale" content="en_US">
+    <meta property="fb:app_id" content="826566160013437">
+
+    <!-- ========== TWITTER CARD ========== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://orhar.com/delete-account">
+    <meta name="twitter:title" content="Delete your account — ORHAR">
+    <meta name="twitter:description" content="How to delete your account for Orhar Bible, Orhar Quest and Orhar TTS, and which data is deleted or retained.">
+    <meta name="twitter:image" content="https://orhar.com/og-image.png">
+    <meta name="twitter:site" content="@orhar_app">
+    <meta name="twitter:creator" content="@orhar_app">
+
+    <!-- ========== FAVICONS ========== -->
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#1A2E4A">
+    <meta name="msapplication-TileColor" content="#1A2E4A">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+
+    <!-- ========== PWA ========== -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ORHAR">
+
+    <!-- ========== iOS SPLASH SCREEN ========== -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
+    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)">
+    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+    
+    <!-- ========== SERVICE WORKER ========== -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js?v=32', { updateViaCache: 'none' })
+                    .then(registration => registration.update())
+                    .then(() => console.log('ORHAR: Service Worker registered'))
+                    .catch(() => console.log('ORHAR: Service Worker registration failed'));
+            });
+        }
+    </script>
+
+    <!-- ========== STRUCTURED DATA ========== -->
+   
+    <style>
+        :root {
+            --bg-color: #FCFBF8;
+            --surface-color: #FFFFFF;
+            --primary-navy: #1A2E4A;
+            --header-bg: rgba(252, 251, 248, 0.95);
+            --accent-gold: #CFB286;
+            --accent-gold-rgb: 207, 178, 134;
+            --accent-brown: #915B27;
+            --accent-brown-rgb: 145, 91, 39;
+            --text-dark: #1e1e1e;
+            --text-muted: #7f8c8d;
+            --card-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Work Sans', sans-serif;
+            --theme-transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            font-family: var(--font-body); 
+            background-color: var(--bg-color); 
+            color: var(--text-dark); 
+            line-height: 1.7; 
+            transition: var(--theme-transition);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        h1, h2, h3, h4 { 
+            font-family: var(--font-display); 
+            color: var(--primary-navy); 
+            transition: var(--theme-transition); 
+        }
+        
+        a { 
+            text-decoration: none; 
+            color: var(--primary-navy); 
+            transition: var(--theme-transition); 
+        }
+        
+        a:hover { color: var(--accent-brown); }
+
+        /* ========== HEADER ========== */
+        header { 
+            padding: 16px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: var(--header-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            border-bottom: 1px solid rgba(var(--accent-gold-rgb), 0.3); 
+            transition: var(--theme-transition);
+        }
+        
+        .logo-container { 
+            display: flex; 
+            align-items: center; 
+            gap: 14px; 
+            text-decoration: none !important;
+        }
+        
+        .logo-img { 
+            width: 48px; 
+            height: 48px; 
+            border-radius: 12px; 
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(var(--accent-gold-rgb), 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .logo-container:hover .logo-img {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(var(--accent-gold-rgb), 0.4);
+        }
+        
+        .logo-text { 
+            font-family: var(--font-display); 
+            font-size: 26px; 
+            font-weight: 700; 
+            letter-spacing: 3px; 
+            color: var(--primary-navy);
+            transition: var(--theme-transition);
+        }
+        
+        .nav-links { 
+            display: flex; 
+            gap: 28px; 
+            align-items: center; 
+        }
+        
+        .nav-links a { 
+            font-size: 15px; 
+            font-weight: 500;
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.3s ease;
+            color: var(--primary-navy);
+            text-decoration: none;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-brown);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .lang-select { 
+            background: transparent; 
+            border: 1.5px solid var(--accent-gold); 
+            color: var(--primary-navy); 
+            padding: 8px 14px; 
+            border-radius: 8px; 
+            font-family: var(--font-body); 
+            font-weight: 500; 
+            cursor: pointer; 
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-select:hover { 
+            border-color: var(--accent-brown);
+            box-shadow: 0 2px 8px rgba(var(--accent-brown-rgb), 0.15);
+        }
+
+        /* ========== LEGAL WRAPPER ========== */
+        .legal-wrapper { 
+            max-width: 900px; 
+            margin: 80px auto; 
+            padding: 0 5%; 
+        }
+        
+        /* ========== HERO ========== */
+        .legal-hero { 
+            text-align: center; 
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .legal-badge {
+            display: inline-block;
+            background: rgba(var(--accent-gold-rgb), 0.15);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-brown);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            font-family: var(--font-body);
+        }
+        
+        .legal-hero h1 { 
+            font-size: 52px; 
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--primary-navy), var(--accent-brown));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .eff-date { 
+            text-align: center; 
+            color: var(--text-muted); 
+            margin-bottom: 20px; 
+            font-style: italic;
+            font-size: 15px;
+        }
+        
+        .intro-text {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* ========== LEGAL SECTION CARDS ========== */
+        .legal-section { 
+            margin-bottom: 24px; 
+            background: var(--surface-color); 
+            padding: 32px 36px; 
+            border-radius: 20px; 
+            box-shadow: var(--card-shadow);
+            border-left: 4px solid var(--accent-gold);
+            transition: all 0.3s ease;
+        }
+        
+        .legal-section:hover {
+            transform: translateX(4px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+            border-left-color: var(--accent-brown);
+        }
+        
+        .legal-section h2 { 
+            font-size: 26px; 
+            margin-bottom: 16px; 
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid rgba(var(--accent-gold-rgb), 0.3);
+            padding-bottom: 12px;
+        }
+        
+        .legal-section h2 .section-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(var(--accent-gold-rgb), 0.1);
+            color: var(--accent-brown);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .legal-section h3 { 
+            font-size: 20px; 
+            margin: 20px 0 10px; 
+            color: var(--accent-brown);
+            font-family: var(--font-display);
+        }
+        
+        .legal-section p { 
+            font-size: 15px; 
+            color: var(--text-muted); 
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+        
+        .legal-section ul { 
+            margin-left: 0; 
+            margin-bottom: 14px; 
+            color: var(--text-muted);
+            list-style: none;
+        }
+        
+        .legal-section li { 
+            margin-bottom: 10px;
+            padding-left: 24px;
+            position: relative;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        .legal-section li::before {
+            content: '•';
+            position: absolute;
+            left: 4px;
+            color: var(--accent-gold);
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .legal-section strong { 
+            color: var(--text-dark); 
+            font-weight: 600; 
+        }
+        
+        .legal-section a {
+            color: var(--accent-brown);
+            font-weight: 600;
+        }
+
+        /* ========== HIGHLIGHT BOX (DISCLAIMERS) ========== */
+        .highlight-box { 
+            background: linear-gradient(135deg, rgba(var(--accent-gold-rgb), 0.1), rgba(var(--accent-brown-rgb), 0.05));
+            border-left: 4px solid var(--accent-brown); 
+            padding: 32px 36px; 
+            border-radius: 0 20px 20px 0; 
+            margin-top: 8px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .highlight-box h2 { 
+            border-bottom: none; 
+            margin-bottom: 14px; 
+            color: var(--accent-brown);
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .highlight-box h2 i {
+            color: #e6a817;
+            font-size: 22px;
+        }
+        
+        .highlight-box p {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+        
+        .highlight-box strong {
+            color: var(--text-dark);
+        }
+
+        /* ========== LEGAL SECTION (BOTTOM) ========== */
+        .legal-bottom-section {
+            padding: 60px 5%;
+            text-align: center;
+            background: var(--surface-color);
+            border-top: 1px solid rgba(var(--accent-gold-rgb), 0.3);
+            border-bottom: 1px solid rgba(var(--accent-gold-rgb), 0.3);
+            transition: var(--theme-transition);
+        }
+        
+        .legal-bottom-section h3 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .legal-subtitle {
+            color: var(--text-muted);
+            font-size: 16px;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        
+        .legal-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .legal-card {
+            background: var(--bg-color);
+            border: 1px solid rgba(var(--accent-gold-rgb), 0.2);
+            padding: 24px 32px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-width: 180px;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .legal-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow);
+        }
+        
+        .legal-card i {
+            font-size: 28px;
+            color: var(--accent-brown);
+            margin-bottom: 10px;
+        }
+        
+        .legal-card h4 {
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-navy);
+            letter-spacing: 0.5px;
+        }
+        
+        .legal-card.active {
+            border-color: var(--accent-brown);
+            background: rgba(var(--accent-brown-rgb), 0.05);
+        }
+
+        /* ========== FOOTER ========== */
+        footer { 
+            background: linear-gradient(180deg, var(--primary-navy), #0f1f33); 
+            padding: 70px 5% 35px; 
+            border-top: 1px solid rgba(var(--accent-gold-rgb), 0.3); 
+            transition: var(--theme-transition);
+            color: #FFFFFF;
+        }
+        
+        #footer-container footer {
+            animation: footerFadeIn 0.3s ease;
+        }
+        
+        @keyframes footerFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer-content { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-start; 
+            flex-wrap: wrap; 
+            gap: 40px; 
+        }
+        
+        .footer-brand h2 { 
+            font-size: 34px; 
+            letter-spacing: 4px; 
+            margin-bottom: 8px;
+            color: var(--accent-gold);
+        }
+        
+        .footer-brand p { 
+            font-style: italic; 
+            color: rgba(255,255,255,0.6); 
+            font-family: var(--font-display); 
+            font-size: 18px; 
+        }
+        
+        .footer-links { 
+            display: flex; 
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a { 
+            font-size: 14px; 
+            color: rgba(255,255,255,0.7);
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-contact { color: rgba(255,255,255,0.7); font-size: 14px; }
+        .footer-contact a { color: var(--accent-gold); font-weight: 500; }
+        .footer-contact .separator { color: rgba(255,255,255,0.3); margin: 0 8px; }
+        
+        .copyright { 
+            text-align: center; 
+            margin-top: 40px; 
+            font-size: 13px; 
+            color: rgba(255,255,255,0.5); 
+            line-height: 1.8;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .legal-hero h1 { font-size: 38px; }
+            .legal-section { padding: 24px 24px; }
+            .highlight-box { padding: 24px 24px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 16px; }
+            header { flex-direction: column; gap: 16px; }
+            .footer-content { flex-direction: column; text-align: center; align-items: center; }
+            .footer-links { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .legal-hero h1 { font-size: 32px; }
+            .legal-wrapper { margin: 50px auto; }
+        }
+
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .github-link i {
+            font-size: 14px;
+        }
+    </style>
+    <link rel="stylesheet" href="/legacy-layout.css?v=12">
+    <script src="/site.js?v=41" defer></script>
 </head>
 <body>
-<header><a href="/">ORHAR</a><select id="lang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="de">DE</option><option value="it">IT</option><option value="pt">PT</option><option value="pl">PL</option></select></header>
-<main>
-<section lang="en" data-lang="en">
-  <h1>Delete your ORHAR account</h1>
-  <p>This page applies to Orhar Bible, Orhar Quest and Orhar TTS, published by ORHAR. You can delete your account in the app, or ask us by email without reinstalling it.</p>
-  <h2>In the app</h2>
-  <dl><dt>Orhar Bible</dt><dd>Manage account → Danger zone → Delete account</dd><dt>Orhar Quest</dt><dd>Parent area → delete the parent account and its cloud backup</dd><dt>Orhar TTS</dt><dd>Settings → Account (signed in) → Danger zone → Delete my account</dd></dl>
-  <h2>By email</h2>
-  <p>Send an email from the address of your account to <a href="mailto:contact@orhar.com">contact@orhar.com</a>.<br>Subject: “Account Deletion Request”, and name the app (Bible, Quest or TTS).<br>Requests are completed within 30 days of verification.</p>
-  <h2>Data permanently deleted</h2><p>Profile information (name, email address, profile photo, Firebase user ID) and activity data (notes, history, quiz and chapter progress).</p>
-  <h2>Data retained</h2><p>As required by legal and tax obligations, the anonymised history of purchases and subscriptions (Google Play, Apple App Store, RevenueCat) is kept for the statutory accounting period.</p>
-  <p>Content stored only on your device, such as installed voices, is removed when you uninstall the app.</p>
-  <p><a href="/privacy#data-deletion">Privacy Policy</a></p>
-</section>
-<section lang="fr" data-lang="fr">
-  <h1>Supprimer votre compte ORHAR</h1>
-  <p>Cette page concerne Orhar Bible, Orhar Quest et Orhar TTS, édités par ORHAR. Vous pouvez supprimer votre compte dans l’application, ou nous le demander par e-mail sans la réinstaller.</p>
-  <h2>Dans l’application</h2>
-  <dl><dt>Orhar Bible</dt><dd>Gérer le compte → Zone de danger → Supprimer le compte</dd><dt>Orhar Quest</dt><dd>Espace parental → supprimer le compte parental et sa sauvegarde dans le cloud</dd><dt>Orhar TTS</dt><dd>Réglages → Compte (connecté) → Zone de danger → Supprimer mon compte</dd></dl>
-  <h2>Par e-mail</h2>
-  <p>Envoyez un e-mail depuis l’adresse de votre compte à <a href="mailto:contact@orhar.com">contact@orhar.com</a>.<br>Objet : « Demande de suppression de compte », en précisant l’application (Bible, Quest ou TTS).<br>Les demandes sont exécutées dans les 30 jours suivant la vérification.</p>
-  <h2>Données supprimées définitivement</h2><p>Informations de profil (nom, adresse e-mail, photo de profil, identifiant utilisateur Firebase) et données d’activité (notes, historique, progression des quiz et chapitres).</p>
-  <h2>Données conservées</h2><p>Conformément aux obligations légales et fiscales, l’historique anonymisé des achats et abonnements (Google Play, Apple App Store, RevenueCat) est conservé pendant la durée légale de conservation comptable.</p>
-  <p>Les contenus présents uniquement sur votre appareil, comme les voix installées, sont effacés à la désinstallation de l’application.</p>
-  <p><a href="/privacy#data-deletion">Politique de confidentialité</a></p>
-</section>
-<section lang="es" data-lang="es">
-  <h1>Eliminar tu cuenta ORHAR</h1>
-  <p>Esta página se aplica a Orhar Bible, Orhar Quest y Orhar TTS, publicadas por ORHAR. Puedes eliminar tu cuenta en la aplicación o pedírnoslo por correo sin reinstalarla.</p>
-  <h2>En la aplicación</h2>
-  <dl><dt>Orhar Bible</dt><dd>Gestionar la cuenta → Zona de peligro → Eliminar cuenta</dd><dt>Orhar Quest</dt><dd>Área parental → eliminar la cuenta parental y su copia en la nube</dd><dt>Orhar TTS</dt><dd>Ajustes → Cuenta (con sesión iniciada) → Zona de peligro → Eliminar mi cuenta</dd></dl>
-  <h2>Por correo</h2>
-  <p>Envía un correo desde la dirección de tu cuenta a <a href="mailto:contact@orhar.com">contact@orhar.com</a>.<br>Asunto: «Solicitud de eliminación de cuenta», indicando la aplicación (Bible, Quest o TTS).<br>Las solicitudes se completan en un plazo de 30 días tras la verificación.</p>
-  <h2>Datos eliminados definitivamente</h2><p>Información del perfil (nombre, correo, foto de perfil, identificador de usuario de Firebase) y datos de actividad (notas, historial, progreso de cuestionarios y capítulos).</p>
-  <h2>Datos conservados</h2><p>Por obligaciones legales y fiscales, el historial anonimizado de compras y suscripciones (Google Play, Apple App Store, RevenueCat) se conserva durante el plazo contable legal.</p>
-  <p>El contenido guardado solo en tu dispositivo, como las voces instaladas, se borra al desinstalar la aplicación.</p>
-  <p><a href="/privacy#data-deletion">Política de privacidad</a></p>
-</section>
-<section lang="de" data-lang="de">
-  <h1>ORHAR-Konto löschen</h1>
-  <p>Diese Seite gilt für Orhar Bible, Orhar Quest und Orhar TTS von ORHAR. Sie können Ihr Konto in der App löschen oder dies per E-Mail anfordern, ohne die App neu zu installieren.</p>
-  <h2>In der App</h2>
-  <dl><dt>Orhar Bible</dt><dd>Konto verwalten → Gefahrenzone → Konto löschen</dd><dt>Orhar Quest</dt><dd>Elternbereich → Elternkonto und Cloud-Sicherung löschen</dd><dt>Orhar TTS</dt><dd>Einstellungen → Konto (angemeldet) → Gefahrenzone → Mein Konto löschen</dd></dl>
-  <h2>Per E-Mail</h2>
-  <p>Senden Sie eine E-Mail von der Adresse Ihres Kontos an <a href="mailto:contact@orhar.com">contact@orhar.com</a>.<br>Betreff: „Antrag auf Kontolöschung“, mit Angabe der App (Bible, Quest oder TTS).<br>Anträge werden innerhalb von 30 Tagen nach Prüfung ausgeführt.</p>
-  <h2>Endgültig gelöschte Daten</h2><p>Profildaten (Name, E-Mail-Adresse, Profilfoto, Firebase-Nutzer-ID) und Aktivitätsdaten (Notizen, Verlauf, Quiz- und Kapitelfortschritt).</p>
-  <h2>Aufbewahrte Daten</h2><p>Aufgrund gesetzlicher und steuerlicher Pflichten wird die anonymisierte Historie von Käufen und Abonnements (Google Play, Apple App Store, RevenueCat) für die gesetzliche Aufbewahrungsfrist gespeichert.</p>
-  <p>Nur auf Ihrem Gerät gespeicherte Inhalte, etwa installierte Stimmen, werden beim Deinstallieren der App entfernt.</p>
-  <p><a href="/privacy#data-deletion">Datenschutzerklärung</a></p>
-</section>
-<section lang="it" data-lang="it">
-  <h1>Elimina il tuo account ORHAR</h1>
-  <p>Questa pagina riguarda Orhar Bible, Orhar Quest e Orhar TTS, pubblicate da ORHAR. Puoi eliminare l’account nell’app oppure chiedercelo via e-mail senza reinstallarla.</p>
-  <h2>Nell’app</h2>
-  <dl><dt>Orhar Bible</dt><dd>Gestisci account → Zona di pericolo → Elimina account</dd><dt>Orhar Quest</dt><dd>Area genitori → elimina l’account genitore e il backup nel cloud</dd><dt>Orhar TTS</dt><dd>Impostazioni → Account (con accesso) → Zona di pericolo → Elimina il mio account</dd></dl>
-  <h2>Via e-mail</h2>
-  <p>Invia un’e-mail dall’indirizzo del tuo account a <a href="mailto:contact@orhar.com">contact@orhar.com</a>.<br>Oggetto: «Richiesta di eliminazione account», indicando l’app (Bible, Quest o TTS).<br>Le richieste vengono completate entro 30 giorni dalla verifica.</p>
-  <h2>Dati eliminati definitivamente</h2><p>Informazioni del profilo (nome, e-mail, foto del profilo, ID utente Firebase) e dati di attività (note, cronologia, progressi di quiz e capitoli).</p>
-  <h2>Dati conservati</h2><p>Per obblighi legali e fiscali, la cronologia anonimizzata di acquisti e abbonamenti (Google Play, Apple App Store, RevenueCat) è conservata per il periodo contabile previsto dalla legge.</p>
-  <p>I contenuti presenti solo sul dispositivo, come le voci installate, vengono rimossi disinstallando l’app.</p>
-  <p><a href="/privacy#data-deletion">Informativa sulla privacy</a></p>
-</section>
-<section lang="pt" data-lang="pt">
-  <h1>Eliminar a sua conta ORHAR</h1>
-  <p>Esta página aplica-se ao Orhar Bible, Orhar Quest e Orhar TTS, publicados pela ORHAR. Pode eliminar a conta na aplicação ou pedir-nos por e-mail sem a reinstalar.</p>
-  <h2>Na aplicação</h2>
-  <dl><dt>Orhar Bible</dt><dd>Gerir a conta → Zona de perigo → Eliminar conta</dd><dt>Orhar Quest</dt><dd>Área dos pais → eliminar a conta parental e a cópia na nuvem</dd><dt>Orhar TTS</dt><dd>Definições → Conta (com sessão iniciada) → Zona de perigo → Eliminar a minha conta</dd></dl>
-  <h2>Por e-mail</h2>
-  <p>Envie um e-mail a partir do endereço da sua conta para <a href="mailto:contact@orhar.com">contact@orhar.com</a>.<br>Assunto: «Pedido de eliminação de conta», indicando a aplicação (Bible, Quest ou TTS).<br>Os pedidos são concluídos no prazo de 30 dias após verificação.</p>
-  <h2>Dados eliminados definitivamente</h2><p>Informações de perfil (nome, e-mail, fotografia, identificador de utilizador Firebase) e dados de atividade (notas, histórico, progresso de questionários e capítulos).</p>
-  <h2>Dados conservados</h2><p>Por obrigações legais e fiscais, o histórico anonimizado de compras e subscrições (Google Play, Apple App Store, RevenueCat) é conservado durante o prazo contabilístico legal.</p>
-  <p>Os conteúdos guardados apenas no dispositivo, como as vozes instaladas, são removidos ao desinstalar a aplicação.</p>
-  <p><a href="/privacy#data-deletion">Política de privacidade</a></p>
-</section>
-<section lang="pl" data-lang="pl">
-  <h1>Usuń konto ORHAR</h1>
-  <p>Ta strona dotyczy aplikacji Orhar Bible, Orhar Quest i Orhar TTS wydawanych przez ORHAR. Konto można usunąć w aplikacji albo poprosić o to e-mailem, bez ponownej instalacji.</p>
-  <h2>W aplikacji</h2>
-  <dl><dt>Orhar Bible</dt><dd>Zarządzaj kontem → Strefa zagrożenia → Usuń konto</dd><dt>Orhar Quest</dt><dd>Strefa rodzica → usuń konto rodzica i kopię w chmurze</dd><dt>Orhar TTS</dt><dd>Ustawienia → Konto (po zalogowaniu) → Strefa zagrożenia → Usuń moje konto</dd></dl>
-  <h2>E-mailem</h2>
-  <p>Wyślij e-mail z adresu swojego konta na <a href="mailto:contact@orhar.com">contact@orhar.com</a>.<br>Temat: „Prośba o usunięcie konta”, z nazwą aplikacji (Bible, Quest lub TTS).<br>Prośby realizujemy w ciągu 30 dni od weryfikacji.</p>
-  <h2>Dane usuwane trwale</h2><p>Dane profilu (imię, adres e-mail, zdjęcie profilowe, identyfikator użytkownika Firebase) oraz dane aktywności (notatki, historia, postępy w quizach i rozdziałach).</p>
-  <h2>Dane zachowywane</h2><p>Ze względu na obowiązki prawne i podatkowe zanonimizowana historia zakupów i subskrypcji (Google Play, Apple App Store, RevenueCat) jest przechowywana przez ustawowy okres księgowy.</p>
-  <p>Treści zapisane tylko na urządzeniu, np. zainstalowane głosy, znikają po odinstalowaniu aplikacji.</p>
-  <p><a href="/privacy#data-deletion">Polityka prywatności</a></p>
-</section>
-</main>
-<footer><small>© ORHAR · <a href="mailto:contact@orhar.com">contact@orhar.com</a></small></footer>
-<script>
-  // Sans JavaScript, toutes les langues restent lisibles à la suite.
-  (function () {
-    var titles = {"en": "Delete your ORHAR account", "fr": "Supprimer votre compte ORHAR", "es": "Eliminar tu cuenta ORHAR", "de": "ORHAR-Konto löschen", "it": "Elimina il tuo account ORHAR", "pt": "Eliminar a sua conta ORHAR", "pl": "Usuń konto ORHAR"};
-    var select = document.getElementById('lang');
-    function show(lang) {
-      if (!titles[lang]) lang = 'en';
-      document.querySelectorAll('section[data-lang]').forEach(function (s) { s.classList.toggle('active', s.dataset.lang === lang); });
-      select.value = lang; document.documentElement.lang = lang; document.title = titles[lang] + ' | ORHAR';
-    }
-    var saved = null; try { saved = localStorage.getItem('orhar_lang'); } catch (e) {}
-    var asked = new URLSearchParams(location.search).get('lang');
-    document.documentElement.classList.add('js');
-    show(asked || saved || (navigator.language || 'en').slice(0, 2));
-    select.addEventListener('change', function () { show(select.value); try { localStorage.setItem('orhar_lang', select.value); } catch (e) {} });
-  })();
-</script>
+
+    <header>
+        <a href="/" class="logo-container">
+            <img src="/assets/brand/orhar-mark.webp" alt="ORHAR Logo" class="logo-img" onerror="this.style.display='none'">
+            <img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp" alt="ORHAR" width="768" height="134">
+        </a>
+        <nav class="nav-links">
+            <a href="/" data-i18n="nav_home">Home</a>
+            <a href="/en/actuality" data-i18n="nav_actuality">Actuality</a>
+            <a href="/en/preview" data-i18n="nav_prev">Preview</a>
+            <a href="/contact" data-i18n="nav_contact">Contact</a>
+            <select id="langSwitch" class="lang-select" onchange="changeLang(this.value)">
+                <option value="en">🇬🇧 EN</option>
+                <option value="fr">🇫🇷 FR</option>
+                <option value="es">🇪🇸 ES</option>
+                <option value="de">🇩🇪 DE</option>
+                <option value="it">🇮🇹 IT</option>
+                <option value="pt">🇵🇹 PT</option>
+                <option value="pl">🇵🇱 PL</option>
+            </select>
+        </nav>
+    </header>
+
+    <main class="legal-wrapper">
+        <!-- ========== HERO ========== -->
+        <div class="legal-hero">
+            <div class="legal-badge" data-i18n="t_badge">✦ Our Covenant With You</div>
+            <h1 data-i18n="t_title">Delete your account</h1>
+        </div>
+        <p class="intro-text" data-i18n="t_intro_top">This page applies to Orhar Bible, Orhar Quest and Orhar TTS, published by ORHAR. You can delete your account in the app, or ask us by email without reinstalling it.</p>
+
+        <!-- ========== DYNAMIC CONTENT ========== -->
+        <div id="legal-content"></div>
+    </main>
+
+    <!-- ========== LEGAL SECTION ========== -->
+    <section class="legal-bottom-section">
+        <h3 data-i18n="legal_title">Legal & Transparency</h3>
+        <p class="legal-subtitle" data-i18n="legal_sub">Your trust matters. Read our policies and licenses.</p>
+        <div class="legal-grid">
+            <a href="/privacy" class="legal-card">
+                <i class="fas fa-shield-alt"></i>
+                <h4 data-i18n="foot_priv">Privacy Policy</h4>
+            </a>
+            <a href="/terms" class="legal-card">
+                <i class="fas fa-scale-balanced"></i>
+                <h4 data-i18n="foot_terms">Terms of Service</h4>
+            </a>
+            <a href="/licenses" class="legal-card">
+                <i class="fas fa-file-contract"></i>
+                <h4 data-i18n="foot_lic">Open Source Licenses</h4>
+            </a>
+        </div>
+    </section>
+
+    <div id="footer-container"></div>
+
+    <script>
+        let footerLoaded = false;
+        
+        function loadFooter(lang) {
+            const container = document.getElementById('footer-container');
+            // Always clear completely before loading
+            while (container.firstChild) {
+                container.removeChild(container.firstChild);
+            }
+            
+            fetch('/footer.html')
+                .then(response => response.text())
+                .then(html => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    let footerBlock = doc.getElementById('footer-' + lang);
+                    
+                    // Fallback to English
+                    if (!footerBlock) {
+                        footerBlock = doc.getElementById('footer-en');
+                    }
+                    
+                    if (footerBlock) {
+                        footerBlock.style.display = '';
+                        container.appendChild(footerBlock);
+                        footerLoaded = true;
+                    }
+                })
+                .catch(() => {
+                    console.log('Footer not available');
+                });
+        }
+    </script>
+
+    <script>
+        const contactEmail = "contact@orhar.com";
+        const contactLink = `<a href="/contact#contact-section" style="color: var(--accent-brown); font-weight: 700;">${contactEmail}</a>`;
+
+        // ========== COMPLETE TRANSLATION DICTIONARY (7 LANGUAGES, 1:1 MAPPED) ==========
+        const legalData = {
+            en: {
+                nav_home: "Home", nav_actuality: "Actuality",
+                nav_contact: "Contact", nav_prev: "Preview",
+                t_badge: "✦ Our Covenant With You",
+                t_title: "Terms of Service",
+                t_date: "Effective Date: April 2026",
+                t_intro_top: "Welcome to ORHAR! These Terms of Service govern your use of the ORHAR mobile application, our website, and any related services. By downloading, accessing, or using our Services, you agree to be bound by these Terms and our Privacy Policy. If you do not agree, please do not use our Services.",
+                legal_title: "Legal & Transparency",
+                legal_sub: "Your trust matters. Read our policies and licenses.",
+                foot_made: "Made with ❤️ for the life of prayer.",
+                foot_priv: "Privacy Policy",
+                foot_terms: "Terms of Service",
+                foot_lic: "Open Source Licenses",
+                foot_rights: "All Rights Reserved.",
+                foot_verse: "\"Your word is a lamp to my feet, a light to my path.\" — Psalm 119:105",
+                html: ""
+            },
+            fr: {
+                nav_home: "Accueil", nav_actuality: "Actualité",
+                nav_contact: "Contact",
+                nav_prev: "Aperçu",
+                t_badge: "✦ Notre Engagement Envers Vous",
+                t_title: "Conditions d'Utilisation",
+                t_date: "Date d'entrée en vigueur : Avril 2026",
+                t_intro_top: "Bienvenue sur ORHAR ! Ces Conditions d'Utilisation régissent votre utilisation de l'application mobile ORHAR, de notre site web et des services associés. En téléchargeant, accédant ou utilisant nos Services, vous acceptez d'être lié par ces Conditions et notre Politique de Confidentialité. Si vous n'acceptez pas ces Conditions, veuillez ne pas utiliser nos Services.",
+                legal_title: "Légal & Transparence",
+                legal_sub: "Votre confiance compte. Consultez nos politiques et licences.",
+                foot_made: "Fait avec ❤️ pour la vie de prière.",
+                foot_priv: "Politique de Confidentialité",
+                foot_terms: "Conditions d'Utilisation",
+                foot_lic: "Licences Open Source",
+                foot_rights: "Tous droits réservés.",
+                foot_verse: "\"Ta parole est une lampe à mes pieds, une lumière sur mon sentier.\" — Psaume 119:105",
+                html: ""
+            },
+            es: {
+                nav_home: "Inicio", nav_actuality: "Actualidad",
+                nav_contact: "Contacto",
+                nav_prev: "Vista Previa",
+                t_badge: "✦ Nuestro Pacto Contigo",
+                t_title: "Términos de Servicio",
+                t_date: "Fecha de vigencia: Abril de 2026",
+                t_intro_top: "¡Bienvenido a ORHAR! Estos Términos de Servicio rigen el uso de la aplicación móvil ORHAR, nuestro sitio web y los servicios relacionados. Al descargar, acceder o utilizar nuestros Servicios, usted acepta estos Términos y nuestra Política de Privacidad. Si no está de acuerdo, no utilice nuestros Servicios.",
+                legal_title: "Legal y Transparencia",
+                legal_sub: "Su confianza importa. Lea nuestras políticas y licencias.",
+                foot_made: "Hecho con ❤️ para la vida de oración.",
+                foot_priv: "Política de Privacidad",
+                foot_terms: "Términos de Servicio",
+                foot_lic: "Licencias de Código Abierto",
+                foot_rights: "Todos los derechos reservados.",
+                foot_verse: "\"Lámpara es a mis pies tu palabra, y lumbrera a mi camino.\" — Salmo 119:105",
+                html: ""
+            },
+            de: {
+                nav_home: "Startseite", nav_actuality: "Aktuelles",
+                nav_contact: "Kontakt",
+                nav_prev: "Vorschau",
+                t_badge: "✦ Unser Bund Mit Ihnen",
+                t_title: "Nutzungsbedingungen",
+                t_date: "Gültig ab: April 2026",
+                t_intro_top: "Willkommen bei ORHAR! Diese Nutzungsbedingungen regeln die Nutzung der ORHAR-App, unserer Website und zugehöriger Dienste. Durch das Herunterladen oder Nutzen unserer Dienste stimmen Sie diesen Bedingungen und unserer Datenschutzerklärung zu. Wenn Sie nicht zustimmen, nutzen Sie unsere Dienste bitte nicht.",
+                legal_title: "Rechtliches & Transparenz",
+                legal_sub: "Ihr Vertrauen zählt. Lesen Sie unsere Richtlinien und Lizenzen.",
+                foot_made: "Gemacht mit ❤️ für das Leben im Gebet.",
+                foot_priv: "Datenschutzerklärung",
+                foot_terms: "Nutzungsbedingungen",
+                foot_lic: "Open-Source-Lizenzen",
+                foot_rights: "Alle Rechte vorbehalten.",
+                foot_verse: "\"Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.\" — Psalm 119:105",
+                html: ""
+            },
+            it: {
+                nav_home: "Home", nav_actuality: "Attualità",
+                nav_contact: "Contatto",
+                nav_prev: "Anteprima",
+                t_badge: "✦ Il Nostro Patto Con Te",
+                t_title: "Termini di Servizio",
+                t_date: "In vigore da: Aprile 2026",
+                t_intro_top: "Benvenuto in ORHAR! I presenti Termini di Servizio regolano l'uso dell'app ORHAR, del nostro sito web e dei servizi correlati. Scaricando, accedendo o utilizzando i nostri Servizi, accetti questi Termini e la nostra Informativa sulla Privacy. Se non sei d'accordo, non utilizzare i nostri Servizi.",
+                legal_title: "Legale & Trasparenza",
+                legal_sub: "La tua fiducia conta. Leggi le nostre politiche e licenze.",
+                foot_made: "Fatto con ❤️ per la vita di preghiera.",
+                foot_priv: "Informativa sulla Privacy",
+                foot_terms: "Termini di Servizio",
+                foot_lic: "Licenze Open Source",
+                foot_rights: "Tutti i diritti riservati.",
+                foot_verse: "\"La tua parola è una lampada al mio piede e una luce sul mio sentiero.\" — Salmo 119:105",
+                html: ""
+            },
+            pt: {
+                nav_home: "Início", nav_actuality: "Atualidade",
+                nav_contact: "Contato",
+                nav_prev: "Pré-visualizar",
+                t_badge: "✦ Nosso Pacto Com Você",
+                t_title: "Termos de Serviço",
+                t_date: "Data de vigência: Abril de 2026",
+                t_intro_top: "Bem-vindo ao ORHAR! Estes Termos de Serviço regem o uso do aplicativo móvel ORHAR, nosso site e serviços relacionados. Ao baixar, acessar ou usar nossos Serviços, você concorda com estes Termos e com nossa Política de Privacidade. Se não concordar, não use nossos Serviços.",
+                legal_title: "Legal & Transparência",
+                legal_sub: "Sua confiança importa. Leia nossas políticas e licenças.",
+                foot_made: "Feito com ❤️ para a vida de oração.",
+                foot_priv: "Política de Privacidade",
+                foot_terms: "Termos de Serviço",
+                foot_lic: "Licenças de Código Aberto",
+                foot_rights: "Todos os direitos reservados.",
+                foot_verse: "\"Lâmpada para os meus pés é tua palavra, e luz para o meu caminho.\" — Salmo 119:105",
+                html: ""
+            },
+            pl: {
+                nav_home: "Strona Główna", nav_actuality: "Aktualności",
+                nav_contact: "Kontakt",
+                nav_prev: "Podgląd",
+                t_badge: "✦ Nasze Zobowiązanie Wobec Ciebie",
+                t_title: "Regulamin Świadczenia Usług",
+                t_date: "Data wejścia w życie: Kwiecień 2026",
+                t_intro_top: "Witamy w ORHAR! Niniejszy Regulamin określa zasady korzystania z aplikacji mobilnej ORHAR, naszej strony internetowej i powiązanych usług. Pobierając, uzyskując dostęp lub korzystając z naszych Usług, zgadzasz się na niniejszy Regulamin i naszą Politykę Prywatności. Jeśli się nie zgadzasz, nie korzystaj z naszych Usług.",
+                legal_title: "Prawne i Przejrzystość",
+                legal_sub: "Twoje zaufanie ma znaczenie. Przeczytaj nasze zasady i licencje.",
+                foot_made: "Stworzone z ❤️ dla życia modlitewnego.",
+                foot_priv: "Polityka Prywatności",
+                foot_terms: "Warunki Usługi",
+                foot_lic: "Licencje Open Source",
+                foot_rights: "Wszelkie prawa zastrzeżone.",
+                foot_verse: "\"Twoje słowo jest lampą dla moich stóp i światłem na mojej ścieżce.\" — Psalm 119:105",
+                html: ""
+            }
+        };
+
+        // ========== LANGUAGE SWITCHER ==========
+        const PAGE = {"en": {"t_badge": "✦ ORHAR", "t_title": "Delete your ORHAR account", "t_intro_top": "This page applies to Orhar Bible, Orhar Quest and Orhar TTS, published by ORHAR. You can delete your account in the app, or ask us by email without reinstalling it.", "html": "<div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-mobile-screen\"><\/i><\/span> In the app<\/h2><ul><li><strong>Orhar Bible :<\/strong> Manage account → Danger zone → Delete account<\/li><li><strong>Orhar Quest :<\/strong> Parent area → delete the parent account and its cloud backup<\/li><li><strong>Orhar TTS :<\/strong> Settings → Account (signed in) → Danger zone → Delete my account<\/li><\/ul><\/div><div class=\"highlight-box\" id=\"data-deletion\"><h2><i class=\"fas fa-envelope\"><\/i> By email<\/h2><p>Send an email from the address of your account to<\/p><p style=\"text-align:center\"><strong><a href=\"mailto:contact@orhar.com\" style=\"color: var(--accent-brown); font-weight: 700;\">contact@orhar.com<\/a><\/strong><\/p><p>Subject: “Account Deletion Request”, and name the app (Bible, Quest or TTS).<\/p><p><em>Requests are completed within 30 days of verification.<\/em><\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-trash-alt\"><\/i><\/span> Data permanently deleted<\/h2><p>Profile information (name, email address, profile photo, Firebase user ID) and activity data (notes, history, quiz and chapter progress).<\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-box-archive\"><\/i><\/span> Data retained<\/h2><p>As required by legal and tax obligations, the anonymised history of purchases and subscriptions (Google Play, Apple App Store, RevenueCat) is kept for the statutory accounting period.<\/p><p>Content stored only on your device, such as installed voices, is removed when you uninstall the app.<\/p><p><a href=\"/privacy#data-deletion\" style=\"color: var(--accent-brown); font-weight: 700;\">Privacy Policy<\/a><\/p><\/div>"}, "fr": {"t_badge": "✦ ORHAR", "t_title": "Supprimer votre compte ORHAR", "t_intro_top": "Cette page concerne Orhar Bible, Orhar Quest et Orhar TTS, édités par ORHAR. Vous pouvez supprimer votre compte dans l’application, ou nous le demander par e-mail sans la réinstaller.", "html": "<div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-mobile-screen\"><\/i><\/span> Dans l’application<\/h2><ul><li><strong>Orhar Bible :<\/strong> Gérer le compte → Zone de danger → Supprimer le compte<\/li><li><strong>Orhar Quest :<\/strong> Espace parental → supprimer le compte parental et sa sauvegarde dans le cloud<\/li><li><strong>Orhar TTS :<\/strong> Réglages → Compte (connecté) → Zone de danger → Supprimer mon compte<\/li><\/ul><\/div><div class=\"highlight-box\" id=\"data-deletion\"><h2><i class=\"fas fa-envelope\"><\/i> Par e-mail<\/h2><p>Envoyez un e-mail depuis l’adresse de votre compte à<\/p><p style=\"text-align:center\"><strong><a href=\"mailto:contact@orhar.com\" style=\"color: var(--accent-brown); font-weight: 700;\">contact@orhar.com<\/a><\/strong><\/p><p>Objet : « Demande de suppression de compte », en précisant l’application (Bible, Quest ou TTS).<\/p><p><em>Les demandes sont exécutées dans les 30 jours suivant la vérification.<\/em><\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-trash-alt\"><\/i><\/span> Données supprimées définitivement<\/h2><p>Informations de profil (nom, adresse e-mail, photo de profil, identifiant utilisateur Firebase) et données d’activité (notes, historique, progression des quiz et chapitres).<\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-box-archive\"><\/i><\/span> Données conservées<\/h2><p>Conformément aux obligations légales et fiscales, l’historique anonymisé des achats et abonnements (Google Play, Apple App Store, RevenueCat) est conservé pendant la durée légale de conservation comptable.<\/p><p>Les contenus présents uniquement sur votre appareil, comme les voix installées, sont effacés à la désinstallation de l’application.<\/p><p><a href=\"/privacy#data-deletion\" style=\"color: var(--accent-brown); font-weight: 700;\">Politique de confidentialité<\/a><\/p><\/div>"}, "es": {"t_badge": "✦ ORHAR", "t_title": "Eliminar tu cuenta ORHAR", "t_intro_top": "Esta página se aplica a Orhar Bible, Orhar Quest y Orhar TTS, publicadas por ORHAR. Puedes eliminar tu cuenta en la aplicación o pedírnoslo por correo sin reinstalarla.", "html": "<div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-mobile-screen\"><\/i><\/span> En la aplicación<\/h2><ul><li><strong>Orhar Bible :<\/strong> Gestionar la cuenta → Zona de peligro → Eliminar cuenta<\/li><li><strong>Orhar Quest :<\/strong> Área parental → eliminar la cuenta parental y su copia en la nube<\/li><li><strong>Orhar TTS :<\/strong> Ajustes → Cuenta (con sesión iniciada) → Zona de peligro → Eliminar mi cuenta<\/li><\/ul><\/div><div class=\"highlight-box\" id=\"data-deletion\"><h2><i class=\"fas fa-envelope\"><\/i> Por correo<\/h2><p>Envía un correo desde la dirección de tu cuenta a<\/p><p style=\"text-align:center\"><strong><a href=\"mailto:contact@orhar.com\" style=\"color: var(--accent-brown); font-weight: 700;\">contact@orhar.com<\/a><\/strong><\/p><p>Asunto: «Solicitud de eliminación de cuenta», indicando la aplicación (Bible, Quest o TTS).<\/p><p><em>Las solicitudes se completan en un plazo de 30 días tras la verificación.<\/em><\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-trash-alt\"><\/i><\/span> Datos eliminados definitivamente<\/h2><p>Información del perfil (nombre, correo, foto de perfil, identificador de usuario de Firebase) y datos de actividad (notas, historial, progreso de cuestionarios y capítulos).<\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-box-archive\"><\/i><\/span> Datos conservados<\/h2><p>Por obligaciones legales y fiscales, el historial anonimizado de compras y suscripciones (Google Play, Apple App Store, RevenueCat) se conserva durante el plazo contable legal.<\/p><p>El contenido guardado solo en tu dispositivo, como las voces instaladas, se borra al desinstalar la aplicación.<\/p><p><a href=\"/privacy#data-deletion\" style=\"color: var(--accent-brown); font-weight: 700;\">Política de privacidad<\/a><\/p><\/div>"}, "de": {"t_badge": "✦ ORHAR", "t_title": "ORHAR-Konto löschen", "t_intro_top": "Diese Seite gilt für Orhar Bible, Orhar Quest und Orhar TTS von ORHAR. Sie können Ihr Konto in der App löschen oder dies per E-Mail anfordern, ohne die App neu zu installieren.", "html": "<div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-mobile-screen\"><\/i><\/span> In der App<\/h2><ul><li><strong>Orhar Bible :<\/strong> Konto verwalten → Gefahrenzone → Konto löschen<\/li><li><strong>Orhar Quest :<\/strong> Elternbereich → Elternkonto und Cloud-Sicherung löschen<\/li><li><strong>Orhar TTS :<\/strong> Einstellungen → Konto (angemeldet) → Gefahrenzone → Mein Konto löschen<\/li><\/ul><\/div><div class=\"highlight-box\" id=\"data-deletion\"><h2><i class=\"fas fa-envelope\"><\/i> Per E-Mail<\/h2><p>Senden Sie eine E-Mail von der Adresse Ihres Kontos an<\/p><p style=\"text-align:center\"><strong><a href=\"mailto:contact@orhar.com\" style=\"color: var(--accent-brown); font-weight: 700;\">contact@orhar.com<\/a><\/strong><\/p><p>Betreff: „Antrag auf Kontolöschung“, mit Angabe der App (Bible, Quest oder TTS).<\/p><p><em>Anträge werden innerhalb von 30 Tagen nach Prüfung ausgeführt.<\/em><\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-trash-alt\"><\/i><\/span> Endgültig gelöschte Daten<\/h2><p>Profildaten (Name, E-Mail-Adresse, Profilfoto, Firebase-Nutzer-ID) und Aktivitätsdaten (Notizen, Verlauf, Quiz- und Kapitelfortschritt).<\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-box-archive\"><\/i><\/span> Aufbewahrte Daten<\/h2><p>Aufgrund gesetzlicher und steuerlicher Pflichten wird die anonymisierte Historie von Käufen und Abonnements (Google Play, Apple App Store, RevenueCat) für die gesetzliche Aufbewahrungsfrist gespeichert.<\/p><p>Nur auf Ihrem Gerät gespeicherte Inhalte, etwa installierte Stimmen, werden beim Deinstallieren der App entfernt.<\/p><p><a href=\"/privacy#data-deletion\" style=\"color: var(--accent-brown); font-weight: 700;\">Datenschutzerklärung<\/a><\/p><\/div>"}, "it": {"t_badge": "✦ ORHAR", "t_title": "Elimina il tuo account ORHAR", "t_intro_top": "Questa pagina riguarda Orhar Bible, Orhar Quest e Orhar TTS, pubblicate da ORHAR. Puoi eliminare l’account nell’app oppure chiedercelo via e-mail senza reinstallarla.", "html": "<div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-mobile-screen\"><\/i><\/span> Nell’app<\/h2><ul><li><strong>Orhar Bible :<\/strong> Gestisci account → Zona di pericolo → Elimina account<\/li><li><strong>Orhar Quest :<\/strong> Area genitori → elimina l’account genitore e il backup nel cloud<\/li><li><strong>Orhar TTS :<\/strong> Impostazioni → Account (con accesso) → Zona di pericolo → Elimina il mio account<\/li><\/ul><\/div><div class=\"highlight-box\" id=\"data-deletion\"><h2><i class=\"fas fa-envelope\"><\/i> Via e-mail<\/h2><p>Invia un’e-mail dall’indirizzo del tuo account a<\/p><p style=\"text-align:center\"><strong><a href=\"mailto:contact@orhar.com\" style=\"color: var(--accent-brown); font-weight: 700;\">contact@orhar.com<\/a><\/strong><\/p><p>Oggetto: «Richiesta di eliminazione account», indicando l’app (Bible, Quest o TTS).<\/p><p><em>Le richieste vengono completate entro 30 giorni dalla verifica.<\/em><\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-trash-alt\"><\/i><\/span> Dati eliminati definitivamente<\/h2><p>Informazioni del profilo (nome, e-mail, foto del profilo, ID utente Firebase) e dati di attività (note, cronologia, progressi di quiz e capitoli).<\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-box-archive\"><\/i><\/span> Dati conservati<\/h2><p>Per obblighi legali e fiscali, la cronologia anonimizzata di acquisti e abbonamenti (Google Play, Apple App Store, RevenueCat) è conservata per il periodo contabile previsto dalla legge.<\/p><p>I contenuti presenti solo sul dispositivo, come le voci installate, vengono rimossi disinstallando l’app.<\/p><p><a href=\"/privacy#data-deletion\" style=\"color: var(--accent-brown); font-weight: 700;\">Informativa sulla privacy<\/a><\/p><\/div>"}, "pt": {"t_badge": "✦ ORHAR", "t_title": "Eliminar a sua conta ORHAR", "t_intro_top": "Esta página aplica-se ao Orhar Bible, Orhar Quest e Orhar TTS, publicados pela ORHAR. Pode eliminar a conta na aplicação ou pedir-nos por e-mail sem a reinstalar.", "html": "<div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-mobile-screen\"><\/i><\/span> Na aplicação<\/h2><ul><li><strong>Orhar Bible :<\/strong> Gerir a conta → Zona de perigo → Eliminar conta<\/li><li><strong>Orhar Quest :<\/strong> Área dos pais → eliminar a conta parental e a cópia na nuvem<\/li><li><strong>Orhar TTS :<\/strong> Definições → Conta (com sessão iniciada) → Zona de perigo → Eliminar a minha conta<\/li><\/ul><\/div><div class=\"highlight-box\" id=\"data-deletion\"><h2><i class=\"fas fa-envelope\"><\/i> Por e-mail<\/h2><p>Envie um e-mail a partir do endereço da sua conta para<\/p><p style=\"text-align:center\"><strong><a href=\"mailto:contact@orhar.com\" style=\"color: var(--accent-brown); font-weight: 700;\">contact@orhar.com<\/a><\/strong><\/p><p>Assunto: «Pedido de eliminação de conta», indicando a aplicação (Bible, Quest ou TTS).<\/p><p><em>Os pedidos são concluídos no prazo de 30 dias após verificação.<\/em><\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-trash-alt\"><\/i><\/span> Dados eliminados definitivamente<\/h2><p>Informações de perfil (nome, e-mail, fotografia, identificador de utilizador Firebase) e dados de atividade (notas, histórico, progresso de questionários e capítulos).<\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-box-archive\"><\/i><\/span> Dados conservados<\/h2><p>Por obrigações legais e fiscais, o histórico anonimizado de compras e subscrições (Google Play, Apple App Store, RevenueCat) é conservado durante o prazo contabilístico legal.<\/p><p>Os conteúdos guardados apenas no dispositivo, como as vozes instaladas, são removidos ao desinstalar a aplicação.<\/p><p><a href=\"/privacy#data-deletion\" style=\"color: var(--accent-brown); font-weight: 700;\">Política de privacidade<\/a><\/p><\/div>"}, "pl": {"t_badge": "✦ ORHAR", "t_title": "Usuń konto ORHAR", "t_intro_top": "Ta strona dotyczy aplikacji Orhar Bible, Orhar Quest i Orhar TTS wydawanych przez ORHAR. Konto można usunąć w aplikacji albo poprosić o to e-mailem, bez ponownej instalacji.", "html": "<div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-mobile-screen\"><\/i><\/span> W aplikacji<\/h2><ul><li><strong>Orhar Bible :<\/strong> Zarządzaj kontem → Strefa zagrożenia → Usuń konto<\/li><li><strong>Orhar Quest :<\/strong> Strefa rodzica → usuń konto rodzica i kopię w chmurze<\/li><li><strong>Orhar TTS :<\/strong> Ustawienia → Konto (po zalogowaniu) → Strefa zagrożenia → Usuń moje konto<\/li><\/ul><\/div><div class=\"highlight-box\" id=\"data-deletion\"><h2><i class=\"fas fa-envelope\"><\/i> E-mailem<\/h2><p>Wyślij e-mail z adresu swojego konta na<\/p><p style=\"text-align:center\"><strong><a href=\"mailto:contact@orhar.com\" style=\"color: var(--accent-brown); font-weight: 700;\">contact@orhar.com<\/a><\/strong><\/p><p>Temat: „Prośba o usunięcie konta”, z nazwą aplikacji (Bible, Quest lub TTS).<\/p><p><em>Prośby realizujemy w ciągu 30 dni od weryfikacji.<\/em><\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-trash-alt\"><\/i><\/span> Dane usuwane trwale<\/h2><p>Dane profilu (imię, adres e-mail, zdjęcie profilowe, identyfikator użytkownika Firebase) oraz dane aktywności (notatki, historia, postępy w quizach i rozdziałach).<\/p><\/div><div class=\"legal-section\"><h2><span class=\"section-icon\"><i class=\"fas fa-box-archive\"><\/i><\/span> Dane zachowywane<\/h2><p>Ze względu na obowiązki prawne i podatkowe zanonimizowana historia zakupów i subskrypcji (Google Play, Apple App Store, RevenueCat) jest przechowywana przez ustawowy okres księgowy.<\/p><p>Treści zapisane tylko na urządzeniu, np. zainstalowane głosy, znikają po odinstalowaniu aplikacji.<\/p><p><a href=\"/privacy#data-deletion\" style=\"color: var(--accent-brown); font-weight: 700;\">Polityka prywatności<\/a><\/p><\/div>"}};
+        Object.entries(PAGE).forEach(([code, texts]) => Object.assign(legalData[code], texts));
+
+        function changeLang(lang) {
+            document.title = PAGE[lang].t_title + ' — ORHAR';
+            document.documentElement.lang = lang;
+            localStorage.setItem('orhar_lang', lang);
+            document.querySelectorAll('[data-i18n="nav_home"]').forEach(a => a.href = `/${lang}/`);
+            document.querySelectorAll('[data-i18n="nav_actuality"]').forEach(a => a.href = `/${lang}/actuality`);
+            document.querySelectorAll('[data-i18n="nav_prev"]').forEach(a => a.href = `/${lang}/preview`);
+            document.querySelector('.logo-container').href = `/${lang}/`;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (legalData[lang] && legalData[lang][key] !== undefined) {
+                    el.textContent = legalData[lang][key];
+                }
+            });
+            
+            const contentDiv = document.getElementById('legal-content');
+            if (legalData[lang] && legalData[lang].html) {
+                contentDiv.innerHTML = legalData[lang].html;
+            }
+
+            localStorage.setItem('orhar_lang', lang);
+            document.documentElement.lang = lang;
+            
+            // Reload footer if already loaded
+            if (footerLoaded) {
+                loadFooter(lang);
+            }
+        }
+
+        // ========== INITIALIZATION ==========
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem('orhar_lang');
+            const browserLang = navigator.language.slice(0, 2);
+            const supported = ['en', 'fr', 'es', 'de', 'it', 'pt', 'pl'];
+            
+            let initLang = 'en';
+            if (savedLang && supported.includes(savedLang)) {
+                initLang = savedLang;
+            } else if (supported.includes(browserLang)) {
+                initLang = browserLang;
+            }
+            
+            document.getElementById('langSwitch').value = initLang;
+            
+            // Apply translations first
+            changeLang(initLang);
+            
+            // Load footer once
+            if (!footerLoaded) {
+                loadFooter(initLang);
+            }
+        });
+    </script>
 </body>
 </html>

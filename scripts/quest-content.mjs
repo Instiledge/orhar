@@ -49,8 +49,8 @@ export const questTranslations = {
     trailerDesc: "Discover the Bible stories and hands-on puzzles in the official trailer.",
     appsHubEyebrow: 'ORHAR Apps',
     appsHubTitle: 'Three apps, one light',
-    appsHubIntro: 'Orhar Quest is in internal testing. Orhar Bible and Orhar TTS are ready, with internal testing coming next. Join the newsletter to be notified at launch.',
-    appsHubNotify: 'Get Notified at Launch',
+    appsHubIntro: 'Orhar Quest is in internal testing. Orhar Bible and Orhar TTS are ready, with internal testing coming next. Join the newsletter to be notified of announcements.',
+    appsHubNotify: 'Be notified of announcements',
     slideLang: 'en'
   },
   fr: {
@@ -101,8 +101,8 @@ export const questTranslations = {
     trailerDesc: "Découvrez les récits bibliques et les puzzles tactiles dans la bande-annonce officielle.",
     appsHubEyebrow: 'Applications ORHAR',
     appsHubTitle: 'Trois applications, une même lumière',
-    appsHubIntro: 'Orhar Quest est en test interne. Orhar Bible et Orhar TTS sont prêtes et passent bientôt en test interne. Inscrivez-vous pour être prévenu dès leur sortie.',
-    appsHubNotify: 'Être prévenu au lancement',
+    appsHubIntro: 'Orhar Quest est en test interne. Orhar Bible et Orhar TTS sont prêtes et passent bientôt en test interne. Inscrivez-vous pour être prévenu des annonces.',
+    appsHubNotify: 'Être prévenu des annonces',
     slideLang: 'fr'
   },
   es: {
@@ -153,8 +153,8 @@ export const questTranslations = {
     trailerDesc: "Descubre los relatos bíblicos y los rompecabezas táctiles en el tráiler oficial.",
     appsHubEyebrow: 'Apps ORHAR',
     appsHubTitle: 'Tres aplicaciones, una misma luz',
-    appsHubIntro: 'Orhar Quest está en pruebas internas. Orhar Bible y Orhar TTS están listas y pasarán pronto a pruebas internas. Únete al boletín para recibir aviso del lanzamiento.',
-    appsHubNotify: 'Recibir aviso de lanzamiento',
+    appsHubIntro: 'Orhar Quest está en pruebas internas. Orhar Bible y Orhar TTS están listas y pasarán pronto a pruebas internas. Únete al boletín para recibir los anuncios.',
+    appsHubNotify: 'Avisarme de los anuncios',
     slideLang: 'es'
   },
   de: {
@@ -205,8 +205,8 @@ export const questTranslations = {
     trailerDesc: "Entdecke die biblischen Geschichten und die interaktiven Rätsel im offiziellen Trailer.",
     appsHubEyebrow: 'ORHAR-Apps',
     appsHubTitle: 'Drei Apps, ein Licht',
-    appsHubIntro: 'Orhar Quest befindet sich im internen Test. Orhar Bible und Orhar TTS sind fertig und gehen bald in den internen Test. Abonniere den Newsletter, um zum Start benachrichtigt zu werden.',
-    appsHubNotify: 'Zum Start benachrichtigen',
+    appsHubIntro: 'Orhar Quest befindet sich im internen Test. Orhar Bible und Orhar TTS sind fertig und gehen bald in den internen Test. Abonniere den Newsletter, um über Ankündigungen informiert zu werden.',
+    appsHubNotify: 'Über Ankündigungen benachrichtigen',
     slideLang: 'de'
   },
   it: {
@@ -257,8 +257,8 @@ export const questTranslations = {
     trailerDesc: "Scopri i racconti biblici e i puzzle tattili nel trailer ufficiale.",
     appsHubEyebrow: 'App ORHAR',
     appsHubTitle: 'Tre app, una stessa luce',
-    appsHubIntro: 'Orhar Quest è in test interno. Orhar Bible e Orhar TTS sono pronte e passeranno presto al test interno. Iscriviti per ricevere un avviso al lancio.',
-    appsHubNotify: 'Avvisami al lancio',
+    appsHubIntro: 'Orhar Quest è in test interno. Orhar Bible e Orhar TTS sono pronte e passeranno presto al test interno. Iscriviti per ricevere gli annunci.',
+    appsHubNotify: 'Avvisami degli annunci',
     slideLang: 'it'
   },
   pt: {
@@ -309,8 +309,8 @@ export const questTranslations = {
     trailerDesc: "Descubra as histórias bíblicas e os puzzles táteis no trailer oficial.",
     appsHubEyebrow: 'Apps ORHAR',
     appsHubTitle: 'Três aplicações, uma mesma luz',
-    appsHubIntro: 'O Orhar Quest está em teste interno. O Orhar Bible e o Orhar TTS estão prontos e passam em breve a teste interno. Inscreve-te para seres avisado no lançamento.',
-    appsHubNotify: 'Receber aviso de lançamento',
+    appsHubIntro: 'O Orhar Quest está em teste interno. O Orhar Bible e o Orhar TTS estão prontos e passam em breve a teste interno. Inscreve-te para seres avisado dos anúncios.',
+    appsHubNotify: 'Avisar dos anúncios',
     slideLang: 'pt'
   },
   pl: {
@@ -361,8 +361,8 @@ export const questTranslations = {
     trailerDesc: "Odkryj opowieści biblijne i łamigłówki dotykowe w oficjalnym zwiastunie.",
     appsHubEyebrow: 'Aplikacje ORHAR',
     appsHubTitle: 'Trzy aplikacje, jedno światło',
-    appsHubIntro: 'Orhar Quest jest w testach wewnętrznych. Orhar Bible i Orhar TTS są gotowe i wkrótce trafią do testów wewnętrznych. Zapisz się, aby dostać powiadomienie o premierze.',
-    appsHubNotify: 'Powiadom o premierze',
+    appsHubIntro: 'Orhar Quest jest w testach wewnętrznych. Orhar Bible i Orhar TTS są gotowe i wkrótce trafią do testów wewnętrznych. Zapisz się, aby dostawać ogłoszenia.',
+    appsHubNotify: 'Powiadom o ogłoszeniach',
     slideLang: 'pl'
   }
 };

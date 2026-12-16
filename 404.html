@@ -304,7 +304,8 @@
 
     <script>
     /* Family invitation landing: /family/invite/<token> (served by 404.html on GitHub Pages).
-       The app opens these links directly when Android App Links are verified; this page covers the other cases. */
+       The app opens these links directly when Android App Links are verified; this page covers the other cases.
+       Rendered inside the site layout (header/footer stay); language follows the site's choice (orhar_lang), then the browser. */
     (function () {
         var m = location.pathname.match(/^\/family\/invite\/([^\/?#]+)\/?$/i);
         if (!m) return;
@@ -318,26 +319,33 @@
             pt: ['Convite Família', 'Foi convidado(a) a juntar-se a um plano Família no Orhar Bible.', 'Abrir no Orhar Bible', 'Se a app não abrir, instale o Orhar Bible e toque novamente neste link de convite.', 'Instalar o Orhar Bible', 'O Orhar Bible está disponível no Android. Abra este link no seu telemóvel Android.'],
             pl: ['Zaproszenie Rodzinne', 'Zaproszono Cię do planu Rodzinnego w Orhar Bible.', 'Otwórz w Orhar Bible', 'Jeśli aplikacja się nie otworzy, zainstaluj Orhar Bible i ponownie dotknij tego linku z zaproszeniem.', 'Zainstaluj Orhar Bible', 'Orhar Bible jest dostępny na Androidzie. Otwórz ten link na telefonie z Androidem.']
         };
-        var lang = ((navigator.language || 'en').slice(0, 2).toLowerCase());
+        var stored = ''; try { stored = localStorage.getItem('orhar_lang') || ''; } catch (e) {}
+        var lang = (L[stored] ? stored : (navigator.language || 'en').slice(0, 2).toLowerCase());
         var s = L[lang] || L.en;
+        document.documentElement.lang = L[lang] ? lang : 'en';
         var play = 'https://play.google.com/store/apps/details?id=com.orhar.bible';
         var isAndroid = /android/i.test(navigator.userAgent);
         var open = 'intent://family/invite/' + encodeURIComponent(token) + '#Intent;scheme=orhar;package=com.orhar.bible;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
         var meta = document.createElement('meta'); meta.name = 'robots'; meta.content = 'noindex,nofollow,noarchive'; document.head.appendChild(meta);
         var ref = document.createElement('meta'); ref.name = 'referrer'; ref.content = 'no-referrer'; document.head.appendChild(ref);
-        document.title = s[0] + ' — Orhar Bible';
-        var btn = 'display:block;margin:12px auto;padding:14px 22px;max-width:320px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;';
-        var box = document.createElement('div');
-        box.style.cssText = 'position:fixed;inset:0;z-index:99999;overflow:auto;background:#0B182A;color:#f4f1ea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center;padding:48px 20px;';
-        box.innerHTML = '<img src="/assets/brand/orhar-mark.webp" alt="" width="72" height="72" style="border-radius:16px" onerror="this.style.display=\'none\'">' +
-            '<h1 style="font-size:26px;margin:18px 0 8px;color:#D5B77D">' + s[0] + '</h1>' +
-            '<p style="max-width:420px;margin:0 auto 22px;line-height:1.5">' + s[1] + '</p>' +
+        document.title = s[0] + ' \u2014 Orhar Bible';
+        var render = function () {
+        var main = document.querySelector('main');
+        if (!main) return;
+        main.innerHTML = '<div class="error-container">' +
+            '<div class="error-icon"><i class="fas fa-people-roof"></i></div>' +
+            '<h1>' + s[0] + '</h1>' +
+            '<p>' + s[1] + '</p>' +
+            '<div class="button-group">' +
             (isAndroid
-                ? '<a href="' + open + '" style="' + btn + 'background:#D5B77D;color:#0B182A;">' + s[2] + '</a>' +
-                  '<p style="max-width:420px;margin:18px auto 8px;font-size:14px;opacity:.85;line-height:1.5">' + s[3] + '</p>' +
-                  '<a href="' + play + '" style="' + btn + 'border:1px solid #D5B77D;color:#D5B77D;">' + s[4] + '</a>'
-                : '<p style="max-width:420px;margin:0 auto;font-size:15px;opacity:.9;line-height:1.5">' + s[5] + '</p>');
-        document.body.appendChild(box);
+                ? '<a class="button" href="' + open + '">' + s[2] + '</a>' +
+                  '<a class="button button-secondary" href="' + play + '">' + s[4] + '</a></div>' +
+                  '<p class="psalm-reference">' + s[3] + '</p>'
+                : '</div><p class="psalm-reference">' + s[5] + '</p>') +
+            '</div>';
+        };
+        /* site.js (deferred) re-translates the 404 block on load: render after it. */
+        if (document.readyState === 'complete') render(); else window.addEventListener('load', function () { setTimeout(render, 0); });
     })();
     </script>
 </body>

@@ -1,5 +1,5 @@
 // ORHAR — Service Worker for offline caching
-const CACHE_NAME = 'orhar-cache-v47';
+const CACHE_NAME = 'orhar-cache-v48';
 
 const LOCALIZED_SCREEN_MODULES = {
     en: ['home','bible','reader','parobible','plan','quiz','books','mypath','meditbrary'],
@@ -41,7 +41,7 @@ const ASSETS_TO_CACHE = [
     '/404',
     '/manifest.json',
     '/actuality-data.json',
-    '/site.css?v=41',
+    '/site.css?v=42',
     '/navigation.css?v=3',
     '/legacy-layout.css?v=12',
     '/site.js',

@@ -2322,7 +2322,7 @@ html[data-theme="dark"] .gallery .shot { background: #121d2d; }
   position: relative; isolation: isolate; overflow: hidden; color: #fff;
   background: radial-gradient(ellipse at 78% 30%, rgba(213,183,125,.13), transparent 46%), linear-gradient(130deg,#091728,#19304a);
 }
-.brand-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--orhar-bg-art) right top / min(1100px, 85vw) auto no-repeat; opacity: .3; mask-image: linear-gradient(to right, transparent, #000 62%); mask-size: min(1100px, 85vw) 100%; mask-position: right; mask-repeat: no-repeat; pointer-events: none; }
+.brand-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--orhar-bg-art) 60% top / cover no-repeat; opacity: .3; -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 62%), linear-gradient(to bottom, #000 62%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 8%, #000 62%), linear-gradient(to bottom, #000 62%, transparent 100%); mask-composite: intersect; pointer-events: none; }
 .brand-home { --orhar-bg-art: url('/assets/brand/orhar-bandeau-light.webp'); }
 html[data-theme="dark"] .brand-home { --orhar-bg-art: url('/assets/brand/orhar-bandeau-dark.webp'); }
 .brand-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 52px; align-items: center; padding-top: 95px; padding-bottom: 80px; }

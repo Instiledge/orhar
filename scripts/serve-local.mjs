@@ -27,5 +27,10 @@ createServer(async (req,res) => {
     headers['Content-Length']=end-start+1;
     res.writeHead(status,headers);
     if(req.method==='HEAD') res.end(); else createReadStream(path,{start,end}).pipe(res);
-  } catch {res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});res.end('Not found');}
+  } catch {
+    // Like GitHub Pages: unknown paths get 404.html (also hosts the /family/invite/<token> landing).
+    const page = resolve(root, '404.html');
+    res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});
+    createReadStream(page).on('error',()=>res.end('Not found')).pipe(res);
+  }
 }).listen(port,'127.0.0.1',()=>console.log(`ORHAR local preview: http://127.0.0.1:${port}/fr/`));

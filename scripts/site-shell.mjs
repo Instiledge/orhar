@@ -17,7 +17,10 @@ const howWords = {"en": "How it works", "fr": "Comment ça marche", "es": "Cómo
 const keys = ['apps','allApps','videos','news','contact','overview','gallery','demo','seasons','trailer','faq','language','footer','privacy','terms','licenses','signature','copyright','flagship','development'];
 export const labels = Object.fromEntries(languages.map(code => [code, { ...Object.fromEntries(keys.map((key, index) => [key, words[code][index]])), howItWorks: howWords[code] }]));
 export const appRoute = (app, code) => app.routes.home.replace('{lang}', code).replace(/\.html$/, '');
-export const brand = `<img src="/logo.png" alt=""><img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp" alt="ORHAR" width="768" height="134">`;
+export const brandMark = '/assets/brand/orhar-mark.webp';
+// App pages carry their app's logo; every other page carries the ORHAR mark.
+export const appForPage = page => registry.apps.find(app => app.id.replace('orhar-', '') === (['preview', 'appdemo'].includes(page) ? 'bible' : page));
+export const brand = page => `<img src="${appForPage(page)?.icon ?? brandMark}" alt=""><img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp" alt="ORHAR" width="768" height="134">`;
 const footerVerses = {
   en:['Your word is a lamp to my feet, a light on my path.','Psalm 119:105'],
   fr:['Ta parole est une lampe à mes pieds, une lumière sur mon sentier.','Psaume 119:105'],
@@ -54,22 +57,22 @@ const footerIcon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="current
 export function navigation(code, current = '') {
   const l = labels[code];
   const active = page => current === page ? ' aria-current="page"' : '';
-  return `<details class="nav-apps" data-app-menu><summary>${l.apps}<span aria-hidden="true">⌄</span></summary><div class="nav-apps-panel">${registry.apps.map(app => `<a href="${appRoute(app, code)}"${active(app.id.replace('orhar-',''))}><img src="${app.icon}" alt="" width="36" height="36"><span>${escapeHtml(app.name)}${app.featured ? `<small>${l.flagship}</small>` : ''}</span></a>`).join('')}<a class="nav-apps-all" href="/${code}/app"${active('app')}>${l.allApps}<span aria-hidden="true">→</span></a></div></details><a href="/${code}/videos"${active('videos')}>${l.videos}</a><a href="/${code}/actuality"${active('actuality')}>${l.news}</a><a href="/contact">${l.contact}</a>`;
+  return `<details class="nav-apps" data-app-menu><summary>${l.apps}<span aria-hidden="true"></span></summary><div class="nav-apps-panel">${registry.apps.map(app => `<a href="${appRoute(app, code)}"${active(app.id.replace('orhar-',''))}><img src="${app.icon}" alt="" width="36" height="36"><span>${escapeHtml(app.name)}${app.featured ? `<small>${l.flagship}</small>` : ''}</span></a>`).join('')}<a class="nav-apps-all" href="/${code}/app"${active('app')}>${l.allApps}<span aria-hidden="true">→</span></a></div></details><a href="/${code}/videos"${active('videos')}>${l.videos}</a><a href="/${code}/actuality"${active('actuality')}>${l.news}</a><a href="/contact">${l.contact}</a>`;
 }
 export function header(code, current = '') {
   const l = labels[code];
   const navLabel = {en:'Main navigation',fr:'Navigation principale',es:'Navegación principal',de:'Hauptnavigation',it:'Navigazione principale',pt:'Navegação principal',pl:'Nawigacja główna'}[code];
   const flags = { en:'🇬🇧',fr:'🇫🇷',es:'🇪🇸',de:'🇩🇪',it:'🇮🇹',pt:'🇵🇹',pl:'🇵🇱' };
-  return `<header class="site-header"><div class="header-inner"><a class="brand" href="/${code}/">${brand}</a><nav class="nav" data-nav data-shared-navigation aria-label="${navLabel}">${navigation(code, current)}</nav><select class="language" data-language aria-label="${l.language}">${languages.map(lang => `<option value="${lang}"${code === lang ? ' selected' : ''}>${flags[lang]} ${lang.toUpperCase()}</option>`).join('')}</select><button class="mode-toggle" data-mode-toggle type="button"><span aria-hidden="true">☾</span></button></div></header>`;
+  return `<header class="site-header"><div class="header-inner"><a class="brand" href="/${code}/">${brand(current)}</a><nav class="nav" data-nav data-shared-navigation aria-label="${navLabel}">${navigation(code, current)}</nav><select class="language" data-language aria-label="${l.language}">${languages.map(lang => `<option value="${lang}"${code === lang ? ' selected' : ''}>${flags[lang]} ${lang.toUpperCase()}</option>`).join('')}</select><button class="mode-toggle" data-mode-toggle type="button"><span aria-hidden="true">☾</span></button></div></header>`;
 }
-export function footerContent(code) {
+export function footerContent(code, page = '') {
   const l = labels[code];
   const [verse,reference]=footerVerses[code];
   const links = [...registry.apps.map(app => [appRoute(app, code), app.name, app.id.replace('orhar-','')]), [`/${code}/preview`,l.gallery,'gallery'], [`/${code}/appdemo`,l.demo,'play'], [`/${code}/app`,l.allApps,'apps'], [`/${code}/videos`,l.videos,'play'], [registry.universe.youtubeUrl,'YouTube · @orharapp','youtube'], [`/${code}/actuality`,l.news,'news'], ['/contact',l.contact,'contact'], ['/privacy',l.privacy,'privacy'], ['/terms',l.terms,'document'], ['/licenses',l.licenses,'document']];
-  return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${code}/">${brand}</a><p>${footerSignatures[code]}</p><p class="footer-verse">« ${verse} »<span class="footer-verse-ref">— ${reference}</span></p><span class="footer-script"><span lang="he" dir="rtl">אוֹר הַר</span> · The Mountain of Light</span></div><nav class="footer-links" aria-label="${l.footer}">${links.map(([href,text,icon]) => `<a href="${href}"${href.startsWith('https:') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${footerIcon(icon)}<span>${text}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} ORHAR. ${l.copyright}</span><span lang="he" dir="rtl">אוֹר הַר</span></div></div>`;
+  return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${code}/">${brand(page)}</a><p>${footerSignatures[code]}</p><p class="footer-verse">« ${verse} »<span class="footer-verse-ref">— ${reference}</span></p><span class="footer-script"><span lang="he" dir="rtl">אוֹר הַר</span> · The Mountain of Light</span></div><nav class="footer-links" aria-label="${l.footer}">${links.map(([href,text,icon]) => `<a href="${href}"${href.startsWith('https:') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${footerIcon(icon)}<span>${text}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} ORHAR. ${l.copyright}</span><span lang="he" dir="rtl">אוֹר הַר</span></div></div>`;
 }
-export function footer(code) {
-  return `<footer class="site-footer" data-static-footer>${footerContent(code)}</footer>`;
+export function footer(code, page = '') {
+  return `<footer class="site-footer" data-static-footer>${footerContent(code, page)}</footer>`;
 }
 export function productNavigation(code, app, page = '') {
   const l = labels[code];
@@ -83,7 +86,12 @@ export function productNavigation(code, app, page = '') {
 export function applyChrome(html, code, page) {
   if (!html.includes('rel="alternate"')) html = html.replace('</head>', `${languages.map(lang => `<link rel="alternate" hreflang="${lang}" href="https://orhar.com/${lang}/${page}">`).join('')}<link rel="alternate" hreflang="x-default" href="https://orhar.com/en/${page}"></head>`);
   html = html.replace(/<header class="site-header">[\s\S]*?<\/header>/, header(code, page));
-  html = html.replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, footer(code));
+  html = html.replace(/<footer class="site-footer"[^>]*>[\s\S]*?<\/footer>/, footer(code, page));
+  const app = appForPage(page);
+  if (app) {
+    html = html.replace(/<link\b[^>]*href="\/(?:favicon\.ico|favicon-96x96\.png|apple-touch-icon\.png|safari-pinned-tab\.svg)"[^>]*>/g, '');
+    html = html.replace('</head>', `<link rel="icon" href="${app.icon}"><link rel="apple-touch-icon" href="${app.icon}"></head>`);
+  }
   if (['bible','preview','appdemo','quest','tts'].includes(page)) {
     html = html.replace('</header>', `</header>${productNavigation(code, page === 'quest' ? 'quest' : page === 'tts' ? 'tts' : 'bible', page)}`);
   }

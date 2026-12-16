@@ -155,7 +155,7 @@ export const questTranslations = {
     appsHubTitle: 'Tres aplicaciones, una misma luz',
     appsHubIntro: 'Orhar Quest está en pruebas internas. Orhar Bible y Orhar TTS están listas y pasarán pronto a pruebas internas. Únete al boletín para recibir aviso del lanzamiento.',
     appsHubNotify: 'Recibir aviso de lanzamiento',
-    slideLang: 'en'
+    slideLang: 'es'
   },
   de: {
     navQuest: 'Orhar Quest',
@@ -207,7 +207,7 @@ export const questTranslations = {
     appsHubTitle: 'Drei Apps, ein Licht',
     appsHubIntro: 'Orhar Quest befindet sich im internen Test. Orhar Bible und Orhar TTS sind fertig und gehen bald in den internen Test. Abonniere den Newsletter, um zum Start benachrichtigt zu werden.',
     appsHubNotify: 'Zum Start benachrichtigen',
-    slideLang: 'en'
+    slideLang: 'de'
   },
   it: {
     navQuest: 'Orhar Quest',
@@ -259,7 +259,7 @@ export const questTranslations = {
     appsHubTitle: 'Tre app, una stessa luce',
     appsHubIntro: 'Orhar Quest è in test interno. Orhar Bible e Orhar TTS sono pronte e passeranno presto al test interno. Iscriviti per ricevere un avviso al lancio.',
     appsHubNotify: 'Avvisami al lancio',
-    slideLang: 'en'
+    slideLang: 'it'
   },
   pt: {
     navQuest: 'Orhar Quest',
@@ -311,7 +311,7 @@ export const questTranslations = {
     appsHubTitle: 'Três aplicações, uma mesma luz',
     appsHubIntro: 'O Orhar Quest está em teste interno. O Orhar Bible e o Orhar TTS estão prontos e passam em breve a teste interno. Inscreve-te para seres avisado no lançamento.',
     appsHubNotify: 'Receber aviso de lançamento',
-    slideLang: 'en'
+    slideLang: 'pt'
   },
   pl: {
     navQuest: 'Orhar Quest',
@@ -363,6 +363,6 @@ export const questTranslations = {
     appsHubTitle: 'Trzy aplikacje, jedno światło',
     appsHubIntro: 'Orhar Quest jest w testach wewnętrznych. Orhar Bible i Orhar TTS są gotowe i wkrótce trafią do testów wewnętrznych. Zapisz się, aby dostać powiadomienie o premierze.',
     appsHubNotify: 'Powiadom o premierze',
-    slideLang: 'en'
+    slideLang: 'pl'
   }
 };

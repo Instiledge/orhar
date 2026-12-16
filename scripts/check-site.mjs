@@ -20,9 +20,9 @@ for (const code of languages) {
     const fullPath = resolve(root, code, page);
     const html = readFileSync(fullPath, 'utf8');
     assert(html.includes(`<html lang="${code}">`), `${code}/${page}: language missing`);
-    assert(html.includes('/site.css?v=40'), `${code}/${page}: current stylesheet version missing`);
-    assert(html.includes('/site.js?v=40'), `${code}/${page}: shared header/footer script missing`);
-    assert(html.includes('<img src="/logo.png" alt=""><img class="brand-wordmark"'), `${code}/${page}: original icon and image lettering missing`);
+    assert(html.includes('/site.css?v=41'), `${code}/${page}: current stylesheet version missing`);
+    assert(html.includes('/site.js?v=41'), `${code}/${page}: shared header/footer script missing`);
+    assert(html.includes('<img class="brand-wordmark"'), `${code}/${page}: original icon and image lettering missing`);
     assert(html.includes('data-shared-navigation'), `${code}/${page}: shared application navigation missing`);
     assert(html.includes(`href="/${code}/bible"`) && html.includes(`href="/${code}/quest"`) && html.includes(`href="/${code}/tts"`), `${code}/${page}: application hierarchy incomplete`);
     if (page !== 'app.html') assert(html.includes(`/${code}/app`), `${code}/${page}: app link missing`);
@@ -91,7 +91,11 @@ for (const code of languages) {
   assert(bible.includes(`href="https://orhar.com/${code}/bible"`), `${code}: Bible canonical incorrect`);
   assert(bible.includes('"name":"Orhar Bible"'), `${code}: Bible application schema missing`);
   const videos = readFileSync(resolve(root,code,'videos.html'),'utf8');
-  assert(videos.includes('data-video-id="EB7XIiti0sY"') && videos.includes('data-video-id="M1YNMJeorsU"'), `${code}: video catalogue incomplete`);
+  const bibleId = { en: 'fNi7sGjaggc', fr: 'P_6lkrU7Kgw', es: 'tCtuZihGFKA', de: 'KvmigNRf0yo', it: 'X7C1r_L2hdc', pt: 'OZ6VVpJZ-zY', pl: 'VLoYJcnnE-c' }[code];
+  const questId = code === 'fr' ? 'EB7XIiti0sY' : 'M1YNMJeorsU';
+  assert(videos.includes(`data-video-id="${bibleId}"`) && videos.includes(`data-video-id="${questId}"`) && (videos.match(/data-video-id=/g) || []).length === 2, `${code}: videos page does not follow the site language`);
+  assert(readFileSync(resolve(root,code,'bible.html'),'utf8').includes(`data-video-id="${bibleId}"`), `${code}/bible.html: trailer missing`);
+  assert(videos.includes('/assets/videos/bible-trailer-thumb.webp') && existsSync(resolve(root,'assets/videos/bible-trailer-thumb.webp')), `${code}: Bible trailer thumbnail missing`);
   assert(!/<iframe\b/i.test(videos), `${code}: video catalogue loaded a player before interaction`);
   assert(home.includes('https://www.youtube.com/@orharapp'), `${code}: YouTube link missing`);
   const questPage = readFileSync(resolve(root,code,'quest.html'),'utf8');
@@ -126,7 +130,7 @@ for (const code of languages) {
   assert((questPage.match(/<figcaption><h2>/g) || []).length === questGallery.length, `${code}/quest.html: mockup captions incomplete`);
   assert(!/\/screenshots\/quest\/\w+\/(06|08)\.webp/.test(questPage), `${code}/quest.html: duplicate mockups retained`);
   for (const shot of questGallery) {
-    assert(questPage.includes(`/screenshots/quest/${code === 'fr' ? 'fr' : 'en'}/${shot.id}.webp`), `${code}/quest.html: incorrect screenshot locale for ${shot.id}`);
+    assert(questPage.includes(`/screenshots/quest/${code}/${shot.id}.webp`), `${code}/quest.html: incorrect screenshot locale for ${shot.id}`);
     assert(questPage.includes(shot.translations[code][0]), `${code}/quest.html: localized caption missing for ${shot.id}`);
   }
   const news = readFileSync(resolve(root,code,'actuality.html'),'utf8');
@@ -161,7 +165,7 @@ for (const mode of ['light', 'dark']) {
 }
 assert(existsSync(resolve(root,'assets/brand/orhar-wordmark.webp')), 'ORHAR image lettering missing');
 assert(serviceWorker.includes('/assets/brand/orhar-wordmark.webp'), 'ORHAR lettering not cached');
-assert(serviceWorker.includes("orhar-cache-v45"), 'Service worker cache version is stale');
+assert(serviceWorker.includes("orhar-cache-v46"), 'Service worker cache version is stale');
 assert(sharedScript.includes("/service-worker.js?v=44"), 'Service worker URL must match the v44 release cache');
 assert(sharedScript.includes("updateViaCache: 'none'"), 'Service worker update must bypass HTTP cache');
 assert(sharedScript.includes("controllerchange"), 'Service worker activation must refresh the current page');

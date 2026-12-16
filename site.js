@@ -753,7 +753,7 @@
       ['/terms', f[7], 'terms'],
       ['/licenses', f[8], 'licenses']
     ];
-    return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${footerLocale}/"><img src="/logo.png" alt=""><img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp" alt="ORHAR" width="768" height="134"></a><p>${f[0]}</p><p class="footer-verse">« ${v[0]} » <span class="footer-verse-ref">— ${v[1]}</span></p><span class="footer-script">אוֹר הַר · The Mountain of Light</span></div><nav class="footer-links" aria-label="${f[1]}">${footerLinks.map(([url,label,icon]) => `<a href="${url}">${svg(icon)}<span>${label}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© 2026 ORHAR. ${f[9]}</span><span>אוֹר הַר</span></div></div>`;
+    return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${footerLocale}/"><img src="/assets/brand/orhar-mark.webp" alt=""><img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp" alt="ORHAR" width="768" height="134"></a><p>${f[0]}</p><p class="footer-verse">« ${v[0]} » <span class="footer-verse-ref">— ${v[1]}</span></p><span class="footer-script">אוֹר הַר · The Mountain of Light</span></div><nav class="footer-links" aria-label="${f[1]}">${footerLinks.map(([url,label,icon]) => `<a href="${url}">${svg(icon)}<span>${label}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© 2026 ORHAR. ${f[9]}</span><span>אוֹר הַר</span></div></div>`;
   }
   const footerContainer = document.querySelector('#footer-container');
   const footerElement = document.querySelector('.site-footer') || document.querySelector('body > footer');
@@ -814,4 +814,17 @@
       }
     }
   }, true);
+})();
+
+// Keep the sticky application sub-navigation right under the header, whatever its height.
+(() => {
+  const header = document.querySelector('.site-header');
+  const productNav = document.querySelector('.product-nav');
+  if (!header || !productNav) return;
+  const place = () => {
+    document.documentElement.style.setProperty('--site-header-height', `${header.offsetHeight}px`);
+    document.documentElement.style.scrollPaddingTop = `${header.offsetHeight + productNav.offsetHeight + 14}px`;
+  };
+  place();
+  new ResizeObserver(place).observe(header);
 })();

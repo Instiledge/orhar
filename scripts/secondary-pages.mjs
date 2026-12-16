@@ -1,6 +1,7 @@
 import { writeFileSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { questTranslations, youtubeUrl } from './quest-content.mjs';
+import { questPrayer } from './quest-prayer.mjs';
 import { ttsTranslations } from './tts-content.mjs';
 import { applyChrome, header, footer } from './site-shell.mjs';
 import { appsHub, brandDocument } from './brand-pages.mjs';
@@ -24,13 +25,13 @@ export const ui = {
 };
 
 export const brandStory = {
-  en:['The name behind the journey','OR means light. HAR means mountain.','The open Bible, the golden path and the mountain in the ORHAR emblem tell one story: the Word illuminates each step of the ascent. That meaning remains at the heart of the app as it grows.'],
-  fr:['Le nom derrière le chemin','OR signifie lumière. HAR signifie montagne.','La Bible ouverte, le chemin doré et la montagne de l’emblème ORHAR racontent une même histoire : la Parole éclaire chaque pas de l’ascension. Ce sens demeure au cœur de l’app.'],
-  es:['El nombre detrás del camino','OR significa luz. HAR significa montaña.','La Biblia abierta, el sendero dorado y la montaña del emblema ORHAR cuentan una historia: la Palabra ilumina cada paso del ascenso. Ese sentido sigue en el corazón de la app.'],
-  de:['Der Name hinter dem Weg','OR bedeutet Licht. HAR bedeutet Berg.','Die offene Bibel, der goldene Pfad und der Berg im ORHAR-Zeichen erzählen eine Geschichte: Das Wort erhellt jeden Schritt des Aufstiegs. Dieser Gedanke bleibt das Herz der App.'],
-  it:['Il nome dietro il cammino','OR significa luce. HAR significa montagna.','La Bibbia aperta, il sentiero dorato e il monte dell’emblema ORHAR raccontano una storia: la Parola illumina ogni passo della salita. Questo significato resta al cuore dell’app.'],
-  pt:['O nome por trás do caminho','OR significa luz. HAR significa monte.','A Bíblia aberta, a trilha dourada e o monte do emblema ORHAR contam uma história: a Palavra ilumina cada passo da subida. Esse significado continua no coração do app.'],
-  pl:['Nazwa stojąca za drogą','OR oznacza światło. HAR oznacza górę.','Otwarta Biblia, złota ścieżka i góra w znaku ORHAR opowiadają jedną historię: Słowo rozświetla każdy krok wspinaczki. Ta myśl pozostaje sercem aplikacji.']
+  en:['The name behind the journey','OR means light. HAR means mountain.','The open Bible, the golden path and the mountain in the Orhar Bible emblem tell one story: the Word illuminates each step of the ascent. That meaning remains at the heart of the app as it grows.'],
+  fr:['Le nom derrière le chemin','OR signifie lumière. HAR signifie montagne.','La Bible ouverte, le chemin doré et la montagne de l’emblème d’Orhar Bible racontent une même histoire : la Parole éclaire chaque pas de l’ascension. Ce sens demeure au cœur de l’app.'],
+  es:['El nombre detrás del camino','OR significa luz. HAR significa montaña.','La Biblia abierta, el sendero dorado y la montaña del emblema de Orhar Bible cuentan una historia: la Palabra ilumina cada paso del ascenso. Ese sentido sigue en el corazón de la app.'],
+  de:['Der Name hinter dem Weg','OR bedeutet Licht. HAR bedeutet Berg.','Die offene Bibel, der goldene Pfad und der Berg im Zeichen von Orhar Bible erzählen eine Geschichte: Das Wort erhellt jeden Schritt des Aufstiegs. Dieser Gedanke bleibt das Herz der App.'],
+  it:['Il nome dietro il cammino','OR significa luce. HAR significa montagna.','La Bibbia aperta, il sentiero dorato e il monte dell’emblema di Orhar Bible raccontano una storia: la Parola illumina ogni passo della salita. Questo significato resta al cuore dell’app.'],
+  pt:['O nome por trás do caminho','OR significa luz. HAR significa monte.','A Bíblia aberta, a trilha dourada e o monte do emblema do Orhar Bible contam uma história: a Palavra ilumina cada passo da subida. Esse significado continua no coração do app.'],
+  pl:['Nazwa stojąca za drogą','OR oznacza światło. HAR oznacza górę.','Otwarta Biblia, złota ścieżka i góra w znaku Orhar Bible opowiadają jedną historię: Słowo rozświetla każdy krok wspinaczki. Ta myśl pozostaje sercem aplikacji.']
 };
 
 const localeScreens = {
@@ -749,7 +750,7 @@ function shell(code, title, body, pageSlug = 'preview', metaDesc = '') {
       "@type": "SoftwareApplication",
       "name": "Orhar TTS",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Android",
+      "operatingSystem": "Android, iOS",
       "description": desc,
       "url": canonicalUrl
     });
@@ -772,9 +773,9 @@ function shell(code, title, body, pageSlug = 'preview', metaDesc = '') {
     "@context": "https://schema.org",
     "@graph": schemas
   };
-  const cssVersion = '40';
+  const cssVersion = '41';
 
-  return `<!doctype html><html lang="${code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — ORHAR</title><meta name="description" content="${desc}"><meta name="theme-color" content="#0b182a"><meta name="author" content="ORHAR"><meta name="google-play-app" content="app-id=com.orhar.bible"><meta property="og:type" content="website"><meta property="og:title" content="${title} — ORHAR"><meta property="og:description" content="${desc}"><meta property="og:url" content="${canonicalUrl}"><meta property="og:image" content="https://orhar.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@orhar_app"><meta name="twitter:title" content="${title} — ORHAR"><meta name="twitter:image" content="https://orhar.com/og-image.png"><link rel="canonical" href="${canonicalUrl}"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#1A2E4A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="/site.css?v=${cssVersion}">${pageCss}<script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script></head><body${pageSlug === 'quest' ? ' class="quest-page"' : ''}><a class="skip-link" href="#main">${u.skip}</a>${header(code, pageSlug)}<main id="main">${body}</main>${footer(code)}<script src="/site.js?v=40" defer></script></body></html>`;
+  return `<!doctype html><html lang="${code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — ORHAR</title><meta name="description" content="${desc}"><meta name="theme-color" content="#0b182a"><meta name="author" content="ORHAR"><meta name="google-play-app" content="app-id=com.orhar.bible"><meta property="og:type" content="website"><meta property="og:title" content="${title} — ORHAR"><meta property="og:description" content="${desc}"><meta property="og:url" content="${canonicalUrl}"><meta property="og:image" content="https://orhar.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@orhar_app"><meta name="twitter:title" content="${title} — ORHAR"><meta name="twitter:image" content="https://orhar.com/og-image.png"><link rel="canonical" href="${canonicalUrl}"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#1A2E4A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="/site.css?v=${cssVersion}">${pageCss}<script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script></head><body${pageSlug === 'quest' ? ' class="quest-page"' : pageSlug === 'tts' ? ' class="tts-page"' : ''}><a class="skip-link" href="#main">${u.skip}</a>${header(code, pageSlug)}<main id="main">${body}</main>${footer(code)}<script src="/site.js?v=41" defer></script></body></html>`;
 }
 
 const ttsCredits = {"en": "Voice credits and licenses", "fr": "Crédits et licences des voix", "es": "Créditos y licencias de las voces", "de": "Stimmen-Credits und Lizenzen", "it": "Crediti e licenze delle voci", "pt": "Créditos e licenças das vozes", "pl": "Informacje o głosach i licencje"};
@@ -843,6 +844,7 @@ export function writeSecondaryPages(root) {
         </div>
       </div>
     </section>
+    ${questPrayer(code)}
     <section class="section">
       <div class="section-inner">
         <article class="quest-trailer-card reveal" id="quest-trailer">
@@ -880,7 +882,7 @@ export function writeSecondaryPages(root) {
     // 2c. Orhar TTS Dedicated Page (tts.html)
     const t = ttsTranslations[code];
     const ttsApp = JSON.parse(readFileSync(new URL('../data/apps.json', import.meta.url), 'utf8')).apps.find(app => app.id === 'orhar-tts');
-    const ttsShots = t.shots.map(([title, description], index) => `<figure class="shot reveal"><img src="/screenshots/tts/${t.shotsLang}/0${index + 1}.webp" alt="Orhar TTS — ${escapeHtml(title)}" loading="lazy" width="720" height="1600"><figcaption><h2>${escapeHtml(title)}</h2><p>${escapeHtml(description)}</p></figcaption></figure>`).join('');
+    const ttsShots = t.shots.map(([title, description], index) => `<figure class="shot reveal"><img src="/screenshots/tts/${t.shotsLang}/0${index + 1}.webp" alt="Orhar TTS — ${escapeHtml(title)}" loading="lazy" width="720" height="1440"><figcaption><h2>${escapeHtml(title)}</h2><p>${escapeHtml(description)}</p></figcaption></figure>`).join('');
     const ttsPage = `
     <section class="quest-hero tts-hero">
       <div class="section-inner quest-hero-grid">

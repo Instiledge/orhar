@@ -1,4 +1,4 @@
-@import url("/navigation.css?v=2");
+@import url("/navigation.css?v=3");
 :root {
   color-scheme: light;
   --ink: #13263d;
@@ -2138,6 +2138,22 @@ html[data-theme="dark"] .status-pill {
   background-attachment: fixed;
 }
 html[data-theme="dark"] .quest-page { --orhar-bg-art: url('/assets/quest/galilee-dark.webp'); }
+.bible-page {
+  --orhar-bg-art: url('/assets/background_light.webp');
+  background-image: linear-gradient(color-mix(in srgb, var(--paper) 90%, transparent), color-mix(in srgb, var(--paper) 90%, transparent)), var(--orhar-bg-art);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+html[data-theme="dark"] .bible-page { --orhar-bg-art: url('/assets/background_dark.webp'); }
+.tts-page {
+  --orhar-bg-art: url('/assets/tts/orhar-tts-web-light.webp');
+  background-image: linear-gradient(color-mix(in srgb, var(--paper) 90%, transparent), color-mix(in srgb, var(--paper) 90%, transparent)), var(--orhar-bg-art);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+html[data-theme="dark"] .tts-page { --orhar-bg-art: url('/assets/tts/orhar-tts-web-dark.webp'); }
 .quest-hero {
   position: relative; isolation: isolate;
   padding: 76px 0 68px;
@@ -2303,9 +2319,12 @@ html[data-theme="dark"] .gallery .shot { background: #121d2d; }
 
 /* ORHAR brand entrance; product pages retain their own visual identities. */
 .brand-hero {
-  position: relative; overflow: hidden; color: #fff;
+  position: relative; isolation: isolate; overflow: hidden; color: #fff;
   background: radial-gradient(ellipse at 78% 30%, rgba(213,183,125,.13), transparent 46%), linear-gradient(130deg,#091728,#19304a);
 }
+.brand-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--orhar-bg-art) right top / min(1100px, 85vw) auto no-repeat; opacity: .3; mask-image: linear-gradient(to right, transparent, #000 62%); mask-size: min(1100px, 85vw) 100%; mask-position: right; mask-repeat: no-repeat; pointer-events: none; }
+.brand-home { --orhar-bg-art: url('/assets/brand/orhar-bandeau-light.webp'); }
+html[data-theme="dark"] .brand-home { --orhar-bg-art: url('/assets/brand/orhar-bandeau-dark.webp'); }
 .brand-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 52px; align-items: center; padding-top: 95px; padding-bottom: 80px; }
 .brand-hero-copy h1 { margin: 0; max-width: 700px; font: 600 clamp(3.5rem,6.1vw,6.6rem)/1.02 var(--display); letter-spacing: -.025em; }
 .brand-hero-copy > p:not(.eyebrow) { max-width: 580px; color: rgba(255,255,255,.74); font-size: 1.05rem; line-height: 1.85; margin: 26px 0 0; }
@@ -2408,3 +2427,30 @@ html[data-theme="dark"] .brand-tts-card { background: linear-gradient(105deg, va
 .apps-hub-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .apps-hub-grid .universe-card h2 { font-size: 2rem; }
 @media (max-width: 960px) { .apps-hub-grid { grid-template-columns: 1fr; } }
+#tts-shots .shot img{aspect-ratio:1/2}
+/* ORHAR mark: navy glyph, always on an ivory tile */
+img[src="/assets/brand/orhar-mark.webp"]{background:#fffaf0;border-radius:22%}
+
+/* Home emblem: the bare mark, navy on light and ivory on dark. */
+.brand-spirit-emblem img[src="/assets/brand/orhar-mark.webp"] { background: transparent; border-radius: 0; box-shadow: none; }
+html[data-theme="dark"] .brand-spirit-emblem img[src="/assets/brand/orhar-mark.webp"] { filter: brightness(0) invert(.96) sepia(.12); }
+/* Home questions use the whole block. */
+.brand-home .faq-accordion { max-width: none; }
+.brand-home .faq-question { justify-content: space-between; gap: 18px; padding: 22px 28px; text-align: left; }
+.brand-home .faq-question span { flex: 0 0 auto; width: auto; color: var(--gold-deep); transition: transform .2s; }
+.brand-home .faq-item[open] .faq-question span { transform: rotate(45deg); }
+.brand-home .faq-answer { padding: 0 28px 24px; text-align: left; }
+.brand-home .faq-answer p { max-width: none; margin: 0; }
+/* Three tiles share the full width. */
+.icon-story-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) { .icon-story-grid:has(> :nth-child(3):last-child) { grid-template-columns: 1fr; } }
+.brand-home .faq-accordion .faq-answer p { text-align: left; }
+/* Quest free guided prayer */
+.quest-prayer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.quest-prayer-grid audio { width: 100%; }
+.quest-prayer-note { margin: 24px 0 0; text-align: center; color: var(--ink-soft); }
+#quest-prayer { scroll-margin-top: 130px; }
+@media (max-width: 720px) { .quest-prayer-grid { grid-template-columns: 1fr; } }
+
+.bible-trailer-frame { max-width: 960px; margin: 0 auto; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); }
+#bible-trailer { scroll-margin-top: calc(var(--site-header-height, 79px) + 60px); }

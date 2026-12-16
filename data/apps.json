@@ -138,7 +138,8 @@
       "packageId": "org.orhar.tts",
       "status": "ready",
       "platforms": [
-        "Android"
+        "Android",
+        "iOS"
       ],
       "icon": "/assets/tts/tts-icon.webp",
       "logo": "/assets/tts/tts-logo.webp",
@@ -150,44 +151,44 @@
       "featured": false,
       "locales": {
         "en": {
-          "tag": "Offline voice engine · Android",
-          "description": "Voices that read any text aloud, entirely on your phone. Orhar TTS becomes your Android speech engine, offline and private.",
+          "tag": "Offline voice engine · Android & iOS",
+          "description": "Voices that read any text aloud, entirely on your phone. On Android, Orhar TTS becomes your speech engine, offline and private.",
           "discover": "Discover Orhar TTS",
           "status": "Ready"
         },
         "fr": {
-          "tag": "Moteur vocal hors ligne · Android",
-          "description": "Des voix qui lisent n’importe quel texte à voix haute, entièrement sur votre téléphone. Orhar TTS devient votre moteur vocal Android, hors ligne et privé.",
+          "tag": "Moteur vocal hors ligne · Android & iOS",
+          "description": "Des voix qui lisent n’importe quel texte à voix haute, entièrement sur votre téléphone. Sur Android, Orhar TTS devient votre moteur vocal, hors ligne et privé.",
           "discover": "Découvrir Orhar TTS",
           "status": "Prête"
         },
         "es": {
-          "tag": "Motor de voz sin conexión · Android",
-          "description": "Voces que leen cualquier texto en voz alta, por completo en tu teléfono. Orhar TTS se convierte en tu motor de voz de Android, sin conexión y privado.",
+          "tag": "Motor de voz sin conexión · Android & iOS",
+          "description": "Voces que leen cualquier texto en voz alta, por completo en tu teléfono. En Android, Orhar TTS se convierte en tu motor de voz, sin conexión y privado.",
           "discover": "Descubrir Orhar TTS",
           "status": "Lista"
         },
         "de": {
-          "tag": "Offline-Sprachengine · Android",
-          "description": "Stimmen, die jeden Text vorlesen – komplett auf deinem Telefon. Orhar TTS wird deine Android-Sprachengine, offline und privat.",
+          "tag": "Offline-Sprachengine · Android & iOS",
+          "description": "Stimmen, die jeden Text vorlesen – komplett auf deinem Telefon. Unter Android wird Orhar TTS deine Sprachengine, offline und privat.",
           "discover": "Orhar TTS entdecken",
           "status": "Fertig"
         },
         "it": {
-          "tag": "Motore vocale offline · Android",
-          "description": "Voci che leggono qualsiasi testo ad alta voce, interamente sul tuo telefono. Orhar TTS diventa il tuo motore vocale Android, offline e privato.",
+          "tag": "Motore vocale offline · Android & iOS",
+          "description": "Voci che leggono qualsiasi testo ad alta voce, interamente sul tuo telefono. Su Android, Orhar TTS diventa il tuo motore vocale, offline e privato.",
           "discover": "Scopri Orhar TTS",
           "status": "Pronta"
         },
         "pt": {
-          "tag": "Motor de voz offline · Android",
-          "description": "Vozes que leem qualquer texto em voz alta, inteiramente no teu telemóvel. O Orhar TTS torna-se o teu motor de voz do Android, offline e privado.",
+          "tag": "Motor de voz offline · Android & iOS",
+          "description": "Vozes que leem qualquer texto em voz alta, inteiramente no teu telemóvel. No Android, o Orhar TTS torna-se o teu motor de voz, offline e privado.",
           "discover": "Descobrir Orhar TTS",
           "status": "Pronta"
         },
         "pl": {
-          "tag": "Silnik głosowy offline · Android",
-          "description": "Głosy czytające dowolny tekst na głos, w całości na Twoim telefonie. Orhar TTS staje się Twoim silnikiem mowy w Androidzie – offline i prywatnie.",
+          "tag": "Silnik głosowy offline · Android i iOS",
+          "description": "Głosy czytające dowolny tekst na głos, w całości na Twoim telefonie. Na Androidzie Orhar TTS staje się Twoim silnikiem mowy – offline i prywatnie.",
           "discover": "Poznaj Orhar TTS",
           "status": "Gotowa"
         }

@@ -6,7 +6,8 @@
 }
 .site-header .nav-apps summary::-webkit-details-marker { display: none; }
 .site-header .nav-apps summary::marker { content: ''; }
-.site-header .nav-apps summary > span { color: #d5b77d; transition: transform .2s; }
+/* Same chevron as the language selector. */
+.site-header .nav-apps summary > span { flex: 0 0 12px; width: 12px; height: 8px; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23d5b77d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 8px no-repeat; transition: transform .2s; }
 .site-header .nav-apps[open] summary > span { transform: rotate(180deg); }
 .site-header .nav-apps summary:focus-visible { outline: 2px solid #d5b77d; outline-offset: 7px; border-radius: 3px; }
 .site-header .nav .nav-apps-panel {
@@ -47,3 +48,6 @@
   .site-header .header-inner .brand .brand-wordmark { width: 86px; }
   .site-header .header-inner .mode-toggle { width: 36px; height: 36px; }
 }
+
+/* The application sub-navigation stays under the header while scrolling. */
+.product-nav { position: sticky; top: var(--site-header-height, 79px); z-index: 29; }

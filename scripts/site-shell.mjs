@@ -30,6 +30,11 @@ const footerVerses = {
   pt:['Tua palavra é lâmpada para os meus pés e luz para o meu caminho.','Salmo 119:105'],
   pl:['Twoje słowo jest lampą dla moich stóp i światłem na mojej ścieżce.','Psalm 119,105']
 };
+// Translation of the Hebrew name shown in the footer (אוֹר הַר = Mountain of Light).
+const mountainOfLight = {
+  en:'The Mountain of Light', fr:'La Montagne de Lumière', es:'La Montaña de Luz', de:'Der Berg des Lichts',
+  it:'La Montagna di Luce', pt:'A Montanha de Luz', pl:'Góra Światła'
+};
 const footerSignatures = {
   en:'The Mountain of Light — Scripture, prayer and growth in one place.',
   fr:'La Montagne de Lumière — Écriture, prière et cheminement en un seul lieu.',
@@ -69,7 +74,7 @@ export function footerContent(code, page = '') {
   const l = labels[code];
   const [verse,reference]=footerVerses[code];
   const links = [...registry.apps.map(app => [appRoute(app, code), app.name, app.id.replace('orhar-','')]), [`/${code}/preview`,l.gallery,'gallery'], [`/${code}/appdemo`,l.demo,'play'], [`/${code}/app`,l.allApps,'apps'], [`/${code}/videos`,l.videos,'play'], [registry.universe.youtubeUrl,'YouTube · @orharapp','youtube'], [`/${code}/actuality`,l.news,'news'], ['/contact',l.contact,'contact'], ['/privacy',l.privacy,'privacy'], ['/terms',l.terms,'document'], ['/licenses',l.licenses,'document']];
-  return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${code}/">${brand(page)}</a><p>${footerSignatures[code]}</p><p class="footer-verse">« ${verse} »<span class="footer-verse-ref">— ${reference}</span></p><span class="footer-script"><span lang="he" dir="rtl">אוֹר הַר</span> · The Mountain of Light</span></div><nav class="footer-links" aria-label="${l.footer}">${links.map(([href,text,icon]) => `<a href="${href}"${href.startsWith('https:') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${footerIcon(icon)}<span>${text}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} ORHAR. ${l.copyright}</span><span lang="he" dir="rtl">אוֹר הַר</span></div></div>`;
+  return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${code}/">${brand(page)}</a><p>${footerSignatures[code]}</p><p class="footer-verse">« ${verse} »<span class="footer-verse-ref">— ${reference}</span></p><span class="footer-script"><span lang="he" dir="rtl">אוֹר הַר</span> · ${mountainOfLight[code] ?? mountainOfLight.en}</span></div><nav class="footer-links" aria-label="${l.footer}">${links.map(([href,text,icon]) => `<a href="${href}"${href.startsWith('https:') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${footerIcon(icon)}<span>${text}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} ORHAR. ${l.copyright}</span><span lang="he" dir="rtl">אוֹר הַר</span></div></div>`;
 }
 export function footer(code, page = '') {
   return `<footer class="site-footer" data-static-footer>${footerContent(code, page)}</footer>`;

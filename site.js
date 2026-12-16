@@ -2,6 +2,12 @@
   let sharedChromeData = null;
   const supportedLanguages = ['en','fr','es','de','it','pt','pl'];
   const languageNames = { en:'🇬🇧 EN', fr:'🇫🇷 FR', es:'🇪🇸 ES', de:'🇩🇪 DE', it:'🇮🇹 IT', pt:'🇵🇹 PT', pl:'🇵🇱 PL' };
+  const uiStrings = {
+    skip: { en: 'Skip to content', fr: 'Aller au contenu', es: 'Ir al contenido', de: 'Zum Inhalt springen', it: 'Vai al contenuto', pt: 'Ir para o conteúdo', pl: 'Przejdź do treści' },
+    language: { en: 'Language', fr: 'Langue', es: 'Idioma', de: 'Sprache', it: 'Lingua', pt: 'Idioma', pl: 'Język' },
+    menu: { en: 'Menu', fr: 'Menu', es: 'Menú', de: 'Menü', it: 'Menu', pt: 'Menu', pl: 'Menu' }
+  };
+  const ui = (key, code) => (uiStrings[key] && (uiStrings[key][code] || uiStrings[key].en)) || '';
   const initialLocale = (() => {
     const pathLocale = location.pathname.match(/^\/(en|fr|es|de|it|pt|pl)\//)?.[1];
     const actionLocale = /^\/action(?:\.html)?$/.test(location.pathname) ? new URLSearchParams(location.search).get('lang') : null;
@@ -54,7 +60,7 @@
         languageSelect = document.createElement('select');
         languageSelect.id = 'langSwitch';
         languageSelect.className = 'lang-select';
-        languageSelect.setAttribute('aria-label', initialLocale === 'fr' ? 'Langue' : 'Language');
+        languageSelect.setAttribute('aria-label', ui('language', initialLocale));
         languageSelect.innerHTML = supportedLanguages.map(code => `<option value="${code}">${languageNames[code]}</option>`).join('');
         languageSelect.value = initialLocale;
         languageSelect.addEventListener('change', () => {
@@ -82,7 +88,7 @@
       const menuButton = document.createElement('button');
       menuButton.className = 'menu-button';
       menuButton.dataset.menu = '';
-      menuButton.setAttribute('aria-label', initialLocale === 'fr' ? 'Menu' : 'Menu');
+      menuButton.setAttribute('aria-label', ui('menu', initialLocale));
       menuButton.setAttribute('aria-expanded', 'false');
       menuButton.type = 'button';
       menuButton.textContent = '☰';
@@ -95,7 +101,7 @@
       if (!document.querySelector('.skip-link') && main) {
         const skip = document.createElement('a');
         skip.className = 'skip-link'; skip.href = '#main';
-        skip.textContent = initialLocale === 'fr' ? 'Aller au contenu' : 'Skip to content';
+        skip.textContent = ui('skip', initialLocale);
         document.body.prepend(skip);
       }
     }
@@ -707,7 +713,7 @@
     if (actions[1]) { actions[1].href = '/contact'; actions[1].lastChild.textContent = ` ${t[6]}`; }
     if (paragraphs[1]) paragraphs[1].innerHTML = `“${t[7]}”<br>— ${t[8]}`;
     const skip = document.querySelector('.skip-link');
-    if (skip) skip.textContent = code === 'fr' ? 'Aller au contenu' : 'Skip to content';
+    if (skip) skip.textContent = ui('skip', code);
     document.documentElement.lang = code;
   }
   if (document.querySelector('.error-container')) translateNotFound(initialLocale);

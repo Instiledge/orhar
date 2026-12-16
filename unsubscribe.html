@@ -275,7 +275,8 @@
         const params = new URLSearchParams(window.location.search);
         const email = params.get('email') || params.get('e') || '';
         const sig = params.get('sig') || params.get('token') || '';
-        const langParam = (params.get('lang') || navigator.language || 'fr').split('-')[0].toLowerCase();
+        let storedLang = ''; try { storedLang = localStorage.getItem('orhar_lang') || ''; } catch (e) {}
+        const langParam = (params.get('lang') || storedLang || navigator.language || 'fr').split('-')[0].toLowerCase();
         const t = i18n[langParam] || i18n.en;
 
         const iconEl = document.getElementById('status-icon');

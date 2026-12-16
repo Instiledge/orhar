@@ -16,7 +16,7 @@ for(const code of languages)for(const page of pages){
   const expected=`https://orhar.com/${code}/${page==='index'?'':page}`;
   const footer=html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1]||'';
   assert(footer.includes('class="footer-verse"') && footer.includes('119'),`${code}/${page}: footer verse lost`);
-  assert(footer.includes('The Mountain of Light') && footer.includes('אוֹר הַר'),`${code}/${page}: footer signature lost`);
+  assert(footer.includes('אוֹר הַר'),`${code}/${page}: footer signature lost`);
   assert((footer.match(/<svg\b/g)||[]).length>=10,`${code}/${page}: footer navigation icons missing`);
   assert(html.includes(`<link rel="canonical" href="${expected}">`),`${code}/${page}: canonical mismatch`);
   for(const lang of [...languages,'x-default'])assert(html.includes(`hreflang="${lang}"`),`${code}/${page}: missing alternate ${lang}`);

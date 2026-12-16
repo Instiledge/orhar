@@ -26,7 +26,7 @@ export const questTranslations = {
     heroSubtitle: 'Gestures of the Word',
     heroDesc: 'Explore Bible stories together through hands-on narrative puzzles. Observe an illustrated scene, read the matching passage, and find the gestures that move the story forward.',
     heroCtaTrailer: "Watch trailer",
-    heroCtaWaitlist: 'Join Launch Waitlist',
+    heroCtaWaitlist: 'Be notified of announcements',
     howEyebrow: 'How It Works',
     howTitle: 'Discover Scripture through play',
     howSteps: [
@@ -78,7 +78,7 @@ export const questTranslations = {
     heroSubtitle: 'Les Gestes de la Parole',
     heroDesc: 'Dans Orhar Quest, les récits bibliques se découvrent par le jeu. Observez une scène illustrée, lisez le passage qui l’accompagne et cherchez les gestes qui font avancer l’histoire.',
     heroCtaTrailer: "Voir le trailer",
-    heroCtaWaitlist: 'Être prévenu au lancement',
+    heroCtaWaitlist: 'Être prévenu des annonces',
     howEyebrow: 'Comment ça marche',
     howTitle: 'Découvrir l’Écriture par le jeu',
     howSteps: [
@@ -130,7 +130,7 @@ export const questTranslations = {
     heroSubtitle: 'Los Gestos de la Palabra',
     heroDesc: 'En Orhar Quest, los relatos bíblicos se descubren jugando. Observa una escena ilustrada, lee el pasaje que la acompaña y averigua qué acciones hacen avanzar la historia.',
     heroCtaTrailer: "Ver tráiler",
-    heroCtaWaitlist: 'Avisarme del lanzamiento',
+    heroCtaWaitlist: 'Avisarme de los anuncios',
     howEyebrow: 'Cómo funciona',
     howTitle: 'Descubrir la Escritura jugando',
     howSteps: [
@@ -182,7 +182,7 @@ export const questTranslations = {
     heroSubtitle: 'Die Gesten des Wortes',
     heroDesc: 'In Orhar Quest entdeckst du biblische Geschichten beim Spielen. Sieh dir eine illustrierte Szene genau an, lies den passenden Bibelabschnitt und finde die Handlungen, die die Geschichte voranbringen.',
     heroCtaTrailer: "Trailer ansehen",
-    heroCtaWaitlist: 'Zum Start benachrichtigen',
+    heroCtaWaitlist: 'Über Ankündigungen benachrichtigen',
     howEyebrow: 'So funktioniert es',
     howTitle: 'Die Bibel spielerisch entdecken',
     howSteps: [
@@ -234,7 +234,7 @@ export const questTranslations = {
     heroSubtitle: 'I Gesti della Parola',
     heroDesc: 'In Orhar Quest scopri i racconti biblici giocando. Osserva una scena illustrata, leggi il brano che la accompagna e cerca i gesti che fanno avanzare la storia.',
     heroCtaTrailer: "Guarda il trailer",
-    heroCtaWaitlist: 'Avvisami al lancio',
+    heroCtaWaitlist: 'Avvisami degli annunci',
     howEyebrow: 'Come funziona',
     howTitle: 'Scoprire la Scrittura giocando',
     howSteps: [
@@ -286,7 +286,7 @@ export const questTranslations = {
     heroSubtitle: 'Os Gestos da Palavra',
     heroDesc: 'Em Orhar Quest, descobres os relatos bíblicos através do jogo. Observa uma cena ilustrada, lê a passagem que a acompanha e procura os gestos que fazem avançar a história.',
     heroCtaTrailer: "Ver trailer",
-    heroCtaWaitlist: 'Avisar no lançamento',
+    heroCtaWaitlist: 'Avisar dos anúncios',
     howEyebrow: 'Como funciona',
     howTitle: 'Descobrir a Escritura a jogar',
     howSteps: [
@@ -338,7 +338,7 @@ export const questTranslations = {
     heroSubtitle: 'Gesty Słowa',
     heroDesc: 'W Orhar Quest odkrywasz historie biblijne przez zabawę. Przyjrzyj się ilustrowanej scenie, przeczytaj towarzyszący jej fragment i znajdź gesty, które posuwają opowieść naprzód.',
     heroCtaTrailer: "Zobacz zwiastun",
-    heroCtaWaitlist: 'Powiadom o premierze',
+    heroCtaWaitlist: 'Powiadom o ogłoszeniach',
     howEyebrow: 'Jak to działa',
     howTitle: 'Odkrywaj Pismo przez zabawę',
     howSteps: [

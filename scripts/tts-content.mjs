@@ -3,7 +3,7 @@ export const ttsTranslations = {
   en: {
     heroBadge: 'ORHAR · Ready', heroSubtitle: 'Voices that read aloud, offline',
     heroDesc: 'Orhar TTS brings voices to your phone that read any text aloud. It is designed for Android and iOS. On Android, it becomes your speech engine, so every app that reads aloud can use them, with no internet connection and nothing sent anywhere.',
-    ctaHow: 'How it works', ctaNotify: 'Be notified at launch',
+    ctaHow: 'How it works', ctaNotify: 'Be notified of announcements',
     howEyebrow: 'How It Works', howTitle: 'Three steps to a voice of your own',
     steps: [
       ['fa-download', '1. Choose your voices', 'Open the voice library, preview each voice with your own text and keep the ones you like.'],
@@ -23,7 +23,7 @@ export const ttsTranslations = {
   fr: {
     heroBadge: 'ORHAR · Prête', heroSubtitle: 'Des voix qui lisent à voix haute, hors ligne',
     heroDesc: 'Orhar TTS installe sur votre téléphone des voix qui lisent n’importe quel texte à voix haute. Elle est conçue pour Android et iOS. Sur Android, elle devient votre moteur vocal : toutes les applications qui lisent à voix haute peuvent les utiliser, sans connexion Internet et sans rien envoyer nulle part.',
-    ctaHow: 'Comment ça marche', ctaNotify: 'Être prévenu au lancement',
+    ctaHow: 'Comment ça marche', ctaNotify: 'Être prévenu des annonces',
     howEyebrow: 'Comment ça marche', howTitle: 'Trois étapes pour avoir votre voix',
     steps: [
       ['fa-download', '1. Choisir vos voix', 'Ouvrez la bibliothèque, écoutez chaque voix avec votre propre texte et gardez celles qui vous plaisent.'],
@@ -43,7 +43,7 @@ export const ttsTranslations = {
   es: {
     heroBadge: 'ORHAR · Lista', heroSubtitle: 'Voces que leen en voz alta, sin conexión',
     heroDesc: 'Orhar TTS instala en tu teléfono voces que leen cualquier texto en voz alta. Está diseñada para Android e iOS. En Android, se convierte en tu motor de voz, así que todas las aplicaciones que leen en voz alta pueden usarlas, sin conexión a internet y sin enviar nada a ningún sitio.',
-    ctaHow: 'Cómo funciona', ctaNotify: 'Avisarme del lanzamiento',
+    ctaHow: 'Cómo funciona', ctaNotify: 'Avisarme de los anuncios',
     howEyebrow: 'Cómo funciona', howTitle: 'Tres pasos para tener tu propia voz',
     steps: [
       ['fa-download', '1. Elige tus voces', 'Abre la biblioteca, escucha cada voz con tu propio texto y quédate con las que te gusten.'],
@@ -63,7 +63,7 @@ export const ttsTranslations = {
   de: {
     heroBadge: 'ORHAR · Fertig', heroSubtitle: 'Stimmen, die offline vorlesen',
     heroDesc: 'Orhar TTS bringt Stimmen auf dein Telefon, die jeden Text vorlesen. Die App ist für Android und iOS gedacht. Unter Android wird sie deine Sprachengine, sodass jede Vorlese-App sie nutzen kann – ohne Internetverbindung und ohne dass etwas verschickt wird.',
-    ctaHow: 'So funktioniert es', ctaNotify: 'Zum Start benachrichtigen',
+    ctaHow: 'So funktioniert es', ctaNotify: 'Über Ankündigungen benachrichtigen',
     howEyebrow: 'So funktioniert es', howTitle: 'In drei Schritten zur eigenen Stimme',
     steps: [
       ['fa-download', '1. Stimmen auswählen', 'Öffne die Stimmenbibliothek, höre jede Stimme mit deinem eigenen Text an und behalte, was dir gefällt.'],
@@ -83,7 +83,7 @@ export const ttsTranslations = {
   it: {
     heroBadge: 'ORHAR · Pronta', heroSubtitle: 'Voci che leggono ad alta voce, offline',
     heroDesc: 'Orhar TTS porta sul tuo telefono voci che leggono qualsiasi testo ad alta voce. È pensata per Android e iOS. Su Android diventa il tuo motore vocale, così ogni app che legge ad alta voce può usarle, senza connessione a internet e senza inviare nulla da nessuna parte.',
-    ctaHow: 'Come funziona', ctaNotify: 'Avvisami al lancio',
+    ctaHow: 'Come funziona', ctaNotify: 'Avvisami degli annunci',
     howEyebrow: 'Come funziona', howTitle: 'Tre passi per avere la tua voce',
     steps: [
       ['fa-download', '1. Scegli le tue voci', 'Apri la libreria, ascolta ogni voce con il tuo testo e tieni quelle che ti piacciono.'],
@@ -103,7 +103,7 @@ export const ttsTranslations = {
   pt: {
     heroBadge: 'ORHAR · Pronta', heroSubtitle: 'Vozes que leem em voz alta, offline',
     heroDesc: 'O Orhar TTS traz ao teu telemóvel vozes que leem qualquer texto em voz alta. Foi pensada para Android e iOS. No Android, torna-se o teu motor de voz, para que todas as aplicações que leem em voz alta o possam usar, sem ligação à internet e sem enviar nada para lado nenhum.',
-    ctaHow: 'Como funciona', ctaNotify: 'Avisar no lançamento',
+    ctaHow: 'Como funciona', ctaNotify: 'Avisar dos anúncios',
     howEyebrow: 'Como funciona', howTitle: 'Três passos para teres a tua voz',
     steps: [
       ['fa-download', '1. Escolhe as tuas vozes', 'Abre a biblioteca, ouve cada voz com o teu próprio texto e fica com as que gostares.'],
@@ -123,7 +123,7 @@ export const ttsTranslations = {
   pl: {
     heroBadge: 'ORHAR · Gotowa', heroSubtitle: 'Głosy czytające na głos, offline',
     heroDesc: 'Orhar TTS dodaje do telefonu głosy, które czytają dowolny tekst na głos. Jest przeznaczona na Androida i iOS. Na Androidzie staje się Twoim silnikiem mowy, więc korzystać z niej może każda aplikacja czytająca na głos – bez internetu i bez wysyłania czegokolwiek.',
-    ctaHow: 'Jak to działa', ctaNotify: 'Powiadom o premierze',
+    ctaHow: 'Jak to działa', ctaNotify: 'Powiadom o ogłoszeniach',
     howEyebrow: 'Jak to działa', howTitle: 'Trzy kroki do własnego głosu',
     steps: [
       ['fa-download', '1. Wybierz głosy', 'Otwórz bibliotekę, posłuchaj każdego głosu na własnym tekście i zachowaj te, które lubisz.'],

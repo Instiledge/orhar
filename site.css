@@ -2454,3 +2454,12 @@ html[data-theme="dark"] .brand-spirit-emblem img[src="/assets/brand/orhar-mark.w
 
 .bible-trailer-frame { max-width: 960px; margin: 0 auto; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); }
 #bible-trailer { scroll-margin-top: calc(var(--site-header-height, 79px) + 60px); }
+
+/* Home: app blocks share the Quest watermark treatment (art on the right, fading into the card) */
+.brand-featured-app { background: linear-gradient(100deg,var(--paper-deep) 44%,color-mix(in srgb,var(--paper-deep) 40%,transparent)) 0 0/auto no-repeat,url('/assets/background_light.webp') right center/auto 100% no-repeat var(--paper-deep); }
+html[data-theme="dark"] .brand-featured-app { background: linear-gradient(100deg,var(--paper-deep) 44%,color-mix(in srgb,var(--paper-deep) 40%,transparent)) 0 0/auto no-repeat,url('/assets/background_dark.webp') right center/auto 100% no-repeat var(--paper-deep); }
+.brand-tts-card { background: linear-gradient(100deg,var(--paper-deep) 46%,color-mix(in srgb,var(--paper-deep) 45%,transparent)) 0 0/auto no-repeat,url('/assets/tts/orhar-tts-web-light.webp') right center/auto 100% no-repeat var(--paper-deep); }
+html[data-theme="dark"] .brand-tts-card { background: linear-gradient(100deg,var(--paper-deep) 46%,color-mix(in srgb,var(--paper-deep) 45%,transparent)) 0 0/auto no-repeat,url('/assets/tts/orhar-tts-web-dark.webp') right center/auto 100% no-repeat var(--paper-deep); }
+@media (max-width: 700px) {
+  .brand-featured-app, .brand-tts-card { background-size: auto, cover; background-position: 0 0, center; }
+}

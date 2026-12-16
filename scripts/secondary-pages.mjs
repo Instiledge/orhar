@@ -1,4 +1,5 @@
 import { writeFileSync, readFileSync } from 'node:fs';
+import { playButton } from './play-links.mjs';
 import { resolve } from 'node:path';
 import { questTranslations, youtubeUrl } from './quest-content.mjs';
 import { questPrayer } from './quest-prayer.mjs';
@@ -814,6 +815,7 @@ export function writeSecondaryPages(root) {
           <div class="hero-actions">
             <a class="button button-primary" href="#quest-trailer" data-trailer-open><i class="fa-brands fa-youtube" aria-hidden="true"></i> ${q.heroCtaTrailer}</a>
             <a class="button button-secondary" href="/${code}/index.html#newsletter">${q.heroCtaWaitlist}</a>
+            ${playButton('orhar-quest', code)}
           </div>
         </div>
         <div class="quest-hero-visual">
@@ -894,6 +896,7 @@ export function writeSecondaryPages(root) {
           <div class="hero-actions">
             <a class="button button-primary" href="#tts-how">${t.ctaHow}</a>
             <a class="button button-secondary" href="/${code}/index.html#newsletter">${t.ctaNotify}</a>
+            ${playButton('orhar-tts', code)}
           </div>
         </div>
         <div class="quest-hero-visual">
@@ -1091,7 +1094,7 @@ export function writeSecondaryPages(root) {
     <section class="section">
       <div class="section-inner">
         <div class="gallery-cta">
-          <a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.orhar.bible">${c.store} ↗</a>
+          ${playButton('orhar-bible', code, false)}
           <a class="button button-secondary" href="/${code}/preview.html" style="margin-left: 12px;">${c.gallery}</a>
         </div>
       </div>

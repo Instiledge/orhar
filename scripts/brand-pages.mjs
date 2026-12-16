@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { brandContent } from './brand-content.mjs';
+import { playButton } from './play-links.mjs';
 import { homeFaq } from './faq-content.mjs';
 import { registry, labels, escapeHtml as e, header, footer, appRoute, languages } from './site-shell.mjs';
 
@@ -34,7 +35,7 @@ export function brandHome(code, screens, newsletter) {
 
 export function appsHub(code) {
   const c=brandContent[code],l=labels[code];
-  return `<section class="gallery-hero"><div class="section-inner">${tag('ORHAR · '+l.apps)}<h1>${e(c.appsTitle)}</h1><p>${e(c.intro)}</p></div></section><section class="section"><div class="section-inner"><div class="apps-hub-grid">${registry.apps.map(app=>{const t=app.locales[code];return `<article class="universe-card reveal"><div class="universe-card-head"><img class="universe-card-icon" src="${app.icon}" alt="" width="58" height="58"><span class="status-pill">${e(t.status)}</span></div><div>${tag(app.featured?l.flagship:t.tag)}<h2>${e(app.name)}</h2><p>${e(t.description)}</p></div><div class="universe-card-actions">${action(appRoute(app,code),t.discover)}${app.routes.demo?action(app.routes.demo.replace('{lang}',code),l.demo,true):action(appRoute(app,code)+(app.id==='orhar-tts'?'#tts-gallery':'#quest-trailer'),app.id==='orhar-tts'?l.gallery:l.trailer,true)}</div></article>`;}).join('')}</div></div></section>`;
+  return `<section class="gallery-hero"><div class="section-inner">${tag('ORHAR · '+l.apps)}<h1>${e(c.appsTitle)}</h1><p>${e(c.intro)}</p></div></section><section class="section"><div class="section-inner"><div class="apps-hub-grid">${registry.apps.map(app=>{const t=app.locales[code];return `<article class="universe-card reveal"><div class="universe-card-head"><img class="universe-card-icon" src="${app.icon}" alt="" width="58" height="58"><span class="status-pill">${e(t.status)}</span></div><div>${tag(app.featured?l.flagship:t.tag)}<h2>${e(app.name)}</h2><p>${e(t.description)}</p></div><div class="universe-card-actions">${action(appRoute(app,code),t.discover)}${playButton(app.id,code)}${app.routes.demo?action(app.routes.demo.replace('{lang}',code),l.demo,true):action(appRoute(app,code)+(app.id==='orhar-tts'?'#tts-gallery':'#quest-trailer'),app.id==='orhar-tts'?l.gallery:l.trailer,true)}</div></article>`;}).join('')}</div></div></section>`;
 }
 export function videosHub(code) {
   const c=brandContent[code],l=labels[code];

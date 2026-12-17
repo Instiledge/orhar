@@ -165,7 +165,7 @@ for (const mode of ['light', 'dark']) {
 }
 assert(existsSync(resolve(root,'assets/brand/orhar-wordmark.webp')), 'ORHAR image lettering missing');
 assert(serviceWorker.includes('/assets/brand/orhar-wordmark.webp'), 'ORHAR lettering not cached');
-assert(serviceWorker.includes("orhar-cache-v52"), 'Service worker cache version is stale');
+assert(serviceWorker.includes("orhar-cache-v53"), 'Service worker cache version is stale');
 assert(sharedScript.includes("/service-worker.js?v=44"), 'Service worker URL must match the v44 release cache');
 assert(sharedScript.includes("updateViaCache: 'none'"), 'Service worker update must bypass HTTP cache');
 assert(sharedScript.includes("controllerchange"), 'Service worker activation must refresh the current page');

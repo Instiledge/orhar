@@ -242,3 +242,31 @@ body > footer.site-footer .footer-verse-ref {
   font: 700 .8rem/1.5 var(--font-body); letter-spacing: .06em;
 }
 img[src="/assets/brand/orhar-mark.webp"]{background:#fffaf0;border-radius:22%}
+
+/* Simple service pages (confirmation, unsubscribe, 404, account actions): Mountain banner watermark, readable card, equal buttons. */
+main.simple-page { position: relative; isolation: isolate; overflow: hidden; min-height: 62vh; display: flex; align-items: center; justify-content: center; padding: 56px 16px; }
+main.simple-page::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('/assets/brand/orhar-bandeau-light.webp') center top / cover no-repeat; opacity: .22; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); pointer-events: none; }
+html[data-theme="dark"] main.simple-page::before { background-image: url('/assets/brand/orhar-bandeau-dark.webp'); opacity: .35; }
+.simple-page .svc-card { background: var(--surface-color); color: var(--text-dark); border: 1px solid var(--svc-line); box-shadow: var(--svc-shadow); border-radius: 22px; width: 100%; max-width: 540px; padding: 40px 32px; text-align: center; margin: 0 auto; }
+.simple-page .svc-card h1 { color: var(--text-dark); font-family: var(--font-display); font-size: 2rem; line-height: 1.15; margin: 0 0 12px; }
+.simple-page .svc-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin: 0 0 24px; }
+.simple-page .svc-card .email-badge { background: transparent; border: 1px solid var(--svc-line); color: var(--text-dark); }
+.simple-page .svc-card .status-icon.loading, .simple-page .svc-card .status-icon.pending { color: var(--accent-brown); background: color-mix(in srgb, var(--accent-gold) 22%, transparent); }
+.simple-page .svc-card .btn-home, .simple-page .svc-card .btn-confirm {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-height: 48px; padding: 0 26px; margin: 4px; border-radius: 12px; border: 2px solid var(--accent-gold);
+  font: 600 1rem/1 var(--font-body); text-decoration: none; cursor: pointer; transition: transform .15s ease, opacity .15s ease;
+}
+.simple-page .svc-card .btn-confirm { background: var(--accent-gold); color: #0b182a; }
+.simple-page .svc-card .btn-home { background: transparent; color: var(--text-dark); border-color: var(--svc-line); }
+html[data-theme="dark"] .simple-page .svc-card .btn-home { border-color: rgba(255,255,255,.35); }
+.simple-page .svc-card .btn-confirm:hover, .simple-page .svc-card .btn-home:hover { transform: translateY(-1px); opacity: .92; }
+@media (max-width: 480px) { .simple-page .svc-card { padding: 32px 20px; } .simple-page .svc-card .btn-home, .simple-page .svc-card .btn-confirm { width: 100%; margin: 6px 0; } }
+
+.simple-page { --svc-line: rgba(19,38,61,.16); --svc-shadow: 0 24px 80px rgba(18,35,57,.14); }
+html[data-theme="dark"] .simple-page { --svc-line: rgba(255,255,255,.16); --svc-shadow: 0 26px 90px rgba(0,0,0,.38); }
+
+/* Account-action card: readable in dark mode (the page keeps its own mountain background). */
+html[data-theme="dark"] .auth-card { background: #121d2d; border-color: rgba(223,197,141,.35); }
+html[data-theme="dark"] .auth-card h1, html[data-theme="dark"] .auth-card h2 { color: #f6efe4; }
+html[data-theme="dark"] .auth-card p, html[data-theme="dark"] .auth-card label, html[data-theme="dark"] .auth-card li { color: #d3dae6; }

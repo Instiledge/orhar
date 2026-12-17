@@ -359,12 +359,46 @@
   }
 
   // Seamless AJAX submission for homepage newsletter forms
-  async function submitNewsletterToFirebase(email, language = 'en', source = 'homepage') {
+  // Cloudflare Turnstile (anti-bot), loaded only when a visitor touches a newsletter form.
+  const TURNSTILE_SITE_KEY = '0x4AAAAAAFMVt8uD6diwsjV6';
+  let turnstileScript;
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve();
+    if (!turnstileScript) {
+      turnstileScript = new Promise((resolve, reject) => {
+        const el = document.createElement('script');
+        el.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        el.async = true; el.onload = resolve; el.onerror = reject;
+        document.head.appendChild(el);
+      });
+    }
+    return turnstileScript;
+  }
+  function ensureTurnstile(form) {
+    if (form.dataset.tsReady) return;
+    form.dataset.tsReady = '1';
+    const box = document.createElement('div');
+    box.className = 'home-turnstile';
+    box.style.cssText = 'margin:10px 0;';
+    const btn = form.querySelector('button[type="submit"]');
+    form.insertBefore(box, btn || null);
+    loadTurnstile().then(() => {
+      form.dataset.tsId = window.turnstile.render(box, {
+        sitekey: TURNSTILE_SITE_KEY, theme: 'auto',
+        callback: token => { form.dataset.tsToken = token; },
+        'expired-callback': () => { form.dataset.tsToken = ''; },
+        'error-callback': () => { form.dataset.tsToken = ''; }
+      });
+    }).catch(() => { form.dataset.tsReady = ''; });
+  }
+
+  async function submitNewsletterToFirebase(email, language = 'en', source = 'homepage', turnstileToken = '') {
     const endpoint = 'https://us-central1-parobible-app.cloudfunctions.net/subscribeNewsletter';
     const payload = {
       email: email.trim().toLowerCase().slice(0, 150),
       language: (language || 'en').slice(0, 10),
-      source: source.slice(0, 50)
+      source: source.slice(0, 50),
+      turnstileToken: String(turnstileToken || '').slice(0, 2048)
     };
     const res = await fetch(endpoint, {
       method: 'POST',
@@ -379,6 +413,7 @@
   }
 
   document.querySelectorAll('.home-newsletter-form').forEach(form => {
+    form.addEventListener('focusin', () => ensureTurnstile(form), { once: true });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = form.querySelector('button[type="submit"]');
@@ -400,6 +435,15 @@
         pt: '✓ Subscrição registada! Enviámos-lhe um e-mail de confirmação.',
         pl: '✓ Zapisano! Wysłaliśmy wiadomość z potwierdzeniem.'
       };
+      const verifyLabels = {
+        en: 'Please complete the anti-bot check, then try again.',
+        fr: 'Veuillez valider la vérification anti-robot, puis réessayer.',
+        es: 'Completa la verificación antirrobot y vuelve a intentarlo.',
+        de: 'Bitte schließen Sie die Roboter-Prüfung ab und versuchen Sie es erneut.',
+        it: 'Completa la verifica anti-robot e riprova.',
+        pt: 'Conclua a verificação anti-robô e tente novamente.',
+        pl: 'Wykonaj weryfikację antybotową i spróbuj ponownie.'
+      };
       const errorLabels = {
         en: 'Error. Please try again.',
         fr: 'Erreur. Veuillez réessayer.',
@@ -418,7 +462,13 @@
       }
 
       try {
-        await submitNewsletterToFirebase(email, lang, 'home_page');
+        ensureTurnstile(form);
+        if (!form.dataset.tsToken) {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalBtnText; }
+          alert(verifyLabels[lang] || verifyLabels.en);
+          return;
+        }
+        await submitNewsletterToFirebase(email, lang, 'home_page', form.dataset.tsToken);
         form.innerHTML = `<div class="newsletter-success" style="padding:12px 18px;background:rgba(213,183,125,.18);border:1px solid rgba(213,183,125,.45);border-radius:12px;color:var(--gold,#d5b77d);font-weight:600;font-size:.95rem;text-align:center;">${successLabels[lang] || successLabels.en}</div>`;
       } catch (err) {
         if (submitBtn) {

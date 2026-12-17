@@ -914,7 +914,7 @@
         }
     </style>
     <link rel="stylesheet" href="/legacy-layout.css?v=14">
-    <script src="/site.js?v=44" defer></script>
+    <script src="/site.js?v=45" defer></script>
 </head>
 <body>
 
@@ -1851,6 +1851,14 @@
             }
         }
 
+        // Cloudflare Turnstile: the widget injects a hidden "cf-turnstile-response" input in its form.
+        function readTurnstileToken(formElement) {
+            return formElement?.querySelector('[name="cf-turnstile-response"]')?.value || '';
+        }
+        function resetTurnstile(formElement) {
+            try { window.turnstile?.reset(formElement?.querySelector('.cf-turnstile')); } catch (e) { /* ignore */ }
+        }
+
         function setStatus(element, message, type = 'info') {
             if (!element) return;
             element.textContent = message;
@@ -1896,7 +1904,8 @@
                     topic: { stringValue: (topic || 'general').slice(0, 50) },
                     language: { stringValue: (language || 'en').slice(0, 10) },
                     status: { stringValue: 'new' },
-                    createdAt: { stringValue: new Date().toISOString() }
+                    createdAt: { stringValue: new Date().toISOString() },
+                    turnstileToken: { stringValue: String(options.turnstileToken || '').slice(0, 2048) }
                 }
             };
 
@@ -1931,7 +1940,8 @@
             const payload = {
                 email: email.trim().toLowerCase().slice(0, 150),
                 language: (language || 'en').slice(0, 10),
-                source: 'contact_page'
+                source: 'contact_page',
+                turnstileToken: String(options.turnstileToken || '').slice(0, 2048)
             };
 
             try {
@@ -2106,7 +2116,7 @@
                 message: `${message}${webContext}`.slice(0, 5000),
                 topic: topic || 'general',
                 language: activeLang || 'en'
-            }, { timeoutMs: 15000 })
+            }, { timeoutMs: 15000, turnstileToken: readTurnstileToken(form) })
                 .then(() => {
                     clearStatus(statusMsg);
                     form.style.display = 'none';
@@ -2121,6 +2131,7 @@
                     renderContactFailure(statusMsg, runtime.fallback, error);
                 })
                 .finally(() => {
+                    resetTurnstile(form);
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${contactData[activeLang]?.c_form_send_btn || contactData.en.c_form_send_btn}`;
                 });
@@ -2145,7 +2156,7 @@
             submitBtn.disabled = true;
             submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${runtime.newsletterSending}`;
 
-            submitNewsletterToFirebase(email, activeLang || 'en', { timeoutMs: 15000 })
+            submitNewsletterToFirebase(email, activeLang || 'en', { timeoutMs: 15000, turnstileToken: readTurnstileToken(document.getElementById('newsletterForm')) })
                 .then(() => {
                     document.getElementById('newsletterForm').reset();
                     setStatus(statusMsg, `${runtime.newsletterSuccessTitle} ${runtime.newsletterSuccessDesc}`, 'info');
@@ -2154,6 +2165,7 @@
                     setStatus(statusMsg, `${runtime.newsletterFallback} (${error.message})`, 'error');
                 })
                 .finally(() => {
+                    resetTurnstile(document.getElementById('newsletterForm'));
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = `<i class="fas fa-envelope-circle-check"></i> <span id="newsletterSubmitLabel">${runtime.newsletterSubmit}</span>`;
                 });

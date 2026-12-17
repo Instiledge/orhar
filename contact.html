@@ -863,6 +863,20 @@
             font-weight: 800;
         }
 
+        /* The newsletter card stays navy in light AND dark mode (legacy card rules would turn it white). */
+        .contact-card.newsletter-card {
+            background:
+                radial-gradient(circle at 86% 18%, rgba(var(--accent-gold-rgb), 0.28), transparent 32%),
+                linear-gradient(135deg, rgba(26,46,74,0.98), rgba(45,78,119,0.96));
+            color: #fff;
+        }
+        .contact-card.newsletter-card h2,
+        .contact-card.newsletter-card label { color: #fff; }
+        .contact-card.newsletter-card p { color: rgba(255,255,255,0.86); }
+        .contact-card.newsletter-card .newsletter-note { color: rgba(255,255,255,0.8) !important; font-style: normal; font-size: clamp(14px, 1.6vw, 16px); line-height: 1.6; }
+        .contact-card.newsletter-card .newsletter-note a { color: #f0d9a8; text-decoration: underline; text-underline-offset: 3px; }
+        .contact-card.newsletter-card .newsletter-qr p { color: #fff !important; }
+
         .newsletter-note {
             max-width: 520px;
             margin: 22px auto 0;
@@ -1057,9 +1071,7 @@
                         <i class="fas fa-envelope-circle-check"></i>
                         <span id="newsletterSubmitLabel">Subscribe</span>
                     </button>
-                    <p class="newsletter-note" id="newsletterNote">We respect your privacy and will never send irrelevant information.</p>
-                    <p class="newsletter-note"><a href="/privacy" id="newsletterPrivacyLink">Privacy policy</a></p>
-                    <p class="newsletter-note" id="newsletterUnsubscribeNote">You can unsubscribe at any time by contacting us.</p>
+                    <p class="newsletter-note" id="newsletterNote">By subscribing, you agree to receive ORHAR emails and accept the <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy</a> of the ORHAR website. You can unsubscribe in one click from every email.</p>
                     <div class="form-status" id="newsletterStatus" role="status" aria-live="polite"></div>
                 </form>
                 <div class="newsletter-qr">
@@ -1243,7 +1255,7 @@
                 newsletterSuccessTitle: 'Subscription received!',
                 newsletterSuccessDesc: 'Thank you. A confirmation email is on its way.',
                 newsletterFallback: 'We could not confirm your subscription. Please try again later.',
-                newsletterNote: 'We respect your privacy and will never send irrelevant information. By subscribing you agree to receive ORHAR emails. You can unsubscribe in one click from every email.',
+                newsletterNote: 'By subscribing, you agree to receive ORHAR emails and accept the <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy</a> of the ORHAR website. You can unsubscribe in one click from every email.',
                 privacyLink: 'Privacy policy',
                 newsletterUnsubscribeNote: 'You can unsubscribe at any time by contacting us.',
                 newsletterQrLabel: '📱 Scan to subscribe',
@@ -1261,7 +1273,7 @@
                 newsletterSuccessTitle: 'Inscription reçue !',
                 newsletterSuccessDesc: 'Merci. Un e-mail de confirmation vous a été envoyé.',
                 newsletterFallback: 'Nous n’avons pas pu confirmer votre inscription. Veuillez réessayer plus tard.',
-                newsletterNote: 'Nous respectons votre vie privée et ne vous enverrons jamais d’informations non pertinentes. En vous abonnant, vous acceptez de recevoir les e-mails d’ORHAR. Vous pouvez vous désabonner en un clic depuis chaque e-mail.',
+                newsletterNote: 'En vous abonnant, vous acceptez de recevoir les e-mails d’ORHAR ainsi que les <a href="/terms">conditions d’utilisation</a> et la <a href="/privacy">politique de confidentialité</a> du site ORHAR. Vous pouvez vous désabonner en un clic depuis chaque e-mail.',
                 privacyLink: 'Politique de confidentialité',
                 newsletterUnsubscribeNote: 'Vous pouvez vous désinscrire à tout moment en nous contactant.',
                 newsletterQrLabel: '📱 Scannez pour vous abonner',
@@ -1279,7 +1291,7 @@
                 newsletterSuccessTitle: '¡Suscripción recibida!',
                 newsletterSuccessDesc: 'Gracias. Te hemos enviado un correo de confirmación.',
                 newsletterFallback: 'El envío seguro alternativo envió tu suscripción sin abrir una app de correo.',
-                newsletterNote: 'Respetamos tu privacidad y nunca enviaremos información irrelevante. Al suscribirte aceptas recibir correos de ORHAR. Puedes darte de baja con un clic desde cada correo.',
+                newsletterNote: 'Al suscribirte, aceptas recibir correos de ORHAR, así como las <a href="/terms">condiciones de uso</a> y la <a href="/privacy">política de privacidad</a> del sitio de ORHAR. Puedes darte de baja con un clic desde cada correo.',
                 privacyLink: 'Política de privacidad',
                 newsletterUnsubscribeNote: 'Puedes darte de baja en cualquier momento contactándonos.',
                 newsletterQrLabel: '📱 Escanea para suscribirte',
@@ -1297,7 +1309,7 @@
                 newsletterSuccessTitle: 'Anmeldung erhalten!',
                 newsletterSuccessDesc: 'Danke. Eine Bestätigungs-E-Mail ist unterwegs.',
                 newsletterFallback: 'Der sichere Fallback hat Ihre Anmeldung gesendet, ohne eine E-Mail-App zu öffnen.',
-                newsletterNote: 'Wir respektieren Ihre Privatsphäre und senden Ihnen niemals irrelevante Informationen. Mit der Anmeldung stimmen Sie dem Empfang von ORHAR-E-Mails zu. Sie können sich in jeder E-Mail mit einem Klick abmelden.',
+                newsletterNote: 'Mit der Anmeldung stimmen Sie dem Empfang von ORHAR-E-Mails sowie den <a href="/terms">Nutzungsbedingungen</a> und der <a href="/privacy">Datenschutzerklärung</a> der ORHAR-Website zu. Sie können sich in jeder E-Mail mit einem Klick abmelden.',
                 privacyLink: 'Datenschutzerklärung',
                 newsletterUnsubscribeNote: 'Sie können sich jederzeit abmelden, indem Sie uns kontaktieren.',
                 newsletterQrLabel: '📱 Scannen zum Abonnieren',
@@ -1315,7 +1327,7 @@
                 newsletterSuccessTitle: 'Iscrizione ricevuta!',
                 newsletterSuccessDesc: 'Grazie. Ti abbiamo inviato un’e-mail di conferma.',
                 newsletterFallback: 'L’invio sicuro di riserva ha inviato l’iscrizione senza aprire l’app email.',
-                newsletterNote: 'Rispettiamo la tua privacy e non invieremo mai informazioni non pertinenti. Iscrivendoti accetti di ricevere le e-mail di ORHAR. Puoi annullare l’iscrizione con un clic da ogni e-mail.',
+                newsletterNote: 'Iscrivendoti accetti di ricevere le e-mail di ORHAR e accetti le <a href="/terms">condizioni d’uso</a> e l’<a href="/privacy">informativa sulla privacy</a> del sito ORHAR. Puoi annullare l’iscrizione con un clic da ogni e-mail.',
                 privacyLink: 'Informativa sulla privacy',
                 newsletterUnsubscribeNote: 'Puoi annullare l’iscrizione in qualsiasi momento contattandoci.',
                 newsletterQrLabel: '📱 Scansiona per iscriverti',
@@ -1333,7 +1345,7 @@
                 newsletterSuccessTitle: 'Inscrição recebida!',
                 newsletterSuccessDesc: 'Obrigado. Enviámos-lhe um e-mail de confirmação.',
                 newsletterFallback: 'O envio seguro de reserva enviou sua inscrição sem abrir o app de e-mail.',
-                newsletterNote: 'Respeitamos sua privacidade e nunca enviaremos informações irrelevantes. Ao subscrever, aceita receber e-mails da ORHAR. Pode cancelar com um clique em cada e-mail.',
+                newsletterNote: 'Ao subscrever, aceita receber e-mails da ORHAR e aceita os <a href="/terms">termos de utilização</a> e a <a href="/privacy">política de privacidade</a> do site ORHAR. Pode cancelar com um clique em cada e-mail.',
                 privacyLink: 'Política de privacidade',
                 newsletterUnsubscribeNote: 'Você pode cancelar a inscrição a qualquer momento entrando em contato conosco.',
                 newsletterQrLabel: '📱 Escaneie para se inscrever',
@@ -1351,7 +1363,7 @@
                 newsletterSuccessTitle: 'Zgłoszenie otrzymane!',
                 newsletterSuccessDesc: 'Dziękujemy. Wysłaliśmy wiadomość z potwierdzeniem.',
                 newsletterFallback: 'Bezpieczne wysyłanie awaryjne przesłało zapis bez otwierania aplikacji e-mail.',
-                newsletterNote: 'Szanujemy Twoją prywatność i nigdy nie wyślemy nieistotnych informacji. Zapisując się, zgadzasz się na otrzymywanie e-maili ORHAR. W każdej wiadomości możesz wypisać się jednym kliknięciem.',
+                newsletterNote: 'Zapisując się, zgadzasz się na otrzymywanie e-maili ORHAR oraz akceptujesz <a href="/terms">regulamin</a> i <a href="/privacy">politykę prywatności</a> serwisu ORHAR. W każdej wiadomości możesz wypisać się jednym kliknięciem.',
                 privacyLink: 'Polityka prywatności',
                 newsletterUnsubscribeNote: 'Możesz zrezygnować w dowolnym momencie, kontaktując się z nami.',
                 newsletterQrLabel: '📱 Zeskanuj, aby się zapisać',
@@ -1832,13 +1844,11 @@
                 ['newsletterEmailLabel', copy.newsletterEmail],
                 ['newsletterSubmitLabel', copy.newsletterSubmit],
                 ['newsletterNote', copy.newsletterNote],
-                ['newsletterPrivacyLink', copy.privacyLink],
-                ['newsletterUnsubscribeNote', copy.newsletterUnsubscribeNote],
                 ['newsletterQrLabel', copy.newsletterQrLabel]
             ];
             mappings.forEach(([id, value]) => {
                 const el = document.getElementById(id);
-                if (el) el.textContent = value;
+                if (el) { if (id === 'newsletterNote') el.innerHTML = value; else el.textContent = value; }
             });
             const emailInput = document.getElementById('newsletterEmail');
             if (emailInput) {

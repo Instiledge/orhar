@@ -7,6 +7,8 @@ const languages = ['en','fr','es','de','it','pt','pl'];
 const serviceWorker = readFileSync(resolve(root,'service-worker.js'),'utf8');
 const sharedScript = readFileSync(resolve(root,'site.js'),'utf8');
 const headers = readFileSync(resolve(root,'_headers'),'utf8');
+const release = JSON.parse(readFileSync(resolve(root,'asset-release.json'),'utf8')).release;
+const unversion = text => text.replace(/\?v=[\w-]+/g, '');
 const oldShots = ['bible-reader.jpg','bible-versions.jpg','home-daily-verse.jpg','notes.jpg','quiz.jpg','random-verse.jpg','reading-plan.jpg','spiritual-books.jpg'];
 const questSeasons = JSON.parse(readFileSync(resolve(root, 'data/quest-seasons.json'), 'utf8'));
 const questChapters = JSON.parse(readFileSync(resolve(root, 'data/quest-chapters.json'), 'utf8'));
@@ -20,8 +22,8 @@ for (const code of languages) {
     const fullPath = resolve(root, code, page);
     const html = readFileSync(fullPath, 'utf8');
     assert(html.includes(`<html lang="${code}">`), `${code}/${page}: language missing`);
-    assert(html.includes('/site.css?v=43'), `${code}/${page}: current stylesheet version missing`);
-    assert(html.includes('/site.js?v=47'), `${code}/${page}: shared header/footer script missing`);
+    assert(html.includes(`/site.css?v=${release}`), `${code}/${page}: current stylesheet version missing`);
+    assert(html.includes(`/site.js?v=${release}`), `${code}/${page}: shared header/footer script missing`);
     assert(html.includes('<img class="brand-wordmark"'), `${code}/${page}: original icon and image lettering missing`);
     assert(html.includes('data-shared-navigation'), `${code}/${page}: shared application navigation missing`);
     assert(html.includes(`href="/${code}/bible"`) && html.includes(`href="/${code}/quest"`) && html.includes(`href="/${code}/tts"`), `${code}/${page}: application hierarchy incomplete`);
@@ -70,9 +72,8 @@ for (const code of languages) {
   assert((gallery.match(/class="shot reveal"/g)||[]).length===Object.keys(localizedScreenshotPaths[code]).length, `${code}: localized gallery incomplete`);
   for (const [module, path] of Object.entries(localizedScreenshotPaths[code])) {
     assert(path.startsWith(`/screenshots/locales/${code}/`), `${code}: ${module} image not localized`);
-    assert(gallery.includes(`src="${path}"`), `${code}: ${module} image missing from gallery`);
-    const cachedModules = new RegExp(`\\b${code}: \\[([^\\]]+)\\]`).exec(serviceWorker)?.[1] ?? '';
-    assert(cachedModules.includes(`'${module}'`), `${code}: ${module} image missing from offline cache`);
+    assert(unversion(gallery).includes(`src="${unversion(path)}"`), `${code}: ${module} image missing from gallery`);
+    assert(!serviceWorker.includes(path.split('?')[0]), `${code}: screenshots must load on demand, not during worker installation`);
   }
   assert(Object.hasOwn(localizedScreenshotPaths[code], 'quiz'), `${code}: quiz screenshot missing`);
   assert(Object.hasOwn(localizedScreenshotPaths[code], 'plan'), `${code}: reading-plan screenshot missing`);
@@ -117,14 +118,14 @@ for (const code of languages) {
   assert((questPage.match(/data-autoplay-delay="7000"/g) || []).length === 2, `${code}/quest.html: both collections must advance every seven seconds`);
   assert((questPage.match(/data-season-autoplay aria-controls=/g) || []).length === 2, `${code}/quest.html: both collections need independent pause controls`);
   for (const season of questSeasons) {
-    assert(questPage.includes(`src="${season.image}"`) && existsSync(resolve(root, season.image.slice(1))), `${code}/quest.html: missing banner ${season.id}`);
+    assert(questPage.includes(`src="${season.image}"`) && existsSync(resolve(root, season.image.split('?')[0].slice(1))), `${code}/quest.html: missing banner ${season.id}`);
     assert(season.image.startsWith('/assets/quest/journeys/') && season.height > season.width, `${code}/quest.html: season must use its portrait journey map`);
     assert(questPage.includes(season.titles[code].replaceAll('&', '&amp;')), `${code}/quest.html: season title not localized: ${season.id}`);
   }
   for (const chapter of questChapters) {
     assert(chapter.chapterNumber === (chapter.seasonOrder - 1) % 15 + 1, `${code}: incorrect chapter progression for ${chapter.seasonId}`);
     assert(questPage.includes(`data-chapter-id="${chapter.chapterId}"`) && questPage.includes(`src="${chapter.image}"`), `${code}: chapter mapping missing`);
-    assert(existsSync(resolve(root,chapter.image.slice(1))), `${code}: chapter artwork missing`);
+    assert(existsSync(resolve(root,chapter.image.split('?')[0].slice(1))), `${code}: chapter artwork missing`);
     assert(questPage.includes(chapter.titles[code].replaceAll('&','&amp;').replaceAll('"','&quot;')), `${code}: chapter title not localized`);
   }
   assert((questPage.match(/<figcaption><h2>/g) || []).length === questGallery.length, `${code}/quest.html: mockup captions incomplete`);
@@ -143,7 +144,7 @@ for (const name of oldShots) assert(!existsSync(resolve(root,'screenshots',name)
 for (const page of ['404.html','action.html','contact.html','privacy.html','terms.html','licenses.html']) {
   const html = readFileSync(resolve(root,page),'utf8');
   assert(html.includes('/legacy-layout.css'), `${page}: shared layout missing`);
-  assert(/\/site\.js\?v=\d+/.test(html), `${page}: shared header/footer script missing`);
+  assert(/\/site\.js\?v=[a-f0-9]{16}/.test(html), `${page}: shared header/footer script missing`);
   assert(html.includes('class="logo-container"'), `${page}: brand link missing`);
 }
 assert(readFileSync(resolve(root,'updates.html'),'utf8').includes('/actuality'), 'Updates route does not lead to current news');
@@ -161,13 +162,13 @@ assert(existsSync(resolve(root,'assets/quest/quest-logo-text.webp')), 'Quest log
 assert(existsSync(resolve(root,'assets/quest/quest-trailer-thumb.webp')), 'Quest trailer thumb missing');
 for (const mode of ['light', 'dark']) {
   assert(existsSync(resolve(root, `assets/quest/galilee-${mode}.webp`)), `Quest ${mode} background missing`);
-  assert(serviceWorker.includes(`/assets/quest/galilee-${mode}.webp`), `Quest ${mode} background not cached`);
+  assert(!serviceWorker.includes(`/assets/quest/galilee-${mode}.webp`), `Quest ${mode} background should load on demand`);
 }
 assert(existsSync(resolve(root,'assets/brand/orhar-wordmark.webp')), 'ORHAR image lettering missing');
 assert(serviceWorker.includes('/assets/brand/orhar-wordmark.webp'), 'ORHAR lettering not cached');
-assert(serviceWorker.includes("orhar-cache-v58"), 'Service worker cache version is stale');
-assert(sharedScript.includes("/service-worker.js?v=46"), 'Service worker URL must match the v46 release cache');
+assert(serviceWorker.includes(`const RELEASE = '${release}'`), 'Service worker release must match its resources');
+assert(sharedScript.includes(`/service-worker.js?v=${release}`), 'Service worker URL must match its release');
 assert(sharedScript.includes("updateViaCache: 'none'"), 'Service worker update must bypass HTTP cache');
-assert(sharedScript.includes("controllerchange"), 'Service worker activation must refresh the current page');
+assert(!sharedScript.includes("window.location.reload()"), 'Service worker must not interrupt an active form or video');
 assert(headers.includes('/service-worker.js') && headers.includes('no-cache, no-store, must-revalidate'), 'Service worker cache headers are not strict enough');
 console.log(`ORHAR static checks passed: ${checks} assertions across 7 languages.`);

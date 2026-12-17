@@ -1,3 +1,4 @@
+import {productCopy} from './product-copy.mjs';
 import { writeFileSync, readFileSync } from 'node:fs';
 import { playButton } from './play-links.mjs';
 import { resolve } from 'node:path';
@@ -329,7 +330,7 @@ function spiritualBooksSection(code) {
           <button type="button" role="tab" aria-selected="false" tabindex="-1" data-spiritual-book-view="chapter">${escapeHtml(labels.chapter)}</button>
         </div>
         <div class="spiritual-book-view" data-spiritual-book-view-panel="details">
-          <p class="spiritual-book-description">${escapeHtml(book.description)}</p>
+          <p class="spiritual-book-description" tabindex="0" role="region" aria-label="${escapeHtml(book.title)}">${escapeHtml(book.description)}</p>
           <div class="spiritual-book-themes"><strong>${escapeHtml(labels.themes)}</strong>${book.themes.map((theme) => `<span>${escapeHtml(theme)}</span>`).join('')}</div>
         </div>
         <div class="spiritual-book-view spiritual-book-chapter" data-spiritual-book-view-panel="chapter" hidden>
@@ -810,11 +811,11 @@ export function writeSecondaryPages(root) {
         <div>
           <p class="eyebrow">${q.heroBadge}</p>
           <h1>${q.heroTitle}</h1>
-          <p class="quest-subtitle">${q.heroSubtitle}</p>
+          <p class="quest-subtitle">${q.heroSubtitle}</p><p class="availability-note">${productCopy[code][4]}</p>
           <p class="hero-copy">${q.heroDesc}</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#quest-trailer" data-trailer-open><i class="fa-brands fa-youtube" aria-hidden="true"></i> ${q.heroCtaTrailer}</a>
-            <a class="button button-secondary" href="/${code}/index.html#newsletter">${q.heroCtaWaitlist}</a>
+            <a class="button button-secondary" href="/${code}/?app=orhar-quest#newsletter">${q.heroCtaWaitlist}</a>
             ${playButton('orhar-quest', code)}
           </div>
         </div>
@@ -863,7 +864,7 @@ export function writeSecondaryPages(root) {
             <p>${q.trailerDesc}</p>
             <div class="hero-actions">
               <a class="button button-primary" href="${youtubeUrl}" target="_blank" rel="noopener noreferrer">${q.ytCardCta} ↗</a>
-              <a class="button button-secondary" href="/${code}/index.html#newsletter">${q.heroCtaWaitlist}</a>
+              <a class="button button-secondary" href="/${code}/?app=orhar-quest#newsletter">${q.heroCtaWaitlist}</a>
             </div>
           </div>
         </article>
@@ -879,7 +880,7 @@ export function writeSecondaryPages(root) {
         <div class="gallery quest-gallery" id="quest-gallery">${questSlides}</div>
       </div>
     </section>`;
-    writeFileSync(resolve(root, code, 'quest.html'), applyChrome(shell(code, q.heroTitle, questPage, 'quest', q.heroDesc), code, 'quest'));
+    writeFileSync(resolve(root, code, 'quest.html'), applyChrome(shell(code, `${q.heroTitle} — ${q.heroSubtitle}`, questPage, 'quest', q.heroDesc), code, 'quest'));
 
     // 2c. Orhar TTS Dedicated Page (tts.html)
     const t = ttsTranslations[code];
@@ -891,11 +892,11 @@ export function writeSecondaryPages(root) {
         <div>
           <p class="eyebrow">${t.heroBadge}</p>
           <h1>Orhar TTS</h1>
-          <p class="quest-subtitle">${t.heroSubtitle}</p>
+          <p class="quest-subtitle">${t.heroSubtitle}</p><p class="availability-note">${productCopy[code][4]}</p>
           <p class="hero-copy">${t.heroDesc}</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#tts-how">${t.ctaHow}</a>
-            <a class="button button-secondary" href="/${code}/index.html#newsletter">${t.ctaNotify}</a>
+            <a class="button button-secondary" href="/${code}/?app=orhar-tts#newsletter">${t.ctaNotify}</a>
             ${playButton('orhar-tts', code)}
           </div>
         </div>
@@ -937,7 +938,7 @@ export function writeSecondaryPages(root) {
         <div class="brand-section-action"><a class="button button-secondary" href="/voice-credits">${ttsCredits[code]} <span aria-hidden="true">→</span></a></div>
       </div>
     </section>`;
-    writeFileSync(resolve(root, code, 'tts.html'), applyChrome(shell(code, 'Orhar TTS', ttsPage, 'tts', t.heroDesc), code, 'tts').replace('app-id=com.orhar.bible', 'app-id=org.orhar.tts'));
+    writeFileSync(resolve(root, code, 'tts.html'), applyChrome(shell(code, `Orhar TTS — ${productCopy[code][6]}`, ttsPage, 'tts', t.heroDesc), code, 'tts').replace('app-id=com.orhar.bible', 'app-id=org.orhar.tts'));
 
     // 3. Interactive App Demo Page (appdemo.html)
     const appdemo = `
@@ -963,7 +964,7 @@ export function writeSecondaryPages(root) {
             <div class="demo-phone-stage">
               <div class="demo-phone-glow" aria-hidden="true"></div>
               <figure class="demo-phone-frame">
-                <video controls autoplay loop muted playsinline poster="${localizedScreenshotPaths[code].home}" aria-label="${d.videoTitle}">
+                <video controls playsinline preload="none" poster="${localizedScreenshotPaths[code].home}" aria-label="${d.videoTitle}">
                   <source src="/assets/videos/${code}/teaser.mp4" type="video/mp4">
                   <source src="/assets/videos/${code}/teaser.webm" type="video/webm">
                 </video>
@@ -1076,7 +1077,7 @@ export function writeSecondaryPages(root) {
             <div class="demo-phone-stage">
               <div class="demo-phone-glow" aria-hidden="true"></div>
               <figure class="demo-phone-frame">
-                <video controls autoplay loop muted playsinline poster="${localizedScreenshotPaths[code].reader}" aria-label="${d.readerTitle}">
+                <video controls playsinline preload="none" poster="${localizedScreenshotPaths[code].reader}" aria-label="${d.readerTitle}">
                   <source src="/assets/videos/${code}/reader.mp4" type="video/mp4">
                   <source src="/assets/videos/${code}/reader.webm" type="video/webm">
                 </video>

@@ -3,7 +3,6 @@ import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const languages = ['en', 'fr', 'es', 'de', 'it', 'pt', 'pl'];
-const today = new Date().toISOString().split('T')[0];
 
 function generateHreflangs(pagePath = '') {
   return languages.map(lang => 
@@ -42,7 +41,6 @@ for (const page of localizedPages) {
     const loc = `https://orhar.com/${lang}/${page.path}`;
     xml += `    <url>
         <loc>${loc}</loc>
-        <lastmod>${today}</lastmod>
         <changefreq>${page.changefreq}</changefreq>
         <priority>${page.priority}</priority>
 ${generateHreflangs(page.path)}
@@ -55,7 +53,6 @@ ${generateHreflangs(page.path)}
 for (const page of staticPages) {
   xml += `    <url>
         <loc>${page.url}</loc>
-        <lastmod>${today}</lastmod>
         <changefreq>${page.changefreq}</changefreq>
         <priority>${page.priority}</priority>
     </url>

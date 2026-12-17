@@ -21,6 +21,8 @@ Desktop.ini
 
 # Local development server
 .serve/
+node_modules/
+test-results/
 
 # Sensitive config (if you ever add one)
 .env

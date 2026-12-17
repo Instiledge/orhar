@@ -1,0 +1,632 @@
+{
+  "/assets/background_light.webp": {
+    "sourceHash": "298d018e47ed2606e0a6547b7b8c09b04a8112f3ea2bf79047f48682fabbff3d",
+    "sourceWidth": 800,
+    "background": true,
+    "variants": [
+      {
+        "path": "/assets/responsive/background_light-768.webp",
+        "width": 768
+      },
+      {
+        "path": "/assets/responsive/background_light-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/assets/background_dark.webp": {
+    "sourceHash": "bed3df2229ef997ef48d3ef4e4d9f659f17193218eba6fe0b7ba3f43763cb2bb",
+    "sourceWidth": 800,
+    "background": true,
+    "variants": [
+      {
+        "path": "/assets/responsive/background_dark-768.webp",
+        "width": 768
+      },
+      {
+        "path": "/assets/responsive/background_dark-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/assets/brand/orhar-bandeau-light.webp": {
+    "sourceHash": "e5b143aa71dfe7abc660d1f82b16ca1a58b4f2145bbd7e4354b9568af91b1ceb",
+    "sourceWidth": 2172,
+    "background": true,
+    "variants": [
+      {
+        "path": "/assets/responsive/brand/orhar-bandeau-light-768.webp",
+        "width": 768
+      },
+      {
+        "path": "/assets/responsive/brand/orhar-bandeau-light-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/assets/quest/galilee-light.webp": {
+    "sourceHash": "21689e44c11e4b2b4fdd60e66eece3ca44b4ce337f7822815324a33c4304e9ed",
+    "sourceWidth": 941,
+    "background": true,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/galilee-light-768.webp",
+        "width": 768
+      },
+      {
+        "path": "/assets/responsive/quest/galilee-light-941.webp",
+        "width": 941
+      }
+    ]
+  },
+  "/assets/tts/orhar-tts-web-light.webp": {
+    "sourceHash": "2b8346d28f3966f38fb665d08e07bd75b30649ef78e800f78b8e18273239c03b",
+    "sourceWidth": 1672,
+    "background": true,
+    "variants": [
+      {
+        "path": "/assets/responsive/tts/orhar-tts-web-light-768.webp",
+        "width": 768
+      },
+      {
+        "path": "/assets/responsive/tts/orhar-tts-web-light-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/assets/brand/orhar-bandeau-dark.webp": {
+    "sourceHash": "c08acd67884fbe30d50774395a21e95f7aed06f10bee1595b6738b4c95ccb33b",
+    "sourceWidth": 2172,
+    "background": true,
+    "variants": [
+      {
+        "path": "/assets/responsive/brand/orhar-bandeau-dark-768.webp",
+        "width": 768
+      },
+      {
+        "path": "/assets/responsive/brand/orhar-bandeau-dark-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/assets/quest/galilee-dark.webp": {
+    "sourceHash": "876ee1336373cc8f30a01d634d6e21a5be3aba8ae217fdf57c76b29d5b4ee495",
+    "sourceWidth": 941,
+    "background": true,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/galilee-dark-768.webp",
+        "width": 768
+      },
+      {
+        "path": "/assets/responsive/quest/galilee-dark-941.webp",
+        "width": 941
+      }
+    ]
+  },
+  "/assets/tts/orhar-tts-web-dark.webp": {
+    "sourceHash": "ac5d7ae41b33b7faf4205e999612c00e6932471dd36e44a2beb8aa4c888771ee",
+    "sourceWidth": 1672,
+    "background": true,
+    "variants": [
+      {
+        "path": "/assets/responsive/tts/orhar-tts-web-dark-768.webp",
+        "width": 768
+      },
+      {
+        "path": "/assets/responsive/tts/orhar-tts-web-dark-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_1.webp": {
+    "sourceHash": "7643c1eb63fcaef7fab9aaae770bd86a70976ee0199764f728c8a81882df3ec7",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_1-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_1-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_2.webp": {
+    "sourceHash": "07059f23fd8100881bb2f666be6a0f595151a3663c4d0c3a239af4743402a05f",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_2-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_2-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_3.webp": {
+    "sourceHash": "dd6e2ecb13d32a218717863d18afffbcb0a506b896f6e9e361272bc292823f74",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_3-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_3-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_4.webp": {
+    "sourceHash": "64dc8ebc9dfae7790b39b7cce978057f464982d92bfe5e38449b4c39bdd84dbd",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_4-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_4-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_5.webp": {
+    "sourceHash": "c045053924c7d7fbf28d01cceaaf47b34912be984b8f822a7a8fcf6bf629aa2b",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_5-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_5-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_6.webp": {
+    "sourceHash": "926098b746f47e9bddd3f711921008e8e532fd811f2d4e1285ec2d30bfeac3de",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_6-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_6-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_7.webp": {
+    "sourceHash": "a04b8ef17abcd50229b527ae50f2ceb289634826e5c2013191bf7e505805d146",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_7-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_7-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_8.webp": {
+    "sourceHash": "c75ec38dfe21f4cf612bb81520c5d628e95c52cee552637613b5bf389fa9f731",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_8-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_8-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_9.webp": {
+    "sourceHash": "ef7682bf6f9330b4d18e08058b58a72c89587f8c250e7de7a0f1d39280c3006d",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_9-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_9-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_10.webp": {
+    "sourceHash": "64c6489ed8d588222edbeaa439d7d5654aec3317078cfa317e4edd9474c5607e",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_10-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_10-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_11.webp": {
+    "sourceHash": "ee554ade9e524a45b54456abee84da2036c71701cdcf889d6225601b4628ad58",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_11-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_11-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_12.webp": {
+    "sourceHash": "119b5d65a78eb0e0d14003a9236b5642f43009b9c35c885dd3bbcb9555feeaf9",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_12-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_12-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_13.webp": {
+    "sourceHash": "95adb27c06763496364dc54e39333fa6ce0c46d7136e6232c962fb6f9195e563",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_13-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_13-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_14.webp": {
+    "sourceHash": "5fc0d5d8ad97870a65e773ea29899e440669968bedca3f19495fb8ce256d8971",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_14-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_14-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_15.webp": {
+    "sourceHash": "e6396e4a434646f113772830ef87b95a306b76c644a33663981a7dfda9113fbd",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_15-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_15-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_16.webp": {
+    "sourceHash": "5caa545cd31cc781b7c4ca02b42fc7749a248ff40608356b7228e2cc80f6142c",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_16-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_16-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/journeys/season_17.webp": {
+    "sourceHash": "c24f864d9786a352b147935c03c57ade289aa426d40c5a9a03a36a8c8b069b57",
+    "sourceWidth": 724,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/journeys/season_17-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/journeys/season_17-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s01-ch01.webp": {
+    "sourceHash": "8f070ee2ab3361822db1bb9d84a3b89d367f5a42eaf23d00d6ae6cc9309d8347",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s01-ch01-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s01-ch01-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s02-ch02.webp": {
+    "sourceHash": "151e725a5f4116677416b3937240304331cd4921c09032da6f658b6b2e38f18f",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s02-ch02-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s02-ch02-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s03-ch03.webp": {
+    "sourceHash": "9ec8cade3c91e4c50820997934baf3c316f890ea4c987f6ffa9a58321a518b4e",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s03-ch03-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s03-ch03-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s04-ch04.webp": {
+    "sourceHash": "f557d9a2ae7754573a264c98fc4a72f66fe3b2016b1de644659d4b05d8c89fa7",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s04-ch04-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s04-ch04-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s05-ch05.webp": {
+    "sourceHash": "f5d37c947886d0bbf26e0efdcb6454a496efdc2e25a924efc8791a5edb079690",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s05-ch05-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s05-ch05-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s06-ch06.webp": {
+    "sourceHash": "7b02f632b72313cfba18484af9bbcca93b3b121438b7c1d6f59c88e7c35e58d3",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s06-ch06-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s06-ch06-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s07-ch07.webp": {
+    "sourceHash": "0c8f85a1bb1ba45aff26fecfe89997d835bee125d0fffec3d70fee262c30784e",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s07-ch07-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s07-ch07-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s08-ch08.webp": {
+    "sourceHash": "c5fda69f00cc937e05f0d2ad243d6db1acd38d685323d9337b7bd63bedcc22fc",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s08-ch08-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s08-ch08-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s09-ch09.webp": {
+    "sourceHash": "3fadd39767477aec0de9bb3c4205d6196c5464788ca5f7d8824d630a6b050691",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s09-ch09-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s09-ch09-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s10-ch10.webp": {
+    "sourceHash": "d8d2f4b2ce325619bca7b483d806d8d7114ecbc02b4c39d52133ab9119a738b0",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s10-ch10-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s10-ch10-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s11-ch11.webp": {
+    "sourceHash": "23496786ba41595994189b6c97deda77b92d4cc62a15110357e1cd43a99f4b49",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s11-ch11-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s11-ch11-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s12-ch12.webp": {
+    "sourceHash": "1ea1943e3df744b31b9a8763747989aeccbfda2928dde4e0b5ee3e646128fd3f",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s12-ch12-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s12-ch12-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s13-ch13.webp": {
+    "sourceHash": "e8752f36a52fd1c7cfa006532f6b24d649e9a5838f43223cc8033feedf3bd83a",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s13-ch13-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s13-ch13-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s14-ch14.webp": {
+    "sourceHash": "8fa40a0c5210f129b246c1f5815c5af7f54a24e4b89f2d08608477d6c2cebdb1",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s14-ch14-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s14-ch14-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s15-ch15.webp": {
+    "sourceHash": "26c151c6f220aebf19fce1823470a00a960374fb25be65e3492a24807a9952b5",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s15-ch15-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s15-ch15-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s16-ch01.webp": {
+    "sourceHash": "1345f62eec58b1b6f5e6eaca5dfaa47bc5f99678e347e7a32e823757e6b61e88",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s16-ch01-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s16-ch01-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "/assets/quest/chapters/s17-ch02.webp": {
+    "sourceHash": "3cd99456860b133289f154116c8621087dbfd9928113d0cfb6cec504ad936ee4",
+    "sourceWidth": 1200,
+    "background": false,
+    "variants": [
+      {
+        "path": "/assets/responsive/quest/chapters/s17-ch02-360.webp",
+        "width": 360
+      },
+      {
+        "path": "/assets/responsive/quest/chapters/s17-ch02-720.webp",
+        "width": 720
+      }
+    ]
+  }
+}

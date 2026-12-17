@@ -1,3 +1,4 @@
+# Reference only: GitHub Pages does not process this file. Apply these policies at the CDN.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
@@ -14,10 +15,10 @@
   Cache-Control: no-cache, must-revalidate
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 
 /*.html
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=0, must-revalidate
 
 /
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=0, must-revalidate

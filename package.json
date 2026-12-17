@@ -1,0 +1,18 @@
+{
+  "name": "orhar-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-homepages.mjs",
+    "check": "node scripts/check-site.mjs && node scripts/check-navigation.mjs && node scripts/audit-i18n.mjs && node scripts/check-cache.mjs",
+    "check:browser": "node scripts/check-browser.mjs",
+    "preview": "node scripts/serve-local.mjs",
+    "optimize:media": "node scripts/optimize-media.mjs && npm run build",
+    "check:public": "node scripts/check-public.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "playwright": "1.65.1",
+    "sharp": "0.35.5"
+  }
+}

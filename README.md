@@ -12,10 +12,14 @@ node scripts/serve-local.mjs
 Build and verify:
 
 ```bash
-node scripts/build-homepages.mjs
-node scripts/check-site.mjs
-node scripts/check-navigation.mjs
+npm ci --ignore-scripts
+npm run build
+npm run check
+npx playwright install chromium
+npm run check:browser
 ```
+
+Cache publication requirements and public smoke checks: [docs/cache-deployment.md](docs/cache-deployment.md). The browser suite covers all seven languages, both themes, mobile/desktop views, keyboard navigation and offline behavior. It isolates third-party services and does not send real forms.
 
 Shared navigation and footers are rendered by `scripts/site-shell.mjs`. Application metadata and localized descriptions live in `data/apps.json`; `data/audio.json` and `data/videos.json` select public media. The brand entrance is authored in `scripts/brand-content.mjs` and `scripts/brand-pages.mjs`. `data/site-chrome.json` is generated for the existing utility pages.
 

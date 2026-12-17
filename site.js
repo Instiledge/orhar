@@ -27,7 +27,8 @@
   const storedThemeMode = localStorage.getItem('orhar_theme_mode');
   const preferredThemeMode = storedThemeMode || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   function syncThemeModeButton(button, mode) {
-    const labels = themeModeLabels[initialLocale] || themeModeLabels.en;
+    const code = document.documentElement.lang || initialLocale;
+    const labels = themeModeLabels[code] || themeModeLabels.en;
     button.setAttribute('aria-label', mode === 'dark' ? labels[1] : labels[0]);
     button.setAttribute('aria-pressed', String(mode === 'dark'));
     const icon = button.querySelector('span') || button;
@@ -83,6 +84,7 @@
       nav.classList.add('nav');
       nav.dataset.nav = '';
       languageSelect.classList.add('language');
+      languageSelect.setAttribute('aria-label', ui('language', initialLocale));
       const inner = document.createElement('div');
       inner.className = 'header-inner';
       const menuButton = document.createElement('button');
@@ -301,32 +303,6 @@
     });
   });
 
-  document.querySelectorAll('.phone-main video').forEach(video => {
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.setAttribute('muted', '');
-    video.setAttribute('playsinline', '');
-    video.setAttribute('webkit-playsinline', '');
-    const play = () => {
-      const promise = video.play();
-      if (promise !== undefined) {
-        promise.catch(() => {});
-      }
-    };
-    if (video.readyState >= 1) {
-      play();
-    } else {
-      video.addEventListener('loadedmetadata', play, { once: true });
-      video.addEventListener('canplay', play, { once: true });
-    }
-    // Safari interaction fallback
-    ['click', 'touchstart', 'scroll'].forEach(evt => {
-      window.addEventListener(evt, () => {
-        if (video.paused) play();
-      }, { once: true, passive: true });
-    });
-  });
 
 
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -344,26 +320,37 @@
   }
 
   if ('serviceWorker' in navigator) {
-    let serviceWorkerReloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (serviceWorkerReloaded) return;
-      serviceWorkerReloaded = true;
-      // At most one automatic reload per 60 s: prevents a reload loop (flicker) when two
-      // worker versions replace each other, and never reloads while a verification widget runs.
-      try {
-        const last = Number(sessionStorage.getItem('orhar_sw_reload') || 0);
-        if (Date.now() - last < 60000) return;
-        sessionStorage.setItem('orhar_sw_reload', String(Date.now()));
-      } catch (_) { return; }
-      window.location.reload();
-    });
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('/service-worker.js?v=46', { updateViaCache: 'none' })
+        .register('/service-worker.js?v=ee79454e113d514a', { scope: '/', updateViaCache: 'none' })
         .then(registration => registration.update())
         .catch(() => {});
     });
   }
+
+  // Utility pages translate in-place. Keep accessible names in sync with their text.
+  const supportCopy = {"en": {"app": "Application", "all": "All ORHAR apps"}, "fr": {"app": "Application", "all": "Toutes les applications ORHAR"}, "es": {"app": "Aplicación", "all": "Todas las aplicaciones ORHAR"}, "de": {"app": "Anwendung", "all": "Alle ORHAR-Apps"}, "it": {"app": "Applicazione", "all": "Tutte le applicazioni ORHAR"}, "pt": {"app": "Aplicação", "all": "Todas as aplicações ORHAR"}, "pl": {"app": "Aplikacja", "all": "Wszystkie aplikacje ORHAR"}};
+  const utilityTitles = {"en": ["Contact & Support", "Privacy Policy", "Terms of Use", "Licenses", "Delete account", "Voice credits"], "fr": ["Contact et assistance", "Politique de confidentialité", "Conditions d’utilisation", "Licences", "Supprimer le compte", "Crédits des voix"], "es": ["Contacto y asistencia", "Política de privacidad", "Condiciones de uso", "Licencias", "Eliminar la cuenta", "Créditos de las voces"], "de": ["Kontakt und Hilfe", "Datenschutzerklärung", "Nutzungsbedingungen", "Lizenzen", "Konto löschen", "Stimmen und Lizenzen"], "it": ["Contatti e assistenza", "Informativa sulla privacy", "Condizioni d’uso", "Licenze", "Elimina account", "Crediti delle voci"], "pt": ["Contacto e apoio", "Política de privacidade", "Termos de utilização", "Licenças", "Eliminar conta", "Créditos das vozes"], "pl": ["Kontakt i pomoc", "Polityka prywatności", "Warunki użytkowania", "Licencje", "Usuń konto", "Autorzy głosów"]};
+  const syncLanguageLabels = () => {
+    const code = document.documentElement.lang || initialLocale;
+    document.querySelectorAll('#langSwitch').forEach(select => select.setAttribute('aria-label', ui('language', code)));
+    document.querySelectorAll('[data-mode-toggle]').forEach(button => syncThemeModeButton(button, document.documentElement.dataset.theme));
+    const support = supportCopy[code] || supportCopy.en;
+    const appLabel = document.querySelector('[data-support-app-label]');
+    if (appLabel) appLabel.textContent = support.app;
+    const allApps = document.querySelector('#formApp option[value=all]');
+    if (allApps) allApps.textContent = support.all;
+    const utility = ['contact','privacy','terms','licenses','delete-account','voice-credits'].indexOf(location.pathname.replace(/^\//,'').replace(/\.html$/,''));
+    if (utility >= 0) {
+      document.title = `${(utilityTitles[code] || utilityTitles.en)[utility]} — ORHAR`;
+      document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(meta => meta.content = document.title);
+    }
+    const skip = document.querySelector('.skip-link');
+    if (skip) skip.textContent = ui('skip', code);
+    document.querySelectorAll('[data-menu]').forEach(button => button.setAttribute('aria-label', ui('menu', code)));
+  };
+  new MutationObserver(syncLanguageLabels).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  syncLanguageLabels();
 
   // Seamless AJAX submission for homepage newsletter forms
   // Cloudflare Turnstile (anti-bot), loaded only when a visitor touches a newsletter form.
@@ -420,6 +407,9 @@
   }
 
   document.querySelectorAll('.home-newsletter-form').forEach(form => {
+    const requestedApp = new URLSearchParams(location.search).get('app');
+    const app = form.elements.namedItem('app');
+    if (app && ['orhar-bible','orhar-quest','orhar-tts'].includes(requestedApp)) app.value = requestedApp;
     form.addEventListener('focusin', () => ensureTurnstile(form), { once: true });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -475,8 +465,10 @@
           alert(verifyLabels[lang] || verifyLabels.en);
           return;
         }
-        await submitNewsletterToFirebase(email, lang, 'home_page', form.dataset.tsToken);
-        form.innerHTML = `<div class="newsletter-success" style="padding:12px 18px;background:rgba(213,183,125,.18);border:1px solid rgba(213,183,125,.45);border-radius:12px;color:var(--gold,#d5b77d);font-weight:600;font-size:.95rem;text-align:center;">${successLabels[lang] || successLabels.en}</div>`;
+        const app = form.elements.namedItem('app')?.value || 'all';
+        const platform = form.elements.namedItem('platform')?.value || 'all';
+        await submitNewsletterToFirebase(email, lang, `web:${app}:${platform}`, form.dataset.tsToken);
+        form.innerHTML = `<div class="newsletter-success" role="status" style="padding:12px 18px;background:rgba(213,183,125,.18);border:1px solid rgba(213,183,125,.45);border-radius:12px;color:inherit;font-weight:600;font-size:.95rem;text-align:center;">${successLabels[lang] || successLabels.en}</div>`;
       } catch (err) {
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -816,7 +808,7 @@
       ['/terms', f[7], 'terms'],
       ['/licenses', f[8], 'licenses']
     ];
-    return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${footerLocale}/"><img src="/assets/brand/orhar-mark.webp" alt=""><img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp" alt="ORHAR" width="768" height="134"></a><p>${f[0]}</p><p class="footer-verse">« ${v[0]} » <span class="footer-verse-ref">— ${v[1]}</span></p><span class="footer-script">אוֹר הַר · The Mountain of Light</span></div><nav class="footer-links" aria-label="${f[1]}">${footerLinks.map(([url,label,icon]) => `<a href="${url}">${svg(icon)}<span>${label}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© 2026 ORHAR. ${f[9]}</span><span>אוֹר הַר</span></div></div>`;
+    return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${footerLocale}/"><img src="/assets/brand/orhar-mark.webp?v=ee79454e113d514a" alt=""><img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp?v=ee79454e113d514a" alt="ORHAR" width="768" height="134"></a><p>${f[0]}</p><p class="footer-verse">« ${v[0]} » <span class="footer-verse-ref">— ${v[1]}</span></p><span class="footer-script">אוֹר הַר · The Mountain of Light</span></div><nav class="footer-links" aria-label="${f[1]}">${footerLinks.map(([url,label,icon]) => `<a href="${url}">${svg(icon)}<span>${label}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© 2026 ORHAR. ${f[9]}</span><span>אוֹר הַר</span></div></div>`;
   }
   const footerContainer = document.querySelector('#footer-container');
   const footerElement = document.querySelector('.site-footer') || document.querySelector('body > footer');
@@ -859,7 +851,7 @@
       }
       renderFooter();
     }
-    const chromeReady = fetch('/data/site-chrome.json').then(response => response.ok ? response.json() : null).then(data => {
+    const chromeReady = fetch('/data/site-chrome.json?v=ee79454e113d514a').then(response => response.ok ? response.json() : null).then(data => {
       sharedChromeData = data;
       if (data) applySharedChrome();
     }).catch(() => {});

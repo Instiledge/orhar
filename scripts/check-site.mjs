@@ -21,7 +21,7 @@ for (const code of languages) {
     const html = readFileSync(fullPath, 'utf8');
     assert(html.includes(`<html lang="${code}">`), `${code}/${page}: language missing`);
     assert(html.includes('/site.css?v=43'), `${code}/${page}: current stylesheet version missing`);
-    assert(html.includes('/site.js?v=45'), `${code}/${page}: shared header/footer script missing`);
+    assert(html.includes('/site.js?v=46'), `${code}/${page}: shared header/footer script missing`);
     assert(html.includes('<img class="brand-wordmark"'), `${code}/${page}: original icon and image lettering missing`);
     assert(html.includes('data-shared-navigation'), `${code}/${page}: shared application navigation missing`);
     assert(html.includes(`href="/${code}/bible"`) && html.includes(`href="/${code}/quest"`) && html.includes(`href="/${code}/tts"`), `${code}/${page}: application hierarchy incomplete`);
@@ -165,8 +165,8 @@ for (const mode of ['light', 'dark']) {
 }
 assert(existsSync(resolve(root,'assets/brand/orhar-wordmark.webp')), 'ORHAR image lettering missing');
 assert(serviceWorker.includes('/assets/brand/orhar-wordmark.webp'), 'ORHAR lettering not cached');
-assert(serviceWorker.includes("orhar-cache-v54"), 'Service worker cache version is stale');
-assert(sharedScript.includes("/service-worker.js?v=44"), 'Service worker URL must match the v44 release cache');
+assert(serviceWorker.includes("orhar-cache-v55"), 'Service worker cache version is stale');
+assert(sharedScript.includes("/service-worker.js?v=45"), 'Service worker URL must match the v45 release cache');
 assert(sharedScript.includes("updateViaCache: 'none'"), 'Service worker update must bypass HTTP cache');
 assert(sharedScript.includes("controllerchange"), 'Service worker activation must refresh the current page');
 assert(headers.includes('/service-worker.js') && headers.includes('no-cache, no-store, must-revalidate'), 'Service worker cache headers are not strict enough');

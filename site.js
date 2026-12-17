@@ -352,7 +352,7 @@
     });
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('/service-worker.js?v=44', { updateViaCache: 'none' })
+        .register('/service-worker.js?v=45', { updateViaCache: 'none' })
         .then(registration => registration.update())
         .catch(() => {});
     });

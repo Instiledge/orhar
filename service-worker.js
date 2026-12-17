@@ -1,5 +1,5 @@
 // ORHAR — Service Worker for offline caching
-const CACHE_NAME = 'orhar-cache-v54';
+const CACHE_NAME = 'orhar-cache-v55';
 
 const LOCALIZED_SCREEN_MODULES = {
     en: ['home','bible','reader','parobible','plan','quiz','books','mypath','meditbrary'],
@@ -102,6 +102,11 @@ self.addEventListener('activate', (event) => {
 
 // Fetch event — serve from cache, fallback to network
 self.addEventListener('fetch', (event) => {
+    // Never intercept third-party requests (Cloudflare Turnstile challenges loop if proxied by the worker).
+    if (new URL(event.request.url).origin !== self.location.origin) {
+        return;
+    }
+
     // Skip Firebase Auth requests
     if (event.request.url.includes('firebase') || 
         event.request.url.includes('googleapis') ||

@@ -392,13 +392,13 @@
         de: 'Wird gesendet...', it: 'Invio in corso...', pt: 'Enviando...', pl: 'Wysyłanie...'
       };
       const successLabels = {
-        en: '✓ Subscribed! Thank you.',
-        fr: '✓ Inscription confirmée ! Merci.',
-        es: '✓ ¡Suscrito! Gracias.',
-        de: '✓ Abonniert! Vielen Dank.',
-        it: '✓ Iscritto! Grazie.',
-        pt: '✓ Inscrito! Obrigado.',
-        pl: '✓ Zapisano! Dziękujemy.'
+        en: '✓ Check your inbox to confirm your subscription.',
+        fr: '✓ Consultez votre boîte mail pour confirmer votre inscription.',
+        es: '✓ Revisa tu correo para confirmar la suscripción.',
+        de: '✓ Bitte prüfen Sie Ihr Postfach, um die Anmeldung zu bestätigen.',
+        it: '✓ Controlla la tua casella per confermare l’iscrizione.',
+        pt: '✓ Verifique a sua caixa de correio para confirmar a subscrição.',
+        pl: '✓ Sprawdź skrzynkę, aby potwierdzić zapis.'
       };
       const errorLabels = {
         en: 'Error. Please try again.',

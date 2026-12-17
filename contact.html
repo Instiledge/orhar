@@ -914,7 +914,7 @@
         }
     </style>
     <link rel="stylesheet" href="/legacy-layout.css?v=12">
-    <script src="/site.js?v=42" defer></script>
+    <script src="/site.js?v=43" defer></script>
 </head>
 <body>
 
@@ -1025,6 +1025,7 @@
                     </button>
                 </div>
                 <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            <p class="newsletter-note" data-i18n-html="c_form_privacy_note" style="margin-top:14px;">Your message and email address are used only to answer you and are kept as long as needed for support. See our <a href="/privacy">privacy policy</a>.</p>
             </form>
             
             <div class="form-success-message" id="formSuccessMessage" style="display: none;">
@@ -1057,6 +1058,7 @@
                         <span id="newsletterSubmitLabel">Subscribe</span>
                     </button>
                     <p class="newsletter-note" id="newsletterNote">We respect your privacy and will never send irrelevant information.</p>
+                    <p class="newsletter-note"><a href="/privacy" id="newsletterPrivacyLink">Privacy policy</a></p>
                     <p class="newsletter-note" id="newsletterUnsubscribeNote">You can unsubscribe at any time by contacting us.</p>
                     <div class="form-status" id="newsletterStatus" role="status" aria-live="polite"></div>
                 </form>
@@ -1239,9 +1241,10 @@
                 newsletterSubmit: 'Subscribe',
                 newsletterSending: 'Subscribing...',
                 newsletterSuccessTitle: 'Subscription received!',
-                newsletterSuccessDesc: 'Thank you. We received your newsletter request.',
+                newsletterSuccessDesc: 'Thank you. Check your inbox to confirm your subscription.',
                 newsletterFallback: 'We could not confirm your subscription. Please try again later.',
-                newsletterNote: 'We respect your privacy and will never send irrelevant information.',
+                newsletterNote: 'We respect your privacy and will never send irrelevant information. By subscribing you agree to receive ORHAR emails. You can unsubscribe in one click from every email.',
+                privacyLink: 'Privacy policy',
                 newsletterUnsubscribeNote: 'You can unsubscribe at any time by contacting us.',
                 newsletterQrLabel: '📱 Scan to subscribe',
                 newsletterQrAlt: 'QR code to subscribe to the ORHAR newsletter'
@@ -1256,9 +1259,10 @@
                 newsletterSubmit: 'S’inscrire',
                 newsletterSending: 'Inscription...',
                 newsletterSuccessTitle: 'Inscription reçue !',
-                newsletterSuccessDesc: 'Merci. Nous avons reçu votre demande d’inscription à la newsletter.',
+                newsletterSuccessDesc: 'Merci. Consultez votre boîte mail pour confirmer votre inscription.',
                 newsletterFallback: 'Nous n’avons pas pu confirmer votre inscription. Veuillez réessayer plus tard.',
-                newsletterNote: 'Nous respectons votre vie privée et ne vous enverrons jamais d’informations non pertinentes.',
+                newsletterNote: 'Nous respectons votre vie privée et ne vous enverrons jamais d’informations non pertinentes. En vous abonnant, vous acceptez de recevoir les e-mails d’ORHAR. Vous pouvez vous désabonner en un clic depuis chaque e-mail.',
+                privacyLink: 'Politique de confidentialité',
                 newsletterUnsubscribeNote: 'Vous pouvez vous désinscrire à tout moment en nous contactant.',
                 newsletterQrLabel: '📱 Scannez pour vous abonner',
                 newsletterQrAlt: 'QR code pour s’abonner à la newsletter ORHAR'
@@ -1273,9 +1277,10 @@
                 newsletterSubmit: 'Suscribirse',
                 newsletterSending: 'Suscribiendo...',
                 newsletterSuccessTitle: '¡Suscripción recibida!',
-                newsletterSuccessDesc: 'Gracias. Recibimos tu solicitud de newsletter.',
+                newsletterSuccessDesc: 'Gracias. Revisa tu correo para confirmar la suscripción.',
                 newsletterFallback: 'El envío seguro alternativo envió tu suscripción sin abrir una app de correo.',
-                newsletterNote: 'Respetamos tu privacidad y nunca enviaremos información irrelevante.',
+                newsletterNote: 'Respetamos tu privacidad y nunca enviaremos información irrelevante. Al suscribirte aceptas recibir correos de ORHAR. Puedes darte de baja con un clic desde cada correo.',
+                privacyLink: 'Política de privacidad',
                 newsletterUnsubscribeNote: 'Puedes darte de baja en cualquier momento contactándonos.',
                 newsletterQrLabel: '📱 Escanea para suscribirte',
                 newsletterQrAlt: 'Código QR para suscribirse a la newsletter de ORHAR'
@@ -1290,9 +1295,10 @@
                 newsletterSubmit: 'Abonnieren',
                 newsletterSending: 'Abonnieren...',
                 newsletterSuccessTitle: 'Anmeldung erhalten!',
-                newsletterSuccessDesc: 'Danke. Wir haben Ihre Newsletter-Anfrage erhalten.',
+                newsletterSuccessDesc: 'Danke. Bitte prüfen Sie Ihr Postfach, um die Anmeldung zu bestätigen.',
                 newsletterFallback: 'Der sichere Fallback hat Ihre Anmeldung gesendet, ohne eine E-Mail-App zu öffnen.',
-                newsletterNote: 'Wir respektieren Ihre Privatsphäre und senden Ihnen niemals irrelevante Informationen.',
+                newsletterNote: 'Wir respektieren Ihre Privatsphäre und senden Ihnen niemals irrelevante Informationen. Mit der Anmeldung stimmen Sie dem Empfang von ORHAR-E-Mails zu. Sie können sich in jeder E-Mail mit einem Klick abmelden.',
+                privacyLink: 'Datenschutzerklärung',
                 newsletterUnsubscribeNote: 'Sie können sich jederzeit abmelden, indem Sie uns kontaktieren.',
                 newsletterQrLabel: '📱 Scannen zum Abonnieren',
                 newsletterQrAlt: 'QR-Code zum Abonnieren des ORHAR-Newsletters'
@@ -1307,9 +1313,10 @@
                 newsletterSubmit: 'Iscriviti',
                 newsletterSending: 'Iscrizione...',
                 newsletterSuccessTitle: 'Iscrizione ricevuta!',
-                newsletterSuccessDesc: 'Grazie. Abbiamo ricevuto la tua richiesta di newsletter.',
+                newsletterSuccessDesc: 'Grazie. Controlla la tua casella per confermare l’iscrizione.',
                 newsletterFallback: 'L’invio sicuro di riserva ha inviato l’iscrizione senza aprire l’app email.',
-                newsletterNote: 'Rispettiamo la tua privacy e non invieremo mai informazioni non pertinenti.',
+                newsletterNote: 'Rispettiamo la tua privacy e non invieremo mai informazioni non pertinenti. Iscrivendoti accetti di ricevere le e-mail di ORHAR. Puoi annullare l’iscrizione con un clic da ogni e-mail.',
+                privacyLink: 'Informativa sulla privacy',
                 newsletterUnsubscribeNote: 'Puoi annullare l’iscrizione in qualsiasi momento contattandoci.',
                 newsletterQrLabel: '📱 Scansiona per iscriverti',
                 newsletterQrAlt: 'Codice QR per iscriversi alla newsletter ORHAR'
@@ -1324,9 +1331,10 @@
                 newsletterSubmit: 'Inscrever-se',
                 newsletterSending: 'Inscrevendo...',
                 newsletterSuccessTitle: 'Inscrição recebida!',
-                newsletterSuccessDesc: 'Obrigado. Recebemos sua solicitação da newsletter.',
+                newsletterSuccessDesc: 'Obrigado. Verifique a sua caixa de correio para confirmar a subscrição.',
                 newsletterFallback: 'O envio seguro de reserva enviou sua inscrição sem abrir o app de e-mail.',
-                newsletterNote: 'Respeitamos sua privacidade e nunca enviaremos informações irrelevantes.',
+                newsletterNote: 'Respeitamos sua privacidade e nunca enviaremos informações irrelevantes. Ao subscrever, aceita receber e-mails da ORHAR. Pode cancelar com um clique em cada e-mail.',
+                privacyLink: 'Política de privacidade',
                 newsletterUnsubscribeNote: 'Você pode cancelar a inscrição a qualquer momento entrando em contato conosco.',
                 newsletterQrLabel: '📱 Escaneie para se inscrever',
                 newsletterQrAlt: 'Código QR para assinar a newsletter ORHAR'
@@ -1341,9 +1349,10 @@
                 newsletterSubmit: 'Zapisz się',
                 newsletterSending: 'Zapisywanie...',
                 newsletterSuccessTitle: 'Zgłoszenie otrzymane!',
-                newsletterSuccessDesc: 'Dziękujemy. Otrzymaliśmy Twoją prośbę o newsletter.',
+                newsletterSuccessDesc: 'Dziękujemy. Sprawdź skrzynkę, aby potwierdzić zapis.',
                 newsletterFallback: 'Bezpieczne wysyłanie awaryjne przesłało zapis bez otwierania aplikacji e-mail.',
-                newsletterNote: 'Szanujemy Twoją prywatność i nigdy nie wyślemy nieistotnych informacji.',
+                newsletterNote: 'Szanujemy Twoją prywatność i nigdy nie wyślemy nieistotnych informacji. Zapisując się, zgadzasz się na otrzymywanie e-maili ORHAR. W każdej wiadomości możesz wypisać się jednym kliknięciem.',
+                privacyLink: 'Polityka prywatności',
                 newsletterUnsubscribeNote: 'Możesz zrezygnować w dowolnym momencie, kontaktując się z nami.',
                 newsletterQrLabel: '📱 Zeskanuj, aby się zapisać',
                 newsletterQrAlt: 'Kod QR do zapisania się do newslettera ORHAR'
@@ -1405,6 +1414,7 @@
                 legal_title: "Legal & Transparency",
                 legal_sub: "Your trust matters. Read our policies and licenses.",
                 foot_made: "Made with ❤️ for the life of prayer.",
+                c_form_privacy_note: "Your message and email address are used only to answer you and are kept as long as needed for support. See our <a href=\"/privacy\">privacy policy</a>.",
                 foot_priv: "Privacy Policy", foot_terms: "Terms of Service", foot_lic: "Open Source Licenses",
                 foot_rights: "All Rights Reserved.",
                 foot_verse: "\"Your word is a lamp to my feet, a light to my path.\" — Psalm 119:105",
@@ -1463,6 +1473,7 @@
                 faq_title: "Foire Aux Questions", faq_sub: "Réponses rapides aux questions courantes",
                 legal_title: "Légal & Transparence", legal_sub: "Votre confiance compte. Consultez nos politiques et licences.",
                 foot_made: "Fait avec ❤️ pour la vie de prière.",
+                c_form_privacy_note: "Votre message et votre adresse e-mail servent uniquement à vous répondre et sont conservés le temps nécessaire au suivi. Voir notre <a href=\"/privacy\">politique de confidentialité</a>.",
                 foot_priv: "Politique de Confidentialité", foot_terms: "Conditions d'Utilisation", foot_lic: "Licences Open Source",
                 foot_rights: "Tous droits réservés.",
                 foot_verse: "\"Ta parole est une lampe à mes pieds, une lumière sur mon sentier.\" — Psaume 119:105",
@@ -1521,6 +1532,7 @@
                 faq_title: "Preguntas Frecuentes", faq_sub: "Respuestas rápidas a preguntas comunes",
                 legal_title: "Legal y Transparencia", legal_sub: "Tu confianza importa. Lee nuestras políticas y licencias.",
                 foot_made: "Hecho con ❤️ para la vida de oración.",
+                c_form_privacy_note: "Su mensaje y su correo se usan solo para responderle y se conservan el tiempo necesario para el soporte. Consulte nuestra <a href=\"/privacy\">política de privacidad</a>.",
                 foot_priv: "Política de Privacidad", foot_terms: "Términos de Servicio", foot_lic: "Licencias de Código Abierto",
                 foot_rights: "Todos los derechos reservados.",
                 foot_verse: "\"Lámpara es a mis pies tu palabra, y lumbrera a mi camino.\" — Salmo 119:105",
@@ -1579,6 +1591,7 @@
                 faq_title: "Häufig gestellte Fragen", faq_sub: "Schnelle Antworten auf häufige Fragen",
                 legal_title: "Rechtliches & Transparenz", legal_sub: "Dein Vertrauen zählt. Lies unsere Richtlinien und Lizenzen.",
                 foot_made: "Gemacht mit ❤️ für das Leben im Gebet.",
+                c_form_privacy_note: "Ihre Nachricht und E-Mail-Adresse werden nur zur Beantwortung verwendet und so lange gespeichert, wie es für den Support nötig ist. Siehe <a href=\"/privacy\">Datenschutzerklärung</a>.",
                 foot_priv: "Datenschutzerklärung", foot_terms: "Nutzungsbedingungen", foot_lic: "Open-Source-Lizenzen",
                 foot_rights: "Alle Rechte vorbehalten.",
                 foot_verse: "\"Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.\" — Psalm 119:105",
@@ -1637,6 +1650,7 @@
                 faq_title: "Domande Frequenti", faq_sub: "Risposte rapide alle domande comuni",
                 legal_title: "Legale & Trasparenza", legal_sub: "La tua fiducia conta. Leggi le nostre politiche e licenze.",
                 foot_made: "Fatto con ❤️ per la vita di preghiera.",
+                c_form_privacy_note: "Il tuo messaggio e il tuo indirizzo e-mail sono usati solo per risponderti e conservati per il tempo necessario all’assistenza. Vedi l’<a href=\"/privacy\">informativa sulla privacy</a>.",
                 foot_priv: "Informativa sulla Privacy", foot_terms: "Termini di Servizio", foot_lic: "Licenze Open Source",
                 foot_rights: "Tutti i diritti riservati.",
                 foot_verse: "\"La tua parola è una lampada al mio piede e una luce sul mio sentiero.\" — Salmo 119:105",
@@ -1695,6 +1709,7 @@
                 faq_title: "Perguntas Frequentes", faq_sub: "Respostas rápidas para perguntas comuns",
                 legal_title: "Legal & Transparência", legal_sub: "Sua confiança importa. Leia nossas políticas e licenças.",
                 foot_made: "Feito com ❤️ para a vida de oração.",
+                c_form_privacy_note: "A sua mensagem e o seu e-mail são usados apenas para lhe responder e conservados o tempo necessário ao apoio. Veja a <a href=\"/privacy\">política de privacidade</a>.",
                 foot_priv: "Política de Privacidade", foot_terms: "Termos de Serviço", foot_lic: "Licenças de Código Aberto",
                 foot_rights: "Todos os direitos reservados.",
                 foot_verse: "\"Lâmpada para os meus pés é tua palavra, e luz para o meu caminho.\" — Salmo 119:105",
@@ -1753,6 +1768,7 @@
                 faq_title: "Często Zadawane Pytania", faq_sub: "Szybkie odpowiedzi na częste pytania",
                 legal_title: "Prawne i Przejrzystość", legal_sub: "Twoje zaufanie ma znaczenie. Przeczytaj nasze zasady i licencje.",
                 foot_made: "Stworzone z ❤️ dla życia modlitewnego.",
+                c_form_privacy_note: "Twoja wiadomość i adres e-mail służą wyłącznie do udzielenia odpowiedzi i są przechowywane tak długo, jak wymaga tego obsługa. Zobacz <a href=\"/privacy\">politykę prywatności</a>.",
                 foot_priv: "Polityka Prywatności", foot_terms: "Warunki Usługi", foot_lic: "Licencje Open Source",
                 foot_rights: "Wszelkie prawa zastrzeżone.",
                 foot_verse: "\"Twoje słowo jest lampą dla moich stóp i światłem na mojej ścieżce.\" — Psalm 119:105",
@@ -1781,6 +1797,11 @@
                 }
             });
             
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (contactData[lang] && contactData[lang][key]) el.innerHTML = contactData[lang][key];
+            });
+
             // Handle placeholder translations
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
@@ -1811,6 +1832,7 @@
                 ['newsletterEmailLabel', copy.newsletterEmail],
                 ['newsletterSubmitLabel', copy.newsletterSubmit],
                 ['newsletterNote', copy.newsletterNote],
+                ['newsletterPrivacyLink', copy.privacyLink],
                 ['newsletterUnsubscribeNote', copy.newsletterUnsubscribeNote],
                 ['newsletterQrLabel', copy.newsletterQrLabel]
             ];

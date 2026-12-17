@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORHAR — Newsletter</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#1A2E4A">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    
+    <style>
+        :root {
+            --bg-color: #FCFBF8;
+            --surface-color: #FFFFFF;
+            --primary-navy: #1A2E4A;
+            --accent-gold: #CFB286;
+            --text-dark: #1e1e1e;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Work Sans', -apple-system, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: var(--font-body); 
+            background-color: var(--bg-color); 
+            color: var(--text-dark); 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .unsub-card {
+            background: var(--surface-color);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            width: 100%;
+            max-width: 520px;
+            padding: 40px 32px;
+            text-align: center;
+        }
+
+        .logo-container {
+            margin-bottom: 24px;
+        }
+
+        .logo-container img {
+            width: 72px;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .status-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+
+        .status-icon.loading {
+            background: #f1f5f9;
+            color: var(--primary-navy);
+            animation: spin 1.5s linear infinite;
+        }
+
+        .status-icon.success {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .status-icon.error {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .status-icon.pending {
+            background: #fffbeb;
+            color: #b7791f;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            color: var(--primary-navy);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .email-badge {
+            display: inline-block;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary-navy);
+            margin-bottom: 20px;
+            word-break: break-all;
+        }
+
+        .btn-home, .btn-confirm {
+            display: inline-block;
+            background: var(--primary-navy);
+            color: var(--accent-gold);
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-confirm {
+            border: 0;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .btn-home:hover {
+            opacity: 0.9;
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="unsub-card">
+        <div class="logo-container">
+            <img src="/assets/brand/orhar-mark.webp" alt="ORHAR Logo" onerror="this.style.display='none'">
+        </div>
+
+        <div id="status-icon" class="status-icon pending">
+            <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+
+        <h1 id="title">Confirm your subscription</h1>
+        <p id="message">Click the button below to confirm your subscription to the ORHAR spiritual newsletter.</p>
+
+        <button type="button" class="btn-confirm" id="btn-confirm">Confirm my subscription</button>
+        <a href="/" class="btn-home" id="btn-action">Back to home</a>
+
+        <div class="footer-note">
+            ORHAR
+        </div>
+    </div>
+
+    <script>
+        const i18n = {
+            en: { confirmTitle: "Confirm your subscription", confirmMsg: "Click the button below to confirm your subscription to the ORHAR spiritual newsletter.", btnConfirm: "Confirm my subscription", confirming: "Confirming…", loadingTitle: "Confirming…", loadingMsg: "Please wait.", successTitle: "Subscription confirmed", successMsg: "Thank you! You will now receive the ORHAR newsletter. You can unsubscribe in one click from every email.", errorTitle: "Link not valid", errorMsg: "This confirmation link is invalid or has expired. Please subscribe again from orhar.com.", btnHome: "Back to home" },
+            fr: { confirmTitle: "Confirmez votre inscription", confirmMsg: "Cliquez sur le bouton ci-dessous pour confirmer votre inscription à la lettre spirituelle ORHAR.", btnConfirm: "Confirmer mon inscription", confirming: "Confirmation…", loadingTitle: "Confirmation…", loadingMsg: "Veuillez patienter.", successTitle: "Inscription confirmée", successMsg: "Merci ! Vous recevrez désormais la lettre ORHAR. Vous pouvez vous désabonner en un clic depuis chaque e-mail.", errorTitle: "Lien non valide", errorMsg: "Ce lien de confirmation est invalide ou a expiré. Veuillez vous réinscrire depuis orhar.com.", btnHome: "Retour à l'accueil" },
+            es: { confirmTitle: "Confirme su suscripción", confirmMsg: "Haga clic en el botón para confirmar su suscripción a la carta espiritual de ORHAR.", btnConfirm: "Confirmar mi suscripción", confirming: "Confirmando…", loadingTitle: "Confirmando…", loadingMsg: "Espere un momento.", successTitle: "Suscripción confirmada", successMsg: "¡Gracias! A partir de ahora recibirá la carta de ORHAR. Puede darse de baja con un clic desde cada correo.", errorTitle: "Enlace no válido", errorMsg: "Este enlace de confirmación no es válido o ha caducado. Vuelva a suscribirse desde orhar.com.", btnHome: "Volver al inicio" },
+            de: { confirmTitle: "Anmeldung bestätigen", confirmMsg: "Klicken Sie auf die Schaltfläche, um Ihre Anmeldung zum geistlichen Rundbrief von ORHAR zu bestätigen.", btnConfirm: "Anmeldung bestätigen", confirming: "Wird bestätigt…", loadingTitle: "Wird bestätigt…", loadingMsg: "Bitte warten.", successTitle: "Anmeldung bestätigt", successMsg: "Vielen Dank! Sie erhalten nun den ORHAR-Rundbrief. In jeder E-Mail können Sie sich mit einem Klick abmelden.", errorTitle: "Link ungültig", errorMsg: "Dieser Bestätigungslink ist ungültig oder abgelaufen. Bitte melden Sie sich erneut auf orhar.com an.", btnHome: "Zur Startseite" },
+            it: { confirmTitle: "Conferma la tua iscrizione", confirmMsg: "Fai clic sul pulsante per confermare l'iscrizione alla lettera spirituale ORHAR.", btnConfirm: "Conferma la mia iscrizione", confirming: "Conferma in corso…", loadingTitle: "Conferma in corso…", loadingMsg: "Attendi un momento.", successTitle: "Iscrizione confermata", successMsg: "Grazie! Riceverai ora la lettera ORHAR. Puoi annullare l'iscrizione con un clic da ogni e-mail.", errorTitle: "Link non valido", errorMsg: "Questo link di conferma non è valido o è scaduto. Iscriviti di nuovo da orhar.com.", btnHome: "Torna alla home" },
+            pt: { confirmTitle: "Confirme a sua subscrição", confirmMsg: "Clique no botão para confirmar a subscrição da carta espiritual ORHAR.", btnConfirm: "Confirmar a minha subscrição", confirming: "A confirmar…", loadingTitle: "A confirmar…", loadingMsg: "Aguarde um momento.", successTitle: "Subscrição confirmada", successMsg: "Obrigado! Passará a receber a carta ORHAR. Pode cancelar com um clique em cada e-mail.", errorTitle: "Ligação inválida", errorMsg: "Esta ligação de confirmação é inválida ou expirou. Subscreva novamente em orhar.com.", btnHome: "Voltar ao início" },
+            pl: { confirmTitle: "Potwierdź zapis", confirmMsg: "Kliknij przycisk, aby potwierdzić zapis na duchowy biuletyn ORHAR.", btnConfirm: "Potwierdź zapis", confirming: "Potwierdzanie…", loadingTitle: "Potwierdzanie…", loadingMsg: "Proszę czekać.", successTitle: "Zapis potwierdzony", successMsg: "Dziękujemy! Będziesz teraz otrzymywać biuletyn ORHAR. W każdej wiadomości możesz wypisać się jednym kliknięciem.", errorTitle: "Nieprawidłowy link", errorMsg: "Ten link potwierdzający jest nieprawidłowy lub wygasł. Zapisz się ponownie na orhar.com.", btnHome: "Powrót do strony głównej" }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const email = params.get('email') || '';
+        const sig = params.get('sig') || '';
+        let storedLang = ''; try { storedLang = localStorage.getItem('orhar_lang') || ''; } catch (e) {}
+        const langParam = (params.get('lang') || storedLang || navigator.language || 'en').split('-')[0].toLowerCase();
+        const t = i18n[langParam] || i18n.en;
+        document.documentElement.lang = i18n[langParam] ? langParam : 'en';
+        document.title = 'ORHAR — ' + t.confirmTitle;
+
+        const iconEl = document.getElementById('status-icon');
+        const titleEl = document.getElementById('title');
+        const msgEl = document.getElementById('message');
+        const btnConfirm = document.getElementById('btn-confirm');
+        const btnAction = document.getElementById('btn-action');
+
+        titleEl.textContent = t.confirmTitle;
+        msgEl.textContent = t.confirmMsg;
+        btnConfirm.textContent = t.btnConfirm;
+        btnAction.textContent = t.btnHome;
+        btnAction.href = '/' + (i18n[langParam] ? langParam : 'en') + '/';
+
+        async function confirmSubscription() {
+            if (!email || !sig) { showError(); return; }
+            try {
+                btnConfirm.disabled = true;
+                btnConfirm.textContent = t.confirming;
+                iconEl.className = 'status-icon loading';
+                iconEl.innerHTML = '<i class="fa-solid fa-spinner"></i>';
+                titleEl.textContent = t.loadingTitle;
+                msgEl.textContent = t.loadingMsg;
+                const endpoint = 'https://us-central1-parobible-app.cloudfunctions.net/confirmNewsletter';
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, sig })
+                });
+                const data = await response.json().catch(() => ({}));
+                if (response.ok && data.success) showSuccess(); else showError();
+            } catch (err) {
+                showError();
+            } finally {
+                btnConfirm.disabled = false;
+            }
+        }
+
+        function showSuccess() {
+            iconEl.className = 'status-icon success';
+            iconEl.innerHTML = '<i class="fa-solid fa-check"></i>';
+            titleEl.textContent = t.successTitle;
+            msgEl.textContent = t.successMsg;
+            btnConfirm.style.display = 'none';
+        }
+
+        function showError() {
+            iconEl.className = 'status-icon error';
+            iconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            titleEl.textContent = t.errorTitle;
+            msgEl.textContent = t.errorMsg;
+            btnConfirm.style.display = 'none';
+        }
+
+        if (!email || !sig) showError();
+        btnConfirm.addEventListener('click', confirmSubscription);
+    </script>
+</body>
+</html>

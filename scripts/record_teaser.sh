@@ -22,7 +22,7 @@ set -euo pipefail
 # unlocked, logged in, and placed on Home in the target app language.
 # ==============================================================================
 
-REPO_DIR="/chemin/vers/OrharWebsite/repo"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)"
 ASSETS_DIR="$REPO_DIR/assets"
 TMP_DIR="/tmp/orhar-teaser-record"
 DEVICE_RAW="/sdcard/orhar_teaser_native.mp4"

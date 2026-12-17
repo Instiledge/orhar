@@ -29,3 +29,10 @@ Desktop.ini
 # Raw simulator captures are preserved in ../OrharAppImages; the website uses
 # the optimized WebP exports generated from them.
 screenshots/app-*-2026.png
+
+# Documents internes : à garder dans le dossier parent, jamais dans le dépôt public
+AUDIT_SITE*.md
+EMAILS_CONFORMITE*.md
+PASSATION*.md
+RAPPORT_PROGRESSION*.md
+TODO_LIST.md

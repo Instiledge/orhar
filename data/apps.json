@@ -12,7 +12,7 @@
         "Android",
         "iOS"
       ],
-      "icon": "/logo.png?v=ee79454e113d514a",
+      "icon": "/logo.png?v=d8d8d1114f14706f",
       "routes": {
         "home": "/{lang}/bible",
         "preview": "/{lang}/preview.html",
@@ -74,10 +74,10 @@
         "Android",
         "iOS"
       ],
-      "icon": "/assets/quest/quest-logo.webp?v=ee79454e113d514a",
-      "logoText": "/assets/quest/quest-logo-text.webp?v=ee79454e113d514a",
-      "mascot": "/assets/quest/mascot-lamp.webp?v=ee79454e113d514a",
-      "trailerThumb": "/assets/quest/quest-trailer-thumb.webp?v=ee79454e113d514a",
+      "icon": "/assets/quest/quest-logo.webp?v=d8d8d1114f14706f",
+      "logoText": "/assets/quest/quest-logo-text.webp?v=d8d8d1114f14706f",
+      "mascot": "/assets/quest/mascot-lamp.webp?v=d8d8d1114f14706f",
+      "trailerThumb": "/assets/quest/quest-trailer-thumb.webp?v=d8d8d1114f14706f",
       "trailers": {
         "en": "M1YNMJeorsU",
         "fr": "EB7XIiti0sY"
@@ -141,8 +141,8 @@
         "Android",
         "iOS"
       ],
-      "icon": "/assets/tts/tts-icon.webp?v=ee79454e113d514a",
-      "logo": "/assets/tts/tts-logo.webp?v=ee79454e113d514a",
+      "icon": "/assets/tts/tts-icon.webp?v=d8d8d1114f14706f",
+      "logo": "/assets/tts/tts-logo.webp?v=d8d8d1114f14706f",
       "routes": {
         "home": "/{lang}/tts",
         "download": "/{lang}/app.html"

@@ -4,7 +4,7 @@
     "seasonOrder": 1,
     "chapterId": "CH01_JOHN_6",
     "chapterNumber": 1,
-    "image": "/assets/quest/chapters/s01-ch01.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s01-ch01.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
@@ -22,17 +22,17 @@
     "seasonOrder": 2,
     "chapterId": "S02_CH02",
     "chapterNumber": 2,
-    "image": "/assets/quest/chapters/s02-ch02.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s02-ch02.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "Life Received",
-      "fr": "Une vie reçue",
-      "es": "Una vida recibida",
-      "de": "Empfangenes Leben",
-      "it": "Una vita ricevuta",
-      "pt": "Uma vida recebida",
-      "pl": "Dar życia"
+      "en": "Life Appears",
+      "fr": "La vie apparaît",
+      "es": "Aparece la vida",
+      "de": "Leben entsteht",
+      "it": "Appare la vita",
+      "pt": "A vida aparece",
+      "pl": "Pojawia się życie"
     }
   },
   {
@@ -40,17 +40,17 @@
     "seasonOrder": 3,
     "chapterId": "S03_CH03",
     "chapterNumber": 3,
-    "image": "/assets/quest/chapters/s03-ch03.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s03-ch03.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "Beneath the Starry Sky",
-      "fr": "Sous le ciel des étoiles",
-      "es": "Bajo el cielo estrellado",
-      "de": "Unter dem Sternenhimmel",
-      "it": "Sotto il cielo stellato",
-      "pt": "Sob o céu das estrelas",
-      "pl": "Pod gwiaździstym niebem"
+      "en": "Under the Stars",
+      "fr": "Sous les étoiles",
+      "es": "Bajo las estrellas",
+      "de": "Unter den Sternen",
+      "it": "Sotto le stelle",
+      "pt": "Sob as estrelas",
+      "pl": "Pod gwiazdami"
     }
   },
   {
@@ -58,14 +58,14 @@
     "seasonOrder": 4,
     "chapterId": "S04_CH04",
     "chapterNumber": 4,
-    "image": "/assets/quest/chapters/s04-ch04.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s04-ch04.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "Speaking and Persevering",
+      "en": "Speak and Persevere",
       "fr": "Parler et persévérer",
       "es": "Hablar y perseverar",
-      "de": "Sprechen und durchhalten",
+      "de": "Reden und ausharren",
       "it": "Parlare e perseverare",
       "pt": "Falar e perseverar",
       "pl": "Mówić i wytrwać"
@@ -76,17 +76,17 @@
     "seasonOrder": 5,
     "chapterId": "S05_CH05",
     "chapterNumber": 5,
-    "image": "/assets/quest/chapters/s05-ch05.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s05-ch05.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "Deborah Brings Justice",
+      "en": "Deborah Judges",
       "fr": "Débora rend justice",
       "es": "Débora hace justicia",
       "de": "Debora spricht Recht",
       "it": "Debora rende giustizia",
       "pt": "Débora faz justiça",
-      "pl": "Debora wymierza sprawiedliwość"
+      "pl": "Debora sądzi"
     }
   },
   {
@@ -94,17 +94,17 @@
     "seasonOrder": 6,
     "chapterId": "S06_CH06",
     "chapterNumber": 6,
-    "image": "/assets/quest/chapters/s06-ch06.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s06-ch06.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "A City to Gather",
-      "fr": "Une ville pour rassembler",
-      "es": "Una ciudad para reunir",
-      "de": "Eine Stadt, die versammelt",
-      "it": "Una città per radunare",
-      "pt": "Uma cidade para reunir",
-      "pl": "Miasto, które gromadzi"
+      "en": "The City of David",
+      "fr": "La cité de David",
+      "es": "La ciudad de David",
+      "de": "Die Stadt Davids",
+      "it": "La città di Davide",
+      "pt": "A cidade de Davi",
+      "pl": "Miasto Dawida"
     }
   },
   {
@@ -112,11 +112,11 @@
     "seasonOrder": 7,
     "chapterId": "S07_CH07",
     "chapterNumber": 7,
-    "image": "/assets/quest/chapters/s07-ch07.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s07-ch07.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "A Renewed Heart",
+      "en": "A renewed heart",
       "fr": "Un cœur renouvelé",
       "es": "Un corazón renovado",
       "de": "Ein erneuertes Herz",
@@ -130,16 +130,16 @@
     "seasonOrder": 8,
     "chapterId": "S08_CH08",
     "chapterNumber": 8,
-    "image": "/assets/quest/chapters/s08-ch08.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s08-ch08.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
       "en": "By the Jordan",
       "fr": "Au bord du Jourdain",
-      "es": "A orillas del Jordán",
+      "es": "Junto al Jordán",
       "de": "Am Jordan",
-      "it": "Sulle rive del Giordano",
-      "pt": "Às margens do Jordão",
+      "it": "Presso il Giordano",
+      "pt": "À beira do Jordão",
       "pl": "Nad Jordanem"
     }
   },
@@ -148,17 +148,17 @@
     "seasonOrder": 9,
     "chapterId": "S09_CH09",
     "chapterNumber": 9,
-    "image": "/assets/quest/chapters/s09-ch09.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s09-ch09.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "The Shepherd Seeks His Sheep",
-      "fr": "Le berger cherche sa brebis",
-      "es": "El pastor busca su oveja",
-      "de": "Der Hirte sucht sein Schaf",
-      "it": "Il pastore cerca la sua pecora",
-      "pt": "O pastor procura a sua ovelha",
-      "pl": "Pasterz szuka swojej owcy"
+      "en": "The shepherd searches",
+      "fr": "Le berger cherche",
+      "es": "El pastor busca",
+      "de": "Der Hirte sucht",
+      "it": "Il pastore cerca",
+      "pt": "O pastor procura",
+      "pl": "Pasterz szuka"
     }
   },
   {
@@ -166,16 +166,16 @@
     "seasonOrder": 10,
     "chapterId": "S10_CH10",
     "chapterNumber": 10,
-    "image": "/assets/quest/chapters/s10-ch10.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s10-ch10.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "Easter Morning",
+      "en": "Easter morning",
       "fr": "Le matin de Pâques",
       "es": "La mañana de Pascua",
       "de": "Der Ostermorgen",
       "it": "Il mattino di Pasqua",
-      "pt": "A manhã da Páscoa",
+      "pt": "A manhã de Páscoa",
       "pl": "Poranek wielkanocny"
     }
   },
@@ -184,17 +184,17 @@
     "seasonOrder": 11,
     "chapterId": "S11_CH11",
     "chapterNumber": 11,
-    "image": "/assets/quest/chapters/s11-ch11.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s11-ch11.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "Lydia Opens Her Home",
+      "en": "Lydia opens her house",
       "fr": "Lydie ouvre sa maison",
       "es": "Lidia abre su casa",
       "de": "Lydia öffnet ihr Haus",
       "it": "Lidia apre la sua casa",
       "pt": "Lídia abre a sua casa",
-      "pl": "Lidia otwiera swój dom"
+      "pl": "Lidia otwiera dom"
     }
   },
   {
@@ -202,17 +202,17 @@
     "seasonOrder": 12,
     "chapterId": "S12_CH12",
     "chapterNumber": 12,
-    "image": "/assets/quest/chapters/s12-ch12.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s12-ch12.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "A Hope That Holds",
-      "fr": "Une espérance qui tient",
-      "es": "Una esperanza que sostiene",
-      "de": "Eine Hoffnung, die trägt",
-      "it": "Una speranza che regge",
-      "pt": "Uma esperança que sustenta",
-      "pl": "Nadzieja, która trwa"
+      "en": "A steadfast hope",
+      "fr": "Une espérance solide",
+      "es": "Una esperanza firme",
+      "de": "Eine feste Hoffnung",
+      "it": "Una speranza salda",
+      "pt": "Uma esperança firme",
+      "pl": "Mocna nadzieja"
     }
   },
   {
@@ -220,14 +220,14 @@
     "seasonOrder": 13,
     "chapterId": "S13_CH13",
     "chapterNumber": 13,
-    "image": "/assets/quest/chapters/s13-ch13.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s13-ch13.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "Esther's Prayer",
-      "fr": "La prière d’Esther",
+      "en": "Esther's prayer",
+      "fr": "La prière d'Esther",
       "es": "La oración de Ester",
-      "de": "Esters Gebet",
+      "de": "Das Gebet Esters",
       "it": "La preghiera di Ester",
       "pt": "A oração de Ester",
       "pl": "Modlitwa Estery"
@@ -238,17 +238,17 @@
     "seasonOrder": 14,
     "chapterId": "S14_CH14",
     "chapterNumber": 14,
-    "image": "/assets/quest/chapters/s14-ch14.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s14-ch14.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "The Alabaster Flask",
-      "fr": "Le flacon d’albâtre",
+      "en": "The alabaster jar",
+      "fr": "Le flacon d'albâtre",
       "es": "El frasco de alabastro",
       "de": "Das Alabastergefäß",
-      "it": "L’alabastro di profumo",
+      "it": "Il vaso d'alabastro",
       "pt": "O frasco de alabastro",
-      "pl": "Alabastrowy flakonik"
+      "pl": "Alabastrowy flakon"
     }
   },
   {
@@ -256,17 +256,17 @@
     "seasonOrder": 15,
     "chapterId": "S15_CH15",
     "chapterNumber": 15,
-    "image": "/assets/quest/chapters/s15-ch15.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s15-ch15.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "Let Everything That Breathes Praise!",
-      "fr": "Que tout ce qui respire loue !",
-      "es": "¡Que todo lo que respira alabe!",
-      "de": "Alles, was Odem hat, lobe!",
-      "it": "Ogni vivente lodi!",
-      "pt": "Tudo o que respira louve!",
-      "pl": "Wszystko, co oddycha, niech chwali!"
+      "en": "Every breath praises",
+      "fr": "Tout souffle le loue",
+      "es": "Todo aliento lo alaba",
+      "de": "Jeder Atem lobt ihn",
+      "it": "Ogni respiro lo loda",
+      "pt": "Todo sopro o louva",
+      "pl": "Każdy oddech Go wielbi"
     }
   },
   {
@@ -274,17 +274,17 @@
     "seasonOrder": 16,
     "chapterId": "S16_CH01",
     "chapterNumber": 1,
-    "image": "/assets/quest/chapters/s16-ch01.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s16-ch01.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
-      "en": "The Treasure Hidden in the Field",
-      "fr": "Le trésor caché dans le champ",
-      "es": "El tesoro escondido en el campo",
-      "de": "Der im Acker verborgene Schatz",
-      "it": "Il tesoro nascosto nel campo",
-      "pt": "O tesouro escondido no campo",
-      "pl": "Skarb ukryty w roli"
+      "en": "Treasure in the field",
+      "fr": "Le trésor du champ",
+      "es": "Tesoro en el campo",
+      "de": "Ein Schatz im Acker",
+      "it": "Un tesoro nel campo",
+      "pt": "Tesouro no campo",
+      "pl": "Skarb na polu"
     }
   },
   {
@@ -292,16 +292,16 @@
     "seasonOrder": 17,
     "chapterId": "S17_CH02",
     "chapterNumber": 2,
-    "image": "/assets/quest/chapters/s17-ch02.webp?v=ee79454e113d514a",
+    "image": "/assets/quest/chapters/s17-ch02.webp?v=d8d8d1114f14706f",
     "width": 1200,
     "height": 400,
     "titles": {
       "en": "When Night Brings Fear",
       "fr": "Quand la nuit inquiète",
-      "es": "Cuando la noche inquieta",
-      "de": "Wenn die Nacht ängstigt",
-      "it": "Quando la notte inquieta",
-      "pt": "Quando a noite inquieta",
+      "es": "La noche inquieta",
+      "de": "Eine unruhige Nacht",
+      "it": "La notte inquieta",
+      "pt": "A noite inquieta",
       "pl": "Gdy noc niepokoi"
     }
   }

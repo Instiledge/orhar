@@ -61,6 +61,6 @@ export function brandDocument(template, code, page, title, description, body) {
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>`);
   head+=languages.map(lang=>`<link rel="alternate" hreflang="${lang}" href="https://orhar.com/${lang}/${page==='index'?'':page}">`).join('')+`<link rel="alternate" hreflang="x-default" href="https://orhar.com/en/${page==='index'?'':page}">`;
   const skip={en:'Skip to content',fr:'Aller au contenu',es:'Ir al contenido',de:'Zum Inhalt springen',it:'Vai al contenuto',pt:'Ir para o conteúdo',pl:'Przejdź do treści'}[code];
-  const script=template.match(/<script src="\/site\.js\?v=\d+" defer><\/script>/)?.[0] || '<script src="/site.js?v=46" defer></script>';
+  const script=template.match(/<script src="\/site\.js\?v=\d+" defer><\/script>/)?.[0] || '<script src="/site.js?v=47" defer></script>';
   return `${head}</head><body class="${page==='index'?'brand-home':'brand-page'}"><a class="skip-link" href="#main">${skip}</a>${header(code,page)}<main id="main">${body}</main>${footer(code,page)}${script}</body></html>`;
 }

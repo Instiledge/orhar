@@ -348,11 +348,18 @@
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (serviceWorkerReloaded) return;
       serviceWorkerReloaded = true;
+      // At most one automatic reload per 60 s: prevents a reload loop (flicker) when two
+      // worker versions replace each other, and never reloads while a verification widget runs.
+      try {
+        const last = Number(sessionStorage.getItem('orhar_sw_reload') || 0);
+        if (Date.now() - last < 60000) return;
+        sessionStorage.setItem('orhar_sw_reload', String(Date.now()));
+      } catch (_) { return; }
       window.location.reload();
     });
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('/service-worker.js?v=45', { updateViaCache: 'none' })
+        .register('/service-worker.js?v=46', { updateViaCache: 'none' })
         .then(registration => registration.update())
         .catch(() => {});
     });

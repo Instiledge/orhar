@@ -45,3 +45,14 @@ Backend commun : projet Firebase `parobible-app` (fonctions dans `OrharAppProjec
 
 ## 6. Bonnes pratiques marché déjà respectées
 Désinscription un clic (RFC 8058) + en-têtes `List-Unsubscribe`, lien signé, double opt-in avec preuve, e-mails multilingues, texte brut en alternative, expéditeur identifié, aucune donnée sensible dans les e-mails, limitation du débit, réponse neutre (pas d'énumération d'adresses).
+
+---
+## Mise à jour du 17/12/2026 (soir) — inscription en un clic
+
+- **Double opt-in abandonné** au profit d'un clic unique + e-mail de bienvenue (notification, pas vérification). Preuve de consentement conservée (date, méthode `website_single_opt_in_notified_v1`, empreinte d'IP, source).
+- **Anti-doublon** : adresse déjà active → aucune modification, aucun e-mail, réponse identique (pas de fuite d'information). Adresse précédemment désinscrite ou en attente → e-mail « confirmez » (1 par heure), la réinscription exige un clic (empêche un tiers de réinscrire quelqu'un qui s'est désabonné). Limite 5 inscriptions/heure/IP conservée.
+- **Fonctions déployées sur `parobible-app`** : `subscribeNewsletter`, `confirmNewsletter`, `onContactSubmissionCreated` (accusé de réception, 1/adresse/24 h), `purgeStaleNewsletterAndContactData` (quotidienne : inscriptions « pending » > 30 j, compteurs expirés, demandes de contact traitées > 12 mois).
+- **Règles Firestore déployées** : un abonnement actif depuis l'app exige un e-mail vérifié (`email_verified`). Index `newsletter_subscribers(status, consentRequestedAt)` et `contact_submissions(status, createdAt)` ajoutés.
+- **Pages** `unsubscribe` et `newsletter-confirm` : en-tête et pied de page du site.
+- **Bandeau e-mail** : nouvelle adresse `/email/orhar-email-bandeau-v2.jpg` (l'ancienne reste en 404 dans le cache du CDN GitHub Pages pour 31 jours). Mise à jour faite dans les 5 copies de `orharEmailLayout.js` ; seules les fonctions Bible d'inscription/contact sont déployées avec la v2.
+- **Non couvert** : vérification anti-robot Turnstile côté serveur (nécessite une clé secrète Cloudflare à créer par le propriétaire) ; abonnés historiques conservés tels quels (base légale : consentement donné dans l'app/sur le site avant ce changement).

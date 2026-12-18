@@ -4,7 +4,7 @@
     "app": "orhar-bible",
     "language": "en",
     "title": "Orhar: Bible & Meditation — Official Trailer",
-    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=d8d8d1114f14706f",
+    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=6e90345b27c7794d",
     "youtubeId": "fNi7sGjaggc"
   },
   {
@@ -12,7 +12,7 @@
     "app": "orhar-bible",
     "language": "fr",
     "title": "Orhar : Bible & Méditation — Bande-annonce officielle",
-    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=d8d8d1114f14706f",
+    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=6e90345b27c7794d",
     "youtubeId": "P_6lkrU7Kgw"
   },
   {
@@ -20,7 +20,7 @@
     "app": "orhar-bible",
     "language": "es",
     "title": "Orhar: Biblia y meditación — Tráiler oficial",
-    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=d8d8d1114f14706f",
+    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=6e90345b27c7794d",
     "youtubeId": "tCtuZihGFKA"
   },
   {
@@ -28,7 +28,7 @@
     "app": "orhar-bible",
     "language": "de",
     "title": "Orhar: Bibel & Meditation — Offizieller Trailer",
-    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=d8d8d1114f14706f",
+    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=6e90345b27c7794d",
     "youtubeId": "KvmigNRf0yo"
   },
   {
@@ -36,7 +36,7 @@
     "app": "orhar-bible",
     "language": "it",
     "title": "Orhar: Bibbia e meditazione — Trailer ufficiale",
-    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=d8d8d1114f14706f",
+    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=6e90345b27c7794d",
     "youtubeId": "X7C1r_L2hdc"
   },
   {
@@ -44,7 +44,7 @@
     "app": "orhar-bible",
     "language": "pt",
     "title": "Orhar: Bíblia e meditação — Trailer oficial",
-    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=d8d8d1114f14706f",
+    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=6e90345b27c7794d",
     "youtubeId": "OZ6VVpJZ-zY"
   },
   {
@@ -52,7 +52,7 @@
     "app": "orhar-bible",
     "language": "pl",
     "title": "Orhar: Biblia i medytacja — Oficjalny zwiastun",
-    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=d8d8d1114f14706f",
+    "thumbnail": "/assets/videos/bible-trailer-thumb.webp?v=6e90345b27c7794d",
     "youtubeId": "VLoYJcnnE-c"
   },
   {
@@ -60,13 +60,13 @@
     "app": "orhar-quest",
     "language": "fr",
     "title": "Orhar Quest — Les Gestes de la Parole",
-    "thumbnail": "/assets/quest/quest-trailer-thumb.webp?v=d8d8d1114f14706f"
+    "thumbnail": "/assets/quest/quest-trailer-thumb.webp?v=6e90345b27c7794d"
   },
   {
     "id": "quest-en",
     "app": "orhar-quest",
     "language": "en",
     "title": "Orhar Quest — Discover Bible Stories Through Play",
-    "thumbnail": "/assets/quest/quest-trailer-thumb.webp?v=d8d8d1114f14706f"
+    "thumbnail": "/assets/quest/quest-trailer-thumb.webp?v=6e90345b27c7794d"
   }
 ]

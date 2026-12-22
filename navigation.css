@@ -21,7 +21,7 @@
   font: 600 .9rem/1.35 var(--body, 'Work Sans', sans-serif);
 }
 .site-header .nav .nav-apps-panel a:hover, .site-header .nav .nav-apps-panel a:focus-visible { background: rgba(255,255,255,.08); }
-.site-header .nav .nav-apps-panel img { width: 36px; height: 36px; object-fit: contain; border-radius: 9px; background: #fffaf0; flex: 0 0 36px; }
+.site-header .nav .nav-apps-panel img { width: 36px; height: 36px; object-fit: cover; border-radius: 24%; background: #fffaf0; flex: 0 0 36px; }
 .site-header .nav .nav-apps-panel small { display: block; margin-top: 3px; color: #d5b77d; font-size: .68rem; font-weight: 400; }
 .site-header .nav .nav-apps-panel .nav-apps-all { justify-content: space-between; margin-top: 6px; border-top: 1px solid rgba(255,255,255,.12); border-radius: 0 0 12px 12px; color: #d5b77d; }
 .site-header .nav > a[aria-current="page"] { color: #dfc58d; }

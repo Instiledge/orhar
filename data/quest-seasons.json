@@ -2,7 +2,7 @@
   {
     "id": "season_1",
     "order": 1,
-    "image": "/assets/quest/journeys/season_1.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_1.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "Les Gestes de Confiance",
       "en": "Gestures of Trust",
@@ -18,7 +18,7 @@
   {
     "id": "season_2",
     "order": 2,
-    "image": "/assets/quest/journeys/season_2.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_2.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "Au commencement",
       "en": "In the Beginning",
@@ -34,7 +34,7 @@
   {
     "id": "season_3",
     "order": 3,
-    "image": "/assets/quest/journeys/season_3.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_3.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "La Promesse en Marche",
       "en": "The Promise on the Way",
@@ -50,7 +50,7 @@
   {
     "id": "season_4",
     "order": 4,
-    "image": "/assets/quest/journeys/season_4.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_4.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "Libres pour Servir",
       "en": "Free to Serve",
@@ -66,7 +66,7 @@
   {
     "id": "season_5",
     "order": 5,
-    "image": "/assets/quest/journeys/season_5.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_5.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "La Terre Reçue",
       "en": "The Promised Land",
@@ -82,7 +82,7 @@
   {
     "id": "season_6",
     "order": 6,
-    "image": "/assets/quest/journeys/season_6.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_6.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "Le Cœur et le Royaume",
       "en": "The Heart and the Kingdom",
@@ -98,7 +98,7 @@
   {
     "id": "season_7",
     "order": 7,
-    "image": "/assets/quest/journeys/season_7.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_7.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "Le Feu et la Voix",
       "en": "The Fire and the Voice",
@@ -114,7 +114,7 @@
   {
     "id": "season_8",
     "order": 8,
-    "image": "/assets/quest/journeys/season_8.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_8.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "Une Joie pour Tous",
       "en": "A Joy for All",
@@ -130,7 +130,7 @@
   {
     "id": "season_9",
     "order": 9,
-    "image": "/assets/quest/journeys/season_9.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_9.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "La Parole Vivante",
       "en": "The Living Word",
@@ -146,7 +146,7 @@
   {
     "id": "season_10",
     "order": 10,
-    "image": "/assets/quest/journeys/season_10.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_10.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "La Pâque Accomplie",
       "en": "The Passover Fulfilled",
@@ -162,7 +162,7 @@
   {
     "id": "season_11",
     "order": 11,
-    "image": "/assets/quest/journeys/season_11.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_11.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "L'Esprit et la Route",
       "en": "The Spirit and the Road",
@@ -178,7 +178,7 @@
   {
     "id": "season_12",
     "order": 12,
-    "image": "/assets/quest/journeys/season_12.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_12.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "Vivre en Église",
       "en": "Living as Community",
@@ -194,7 +194,7 @@
   {
     "id": "season_13",
     "order": 13,
-    "image": "/assets/quest/journeys/season_13.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_13.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "La Sagesse Partagée",
       "en": "Shared Wisdom",
@@ -210,7 +210,7 @@
   {
     "id": "season_14",
     "order": 14,
-    "image": "/assets/quest/journeys/season_14.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_14.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "Les Voix de la Fidélité",
       "en": "Voices of Faithfulness",
@@ -226,7 +226,7 @@
   {
     "id": "season_15",
     "order": 15,
-    "image": "/assets/quest/journeys/season_15.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_15.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "Le Souffle des Psaumes",
       "en": "Breath of the Psalms",
@@ -242,7 +242,7 @@
   {
     "id": "season_16",
     "order": 16,
-    "image": "/assets/quest/journeys/season_16.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_16.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "Les Trésors du Royaume",
       "en": "Treasures of the Kingdom",
@@ -258,7 +258,7 @@
   {
     "id": "season_17",
     "order": 17,
-    "image": "/assets/quest/journeys/season_17.webp?v=1c851302925bfb1c",
+    "image": "/assets/quest/journeys/season_17.webp?v=cd2177277f853cdc",
     "titles": {
       "fr": "Des mots pour prier",
       "en": "Words to Pray",

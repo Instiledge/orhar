@@ -119,7 +119,7 @@
   {
     "id": 4359,
     "originalId": "4359|II|E|40|intermediate|MCQ",
-    "question": "What title does a young man give Jesus in Matthew 19?",
+    "question": "What title does a young man give Jesus?",
     "difficulty": "intermediate",
     "questionType": "MCQ",
     "sectionCode": "II",
@@ -309,7 +309,7 @@
     "createdAt": "2026-04-14T01:53:38.712819Z",
     "answers": [
       {
-        "text": "To the Mount of Olives",
+        "text": "Into the city of Jericho",
         "correct": false
       },
       {
@@ -714,7 +714,7 @@
   {
     "id": 4846,
     "originalId": "4846|II|E|44|beginner|MCQ",
-    "question": "Where did Jesus appear to the disciples after His resurrection according to John 21?",
+    "question": "Where does the risen Jesus appear to the disciples who had gone fishing?",
     "difficulty": "beginner",
     "questionType": "MCQ",
     "sectionCode": "II",
@@ -761,7 +761,7 @@
   {
     "id": 4229,
     "originalId": "4229|II|E|39|advanced|MCQ",
-    "question": "Which two animal qualities did Jesus use to describe the attitude His disciples should adopt toward persecution?",
+    "question": "Which two animals does Jesus give as examples?",
     "difficulty": "advanced",
     "questionType": "MCQ",
     "sectionCode": "II",
@@ -771,19 +771,19 @@
     "createdAt": "2026-04-14T01:53:38.709385Z",
     "answers": [
       {
-        "text": "Eagles among serpents",
+        "text": "The lion and the eagle",
         "correct": false
       },
       {
-        "text": "Lions among lambs",
+        "text": "The fox and the ox",
         "correct": false
       },
       {
-        "text": "Sheep among wolves",
+        "text": "The serpent and the dove",
         "correct": true
       },
       {
-        "text": "Doves among foxes",
+        "text": "The lamb and the bear",
         "correct": false
       }
     ],
@@ -865,7 +865,7 @@
         "correct": false
       },
       {
-        "text": "Jealousy",
+        "text": "Laziness",
         "correct": true
       },
       {

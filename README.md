@@ -1,6 +1,6 @@
 # ORHAR — The Mountain of Light ⛰️✨
 
-The localized entrance now presents the **ORHAR brand**. **Orhar Bible** is the flagship application at `/[lang]/bible`; **Orhar Quest** (in internal testing) is at `/[lang]/quest` and **Orhar TTS** (ready) at `/[lang]/tts`. Orhar Bible is ready, with internal testing next. Their galleries, demos, audio previews and trailers remain accessible through the shared application hierarchy.
+The localized entrance now presents the **ORHAR brand**. **Orhar Bible** is the flagship application at `/[lang]/bible`; **Orhar Quest** is at `/[lang]/quest` and **Orhar TTS** at `/[lang]/tts`; both are available on Google Play. Orhar Bible is in internal testing. Their galleries, demos, audio previews and trailers remain accessible through the shared application hierarchy.
 
 Local preview with production-style clean URLs and audio/video range requests:
 
@@ -33,7 +33,7 @@ Use only approved brand assets in website data registries.
   <p>
     <a href="https://orhar.com"><strong>orhar.com</strong></a> • 
     <a href="#-languages">7 Languages</a> • 
-    <a href="#-features">Version 1.3</a> • 
+    <a href="#-features">Features</a> • 
     <a href="LICENSE">MIT License</a>
   </p>
 </div>
@@ -91,7 +91,7 @@ The website is fully translated into **7 languages** with 100% feature and scree
 
 ---
 
-## ✨ Key Features (ORHAR 1.3)
+## ✨ Key Features
 
 - **📖 Scripture & Daily Verse Carousel**: Interactive Bible verse carousel with copy-to-clipboard, native social sharing, and read-tracking checkmarks.
 - **🎨 Dark / Light Theme & 4 Color Palettes**: Smooth theme engine with persistent user preferences saved across visits.
@@ -198,7 +198,10 @@ To keep the GitHub repository and GitHub Pages site lightweight and fast:
 
 ## 📱 Mobile Application
 
-The Android package identifiers are `com.orhar.bible` and `com.orhar.quest`. Both applications are currently in development; store availability is configured through the application catalogue when a release is ready.
+- [Orhar Quest](https://play.google.com/store/apps/details?id=com.orhar.quest) (`com.orhar.quest`) and [Orhar TTS](https://play.google.com/store/apps/details?id=org.orhar.tts) (`org.orhar.tts`) are available on Google Play.
+- Orhar Bible (`com.orhar.bible`) is in internal testing.
+
+Store links are set in `data/play-links.json`.
 
 ---
 
@@ -217,7 +220,7 @@ The Android package identifiers are `com.orhar.bible` and `com.orhar.quest`. Bot
 | 🌐 **Official Website** | [orhar.com](https://orhar.com) |
 | 📧 **Contact & Support** | [contact@orhar.com](mailto:contact@orhar.com) |
 | 🔒 **Security Inquiries** | [contact@orhar.com](mailto:contact@orhar.com) |
-| 📱 **Applications** | In development — see the application catalogue for launch updates. |
+| 📱 **Applications** | Orhar Quest and Orhar TTS on Google Play; Orhar Bible in internal testing. |
 
 ---
 

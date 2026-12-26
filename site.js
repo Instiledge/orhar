@@ -322,7 +322,7 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('/service-worker.js?v=ae2407fe6382ef98', { scope: '/', updateViaCache: 'none' })
+        .register('/service-worker.js?v=8f08ef7570e56f4a', { scope: '/', updateViaCache: 'none' })
         .then(registration => registration.update())
         .catch(() => {});
     });
@@ -808,7 +808,7 @@
       ['/terms', f[7], 'terms'],
       ['/licenses', f[8], 'licenses']
     ];
-    return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${footerLocale}/"><img src="/assets/brand/orhar-mark.webp?v=ae2407fe6382ef98" alt=""><img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp?v=ae2407fe6382ef98" alt="ORHAR" width="768" height="134"></a><p>${f[0]}</p><p class="footer-verse">« ${v[0]} » <span class="footer-verse-ref">— ${v[1]}</span></p><span class="footer-script">אוֹר הַר · The Mountain of Light</span></div><nav class="footer-links" aria-label="${f[1]}">${footerLinks.map(([url,label,icon]) => `<a href="${url}">${svg(icon)}<span>${label}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© 2026 ORHAR. ${f[9]}</span><span>אוֹר הַר</span></div></div>`;
+    return `<div class="section-inner"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/${footerLocale}/"><img src="/assets/brand/orhar-mark.webp?v=8f08ef7570e56f4a" alt=""><img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp?v=8f08ef7570e56f4a" alt="ORHAR" width="768" height="134"></a><p>${f[0]}</p><p class="footer-verse">« ${v[0]} » <span class="footer-verse-ref">— ${v[1]}</span></p><span class="footer-script">אוֹר הַר · The Mountain of Light</span></div><nav class="footer-links" aria-label="${f[1]}">${footerLinks.map(([url,label,icon]) => `<a href="${url}">${svg(icon)}<span>${label}</span></a>`).join('')}</nav></div><div class="footer-bottom"><span>© 2026 ORHAR. ${f[9]}</span><span>אוֹר הַר</span></div></div>`;
   }
   const footerContainer = document.querySelector('#footer-container');
   const footerElement = document.querySelector('.site-footer') || document.querySelector('body > footer');
@@ -851,7 +851,7 @@
       }
       renderFooter();
     }
-    const chromeReady = fetch('/data/site-chrome.json?v=ae2407fe6382ef98').then(response => response.ok ? response.json() : null).then(data => {
+    const chromeReady = fetch('/data/site-chrome.json?v=8f08ef7570e56f4a').then(response => response.ok ? response.json() : null).then(data => {
       sharedChromeData = data;
       if (data) applySharedChrome();
     }).catch(() => {});

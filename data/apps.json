@@ -7,12 +7,12 @@
     {
       "id": "orhar-bible",
       "packageId": "com.orhar.bible",
-      "status": "ready",
+      "status": "internal-testing",
       "platforms": [
         "Android",
         "iOS"
       ],
-      "icon": "/logo.png?v=ae2407fe6382ef98",
+      "icon": "/logo.png?v=8f08ef7570e56f4a",
       "routes": {
         "home": "/{lang}/bible",
         "preview": "/{lang}/preview.html",
@@ -26,58 +26,57 @@
           "tag": "Flagship App · Android & iOS",
           "description": "Offline Bible reading, liturgy, guided prayers, flexible plans, SianAQuiz, and contemplative Masterpieces.",
           "discover": "Explore Orhar Bible",
-          "status": "Ready · internal testing next"
+          "status": "In internal testing"
         },
         "fr": {
           "tag": "Application phare · Android & iOS",
           "description": "Lecture biblique hors ligne, liturgie, prières guidées, plans flexibles, SianAQuiz et Masterpieces contemplatifs.",
           "discover": "Découvrir Orhar Bible",
-          "status": "Prête · test interne à venir"
+          "status": "En test interne"
         },
         "es": {
           "tag": "App principal · Android & iOS",
           "description": "Lectura bíblica sin conexión, liturgia, oraciones guiadas, planes flexibles, SianAQuiz y Masterpieces contemplativos.",
           "discover": "Explorar Orhar Bible",
-          "status": "Lista · pruebas internas próximamente"
+          "status": "En pruebas internas"
         },
         "de": {
           "tag": "Haupt-App · Android & iOS",
           "description": "Offline-Bibellektüre, Liturgie, geführte Gebete, flexible Lesepläne, SianAQuiz und kontemplative Masterpieces.",
           "discover": "Orhar Bible entdecken",
-          "status": "Fertig · interner Test folgt"
+          "status": "Im internen Test"
         },
         "it": {
           "tag": "App principale · Android & iOS",
           "description": "Lettura biblica offline, liturgia, preghiere guidate, piani flessibili, SianAQuiz e Masterpieces contemplativi.",
           "discover": "Scopri Orhar Bible",
-          "status": "Pronta · test interno a breve"
+          "status": "In test interno"
         },
         "pt": {
           "tag": "App principal · Android & iOS",
           "description": "Leitura bíblica offline, liturgia, orações guiadas, planos flexíveis, SianAQuiz e Masterpieces contemplativos.",
           "discover": "Explorar Orhar Bible",
-          "status": "Pronta · teste interno em breve"
+          "status": "Em teste interno"
         },
         "pl": {
           "tag": "Główna aplikacja · Android i iOS",
           "description": "Czytanie Biblii offline, liturgia, prowadzone modlitwy, elastyczne plany, SianAQuiz i kontemplacyjne Masterpieces.",
           "discover": "Poznaj Orhar Bible",
-          "status": "Gotowa · wkrótce testy wewnętrzne"
+          "status": "W testach wewnętrznych"
         }
       }
     },
     {
       "id": "orhar-quest",
       "packageId": "com.orhar.quest",
-      "status": "internal-testing",
+      "status": "available",
       "platforms": [
-        "Android",
-        "iOS"
+        "Android"
       ],
-      "icon": "/assets/quest/quest-logo.webp?v=ae2407fe6382ef98",
-      "logoText": "/assets/quest/quest-logo-text.webp?v=ae2407fe6382ef98",
-      "mascot": "/assets/quest/mascot-lamp.webp?v=ae2407fe6382ef98",
-      "trailerThumb": "/assets/quest/quest-trailer-thumb.webp?v=ae2407fe6382ef98",
+      "icon": "/assets/quest/quest-logo.webp?v=8f08ef7570e56f4a",
+      "logoText": "/assets/quest/quest-logo-text.webp?v=8f08ef7570e56f4a",
+      "mascot": "/assets/quest/mascot-lamp.webp?v=8f08ef7570e56f4a",
+      "trailerThumb": "/assets/quest/quest-trailer-thumb.webp?v=8f08ef7570e56f4a",
       "trailers": {
         "en": "M1YNMJeorsU",
         "fr": "EB7XIiti0sY"
@@ -93,56 +92,55 @@
           "tag": "Narrative Puzzle Game · Family",
           "description": "Gestures of the Word — explore Bible stories together through illustrated scenes, Scripture passages, and hands-on puzzles.",
           "discover": "Discover Orhar Quest",
-          "status": "In internal testing"
+          "status": "Available on Google Play"
         },
         "fr": {
           "tag": "Jeu de puzzle narratif · Famille",
           "description": "Les Gestes de la Parole — explorez les récits bibliques en famille à travers des scènes illustrées et des puzzles tactiles.",
           "discover": "Découvrir Orhar Quest",
-          "status": "En test interne"
+          "status": "Disponible sur Google Play"
         },
         "es": {
           "tag": "Rompecabezas narrativo · Familia",
           "description": "Los Gestos de la Palabra — explora en familia los relatos bíblicos mediante escenas ilustradas y rompecabezas táctiles.",
           "discover": "Descubrir Orhar Quest",
-          "status": "En pruebas internas"
+          "status": "Disponible en Google Play"
         },
         "de": {
           "tag": "Narratives Rätselspiel · Familie",
           "description": "Die Gesten des Wortes — entdeckt als Familie biblische Geschichten durch illustrierte Szenen und Rätsel zum Anfassen.",
           "discover": "Orhar Quest entdecken",
-          "status": "Im internen Test"
+          "status": "Verfügbar bei Google Play"
         },
         "it": {
           "tag": "Puzzle narrativo · Famiglia",
           "description": "I Gesti della Parola — scoprite in famiglia i racconti della Bibbia attraverso scene illustrate e puzzle tattili.",
           "discover": "Scopri Orhar Quest",
-          "status": "In test interno"
+          "status": "Disponibile su Google Play"
         },
         "pt": {
           "tag": "Puzzle narrativo · Família",
           "description": "Os Gestos da Palavra — descobre em família os relatos da Bíblia com cenas ilustradas e puzzles táteis.",
           "discover": "Descobrir Orhar Quest",
-          "status": "Em teste interno"
+          "status": "Disponível no Google Play"
         },
         "pl": {
           "tag": "Narracyjna gra logiczna · Rodzina",
           "description": "Gesty Słowa — odkrywajcie wspólnie historie biblijne dzięki ilustrowanym scenom i dotykowym łamigłówkom.",
           "discover": "Odkryj Orhar Quest",
-          "status": "W testach wewnętrznych"
+          "status": "Dostępna w Google Play"
         }
       }
     },
     {
       "id": "orhar-tts",
       "packageId": "org.orhar.tts",
-      "status": "ready",
+      "status": "available",
       "platforms": [
-        "Android",
-        "iOS"
+        "Android"
       ],
-      "icon": "/assets/tts/tts-icon.webp?v=ae2407fe6382ef98",
-      "logo": "/assets/tts/tts-logo.webp?v=ae2407fe6382ef98",
+      "icon": "/assets/tts/tts-icon.webp?v=8f08ef7570e56f4a",
+      "logo": "/assets/tts/tts-logo.webp?v=8f08ef7570e56f4a",
       "routes": {
         "home": "/{lang}/tts",
         "download": "/{lang}/app.html"
@@ -151,46 +149,46 @@
       "featured": false,
       "locales": {
         "en": {
-          "tag": "Offline voice engine · Android & iOS",
+          "tag": "Offline voice engine · Android",
           "description": "Voices that read any text aloud, entirely on your phone. On Android, Orhar TTS becomes your speech engine, offline and private.",
           "discover": "Discover Orhar TTS",
-          "status": "Ready"
+          "status": "Available on Google Play"
         },
         "fr": {
-          "tag": "Moteur vocal hors ligne · Android & iOS",
+          "tag": "Moteur vocal hors ligne · Android",
           "description": "Des voix qui lisent n’importe quel texte à voix haute, entièrement sur votre téléphone. Sur Android, Orhar TTS devient votre moteur vocal, hors ligne et privé.",
           "discover": "Découvrir Orhar TTS",
-          "status": "Prête"
+          "status": "Disponible sur Google Play"
         },
         "es": {
-          "tag": "Motor de voz sin conexión · Android & iOS",
+          "tag": "Motor de voz sin conexión · Android",
           "description": "Voces que leen cualquier texto en voz alta, por completo en tu teléfono. En Android, Orhar TTS se convierte en tu motor de voz, sin conexión y privado.",
           "discover": "Descubrir Orhar TTS",
-          "status": "Lista"
+          "status": "Disponible en Google Play"
         },
         "de": {
-          "tag": "Offline-Sprachengine · Android & iOS",
+          "tag": "Offline-Sprachengine · Android",
           "description": "Stimmen, die jeden Text vorlesen – komplett auf deinem Telefon. Unter Android wird Orhar TTS deine Sprachengine, offline und privat.",
           "discover": "Orhar TTS entdecken",
-          "status": "Fertig"
+          "status": "Verfügbar bei Google Play"
         },
         "it": {
-          "tag": "Motore vocale offline · Android & iOS",
+          "tag": "Motore vocale offline · Android",
           "description": "Voci che leggono qualsiasi testo ad alta voce, interamente sul tuo telefono. Su Android, Orhar TTS diventa il tuo motore vocale, offline e privato.",
           "discover": "Scopri Orhar TTS",
-          "status": "Pronta"
+          "status": "Disponibile su Google Play"
         },
         "pt": {
-          "tag": "Motor de voz offline · Android & iOS",
+          "tag": "Motor de voz offline · Android",
           "description": "Vozes que leem qualquer texto em voz alta, inteiramente no teu telemóvel. No Android, o Orhar TTS torna-se o teu motor de voz, offline e privado.",
           "discover": "Descobrir Orhar TTS",
-          "status": "Pronta"
+          "status": "Disponível no Google Play"
         },
         "pl": {
-          "tag": "Silnik głosowy offline · Android i iOS",
+          "tag": "Silnik głosowy offline · Android",
           "description": "Głosy czytające dowolny tekst na głos, w całości na Twoim telefonie. Na Androidzie Orhar TTS staje się Twoim silnikiem mowy – offline i prywatnie.",
           "discover": "Poznaj Orhar TTS",
-          "status": "Gotowa"
+          "status": "Dostępna w Google Play"
         }
       }
     }

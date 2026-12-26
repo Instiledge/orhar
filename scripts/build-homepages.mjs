@@ -1,5 +1,5 @@
 import {productCopy} from './product-copy.mjs';
-import { playButton } from './play-links.mjs';
+import { playButton, playUrl } from './play-links.mjs';
 const announceLabel = { en:'Be notified of announcements', fr:'Être prévenu des annonces', es:'Avisarme de los anuncios', de:'Über Ankündigungen benachrichtigen', it:'Avvisami degli annunci', pt:'Avisar dos anúncios', pl:'Powiadom o ogłoszeniach' };
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -17,7 +17,7 @@ const locales = {
     lang: 'English', nav: ['Experience', 'Daily life', 'Features', 'News'],
     eyebrow: 'Scripture · Prayer · Growth', title: 'Your faith,', accent: 'every day.',
     hero: 'ORHAR brings the Bible, the liturgy, prayer, spiritual reading and meaningful progress together in one calm, multilingual companion.',
-    actions: ['Discover the experience', 'Get ORHAR'], status: ['Version 1.3', '7 interface languages', 'Offline Bible reading'],
+    actions: ['Discover the experience', 'Get ORHAR'], status: ['7 interface languages', 'Offline Bible reading'],
     facts: [['5', 'essential spaces'], ['7', 'interface languages'], ['9', 'visual themes'], ['1', 'daily spiritual rhythm']],
     journey: ['One app. A complete spiritual rhythm.', 'Open ORHAR for a verse, stay for a reading, a prayer, a plan or a moment of quiet. Each space supports a different step of the same journey.'],
     paths: [
@@ -32,14 +32,14 @@ const locales = {
     featureTitle: ['Built for a life of faith', 'Rich enough to grow with you, quiet enough to use every day.'],
     features: [['Daily home', 'Verse, quotation and liturgical readings for the day.'], ['Bible versions', 'Choose the translation and edition that suit your reading.'], ['Bible reading', 'Focused reading, search and offline access.'], ['My Path', 'A daily liturgical path with readings and prayer.'], ['ParoBible', 'Explore Scripture, Catechism and recent passages.'], ['Reading plans', 'Build or download a plan and follow it at your pace.'], ['SianAQuiz', 'Levels, streaks, rankings and custom quizzes.'], ['System voices', 'Listen with the voices available on your device.'], ['Soundscapes', 'Original contemplative soundscapes for prayer and reading.'], ['Spiritual books', 'Read a curated library of spiritual works.'], ['Meditbrary', 'Guided meditation and exercises for quiet reflection.'], ['Prayer', 'Return to prayers for different moments and needs.'], ['Personal space', 'Guest mode, profiles, premium and family options.']],
     theme: ['A space that feels like yours', 'Choose light or dark mode, tune text for comfort and select from nine color worlds drawn directly from ORHAR.', 'Default'],
-    release: ['Current app', '1.3', 'The website now reflects the real ORHAR experience.', 'This update is grounded in the current application: its five main spaces, daily content, spiritual library, voice experience and account options.', ['Explore the gallery', 'Read the latest news']],
+    release: ['Current app', 'Orhar Bible', 'The website now reflects the real ORHAR experience.', 'This update is grounded in the current application: its five main spaces, daily content, spiritual library, voice experience and account options.', ['Explore the gallery', 'Read the latest news']],
     footer: 'The Mountain of Light — Scripture, prayer and growth in one place.', legal: ['Privacy', 'Terms', 'Licenses', 'Contact', 'App preview', 'GitHub'], copyright: 'All rights reserved.'
   },
   fr: {
     lang: 'Français', nav: ['Expérience', 'Au quotidien', 'Fonctionnalités', 'Actualité'],
     eyebrow: 'Écriture · Prière · Cheminement', title: 'Votre foi,', accent: 'chaque jour.',
     hero: 'ORHAR réunit la Bible, la liturgie, la prière, la lecture spirituelle et une progression porteuse de sens dans un compagnon serein et multilingue.',
-    actions: ['Découvrir l’expérience', 'Obtenir ORHAR'], status: ['Version 1.3', '7 langues d’interface', 'Lecture biblique hors ligne'],
+    actions: ['Découvrir l’expérience', 'Obtenir ORHAR'], status: ['7 langues d’interface', 'Lecture biblique hors ligne'],
     facts: [['5', 'espaces essentiels'], ['7', 'langues d’interface'], ['9', 'univers visuels'], ['1', 'rythme spirituel quotidien']],
     journey: ['Une app. Un rythme spirituel complet.', 'Ouvrez ORHAR pour un verset, poursuivez par une lecture, une prière, un plan ou un temps de silence. Chaque espace accompagne une étape du même chemin.'],
     paths: [
@@ -54,7 +54,7 @@ const locales = {
     featureTitle: ['Pensée pour une vie de foi', 'Assez riche pour grandir avec vous, assez paisible pour vous accompagner chaque jour.'],
     features: [['Accueil quotidien', 'Verset, pensée et lectures liturgiques du jour.'], ['Choix des Bibles', 'Sélectionnez la traduction et l’édition adaptées à votre lecture.'], ['Lecture biblique', 'Lecture attentive, recherche et accès hors ligne.'], ['Mon Chemin', 'Un parcours liturgique quotidien avec lectures et prière.'], ['ParoBible', 'Explorez l’Écriture, le Catéchisme et les passages récents.'], ['Plans de lecture', 'Créez ou téléchargez un plan et avancez à votre rythme.'], ['SianAQuiz', 'Niveaux, séries, classements et quiz personnalisés.'], ['Voix du système', 'Écoutez avec les voix disponibles sur votre appareil.'], ['Ambiances sonores', 'Paysages sonores contemplatifs originaux pour la prière et la lecture.'], ['Livres spirituels', 'Découvrez une bibliothèque de lectures spirituelles.'], ['Meditbrary', 'Méditations guidées et exercices pour se recueillir.'], ['Prières', 'Retrouvez des prières pour différents moments et besoins.'], ['Espace personnel', 'Mode invité, profil, Premium et options Famille.']],
     theme: ['Un espace qui vous ressemble', 'Choisissez le mode clair ou sombre, adaptez la lecture et sélectionnez l’un des neuf univers colorés issus directement d’ORHAR.', 'Défaut'],
-    release: ['App actuelle', '1.3', 'Le site reflète désormais l’expérience ORHAR réelle.', 'Cette mise à jour s’appuie sur l’application actuelle : ses cinq espaces, ses contenus quotidiens, sa bibliothèque spirituelle, ses voix et ses options de compte.', ['Explorer la galerie', 'Lire l’actualité']],
+    release: ['App actuelle', 'Orhar Bible', 'Le site reflète désormais l’expérience ORHAR réelle.', 'Cette mise à jour s’appuie sur l’application actuelle : ses cinq espaces, ses contenus quotidiens, sa bibliothèque spirituelle, ses voix et ses options de compte.', ['Explorer la galerie', 'Lire l’actualité']],
     footer: 'La Montagne de Lumière — Écriture, prière et cheminement en un seul lieu.', legal: ['Confidentialité', 'Conditions', 'Licences', 'Contact', 'Aperçu de l’app', 'GitHub'], copyright: 'Tous droits réservés.'
   }
 };
@@ -619,7 +619,7 @@ function renderBible(code, t) {
         "url": "https://orhar.com",
         "logo": "https://orhar.com/assets/brand/orhar-mark-tile.png",
         "sameAs": [
-          "https://play.google.com/store/apps/details?id=com.orhar.bible",
+          ...registry.apps.map(app => playUrl(app.id)).filter(Boolean),
           registry.universe.youtubeUrl
         ]
       },
@@ -657,7 +657,7 @@ ${header(code, 'bible')}
 <section class="brand-story section"><div class="section-inner brand-story-grid"><div class="brand-mark reveal"><img src="/logo.png" alt="" loading="lazy" width="300" height="300"><span>אוֹר הַר</span></div><div class="reveal"><p class="eyebrow">${brand[0]}</p><h2 class="section-title">${brand[1]}</h2><p class="section-intro">${brand[2]}</p></div></div></section>
 ${iconStorySection(code)}
 ${biblicalAnchorsSection(code)}
-<section class="section" id="experience"><div class="section-inner"><div class="section-heading center reveal"><p class="eyebrow">ORHAR 1.3</p><h2 class="section-title">${t.journey[0]}</h2><p class="section-intro">${t.journey[1]}</p></div><div class="paths">${pathCards(t.paths)}</div></div></section>
+<section class="section" id="experience"><div class="section-inner"><div class="section-heading center reveal"><p class="eyebrow">Orhar Bible</p><h2 class="section-title">${t.journey[0]}</h2><p class="section-intro">${t.journey[1]}</p></div><div class="paths">${pathCards(t.paths)}</div></div></section>
 <section class="section showcase" id="daily"><div class="section-inner">${story(t.real,[{src:screens.home,alt:`ORHAR — ${u.home}`}])}${story(t.depth,[{src:screens.bible,alt:`ORHAR — ${u.bible}`},{src:screens.reader,alt:`ORHAR — ${u.reader}`}],'double')}${story(t.beyond,[{src:screens.books,alt:`ORHAR — ${t.features[7][0]}`}])}</div></section>
 <section class="section" id="features"><div class="section-inner"><div class="section-heading reveal"><p class="eyebrow">${t.featureTitle[0]}</p><h2 class="section-title">${t.featureTitle[1]}</h2></div><div class="feature-grid">${t.features.map((item,index) => `<article class="feature reveal"><span class="feature-icon"><i class="fa-solid ${icons[index]}"></i></span><h3>${item[0]}</h3><p>${item[1]}</p></article>`).join('')}</div></div></section>
 <section class="section themes"><div class="section-inner theme-layout"><div class="reveal"><p class="eyebrow">${u.personal}</p><h2 class="section-title">${t.theme[0]}</h2><p class="section-intro">${t.theme[1]}</p><div class="palette" aria-label="${u.themes}">${themeColors.map(([,color],index) => `<button type="button" data-theme="${color}" style="background:${color}" aria-label="${u.themeNames[index]}" aria-pressed="${index === 0}"></button>`).join('')}</div><div class="theme-label" data-theme-label>${t.theme[2]}</div></div><div class="theme-preview reveal" data-theme-preview><div class="preview-bar"></div><div class="preview-card"><small>ORHAR · ${u.psalm}</small><blockquote>“${u.quote}”</blockquote><div class="preview-progress"></div></div></div></div></section>

@@ -4,7 +4,7 @@ Contact: contact [at] orhar.com
 From: Paris, France
 
 /* SITE */
-Last update: 2026-09-30
+Last update: 2026-12-26
 Languages: English, French, Spanish, German, Italian, Portuguese, Polish
 Design: Custom — Glassmorphism + typography-driven
 Fonts: Cormorant Garamond (display), Work Sans (body)
@@ -16,5 +16,5 @@ Hosting: GitHub Pages via Cloudflare CDN
 Made with ❤️ for the life of prayer.
 
 /* THANKS */
-The open-source community, our translators, beta testers,
+The open-source community, our translators,
 and every person who opens the Word daily.

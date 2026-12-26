@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ui } from './secondary-pages.mjs';
-import { applyChrome, header, footer } from './site-shell.mjs';
+import { applyChrome, header, footer, registry, appRoute } from './site-shell.mjs';
 
 const titles = {
   en:['News & updates','What’s new in ORHAR','Product updates, spiritual reading and the next steps on our journey.','Back to the app'],
@@ -15,6 +15,9 @@ const titles = {
 const flags = {en:'🇬🇧',fr:'🇫🇷',es:'🇪🇸',de:'🇩🇪',it:'🇮🇹',pt:'🇵🇹',pl:'🇵🇱'};
 const htmlEscape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 
+// Optional "apps" list of a news item: links to the matching app pages.
+const appLinks = (ids = [], code) => ids.length ? `<p>${ids.map(id => registry.apps.find(app => app.id === id)).map(app => `<a class="brand-text-link" href="${appRoute(app, code)}">${app.name} →</a>`).join(' &nbsp; ')}</p>` : '';
+
 export function writeNewsPages(root, locales) {
   const updates = JSON.parse(readFileSync(resolve(root,'actuality-data.json'),'utf8')).updates.sort((a,b)=>b.date.localeCompare(a.date));
   for (const [code,t] of Object.entries(locales)) {
@@ -23,7 +26,7 @@ export function writeNewsPages(root, locales) {
       const item = update.translations[code];
       if (!item) throw new Error(`Missing news translation for ${code}: ${update.id}`);
       const date = new Intl.DateTimeFormat(code,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(`${update.date}T12:00:00Z`));
-      return `<article class="news-card reveal"><time datetime="${update.date}">${htmlEscape(date)}</time><span class="news-badge">${htmlEscape(item.badge)}</span><h2>${htmlEscape(item.title)}</h2><p>${htmlEscape(item.content)}</p></article>`;
+      return `<article class="news-card reveal"><time datetime="${update.date}">${htmlEscape(date)}</time><span class="news-badge">${htmlEscape(item.badge)}</span><h2>${htmlEscape(item.title)}</h2><p>${htmlEscape(item.content)}</p>${appLinks(update.apps, code)}</article>`;
     }).join('');
     const canonicalUrl = `https://orhar.com/${code}/actuality.html`;
     const jsonLd = {

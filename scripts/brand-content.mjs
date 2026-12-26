@@ -10,7 +10,7 @@ const translations = {
     'Une lumière pour chaque pas.','ORHAR réunit la lumière et la montagne. Le sommet inscrit dans le O de son nom exprime une conviction : la Parole peut éclairer chaque étape du quotidien.',
     'L’univers ORHAR avance.','Toutes les actualités','Quelques repères avant de commencer.',
     'Qu’est-ce qu’ORHAR ?','ORHAR est une marque indépendante qui développe des applications et des créations pour lire la Bible, prier et découvrir les récits bibliques.',
-    'Les applications sont-elles déjà disponibles ?','Orhar Quest est en test interne. Orhar Bible et Orhar TTS sont prêtes et passent bientôt en test interne. Inscrivez-vous aux nouvelles d’ORHAR pour être informé de leur lancement.'
+    'Les applications sont-elles déjà disponibles ?','Orhar Quest et Orhar TTS sont disponibles sur Google Play pour Android. Orhar Bible est en test interne. Inscrivez-vous aux nouvelles d’ORHAR pour être informé de sa sortie.'
   ],
   en: [
     'The Mountain of Light','The Word at the heart of everyday life.',
@@ -22,7 +22,7 @@ const translations = {
     'A light for every step.','ORHAR brings light and mountain together. The summit set within the O of its name expresses a conviction: the Word can illuminate every step of everyday life.',
     'The ORHAR universe is growing.','All news','A few things to know before you begin.',
     'What is ORHAR?','ORHAR is an independent brand developing applications and creations for reading the Bible, praying, and discovering Bible stories.',
-    'Are the applications available yet?','Orhar Quest is in internal testing. Orhar Bible and Orhar TTS are ready and moving into internal testing soon. Subscribe to ORHAR news to hear about their launch.'
+    'Are the applications available yet?','Orhar Quest and Orhar TTS are available on Google Play for Android. Orhar Bible is in internal testing. Subscribe to ORHAR news to hear about its release.'
   ],
   es: [
     'La Montaña de Luz','La Palabra en el corazón de cada día.',
@@ -34,7 +34,7 @@ const translations = {
     'Una luz para cada paso.','ORHAR reúne la luz y la montaña. La cumbre inscrita en la O de su nombre expresa una convicción: la Palabra puede iluminar cada paso del día a día.',
     'El universo ORHAR crece.','Todas las novedades','Algunas respuestas antes de empezar.',
     '¿Qué es ORHAR?','ORHAR es una marca independiente que desarrolla aplicaciones y creaciones para leer la Biblia, orar y descubrir los relatos bíblicos.',
-    '¿Ya están disponibles las aplicaciones?','Orhar Quest está en pruebas internas. Orhar Bible y Orhar TTS están listas y pasarán pronto a pruebas internas. Suscríbete a las novedades de ORHAR para conocer su lanzamiento.'
+    '¿Ya están disponibles las aplicaciones?','Orhar Quest y Orhar TTS están disponibles en Google Play para Android. Orhar Bible está en pruebas internas. Suscríbete a las novedades de ORHAR para conocer su lanzamiento.'
   ],
   de: [
     'Der Berg des Lichts','Das Wort im Herzen des Alltags.',
@@ -46,7 +46,7 @@ const translations = {
     'Ein Licht für jeden Schritt.','ORHAR verbindet Licht und Berg. Der Gipfel im O ihres Namens steht für eine Überzeugung: Das Wort kann jeden Schritt im Alltag erhellen.',
     'Das ORHAR-Universum wächst.','Alle Neuigkeiten','Ein paar Antworten vor dem Start.',
     'Was ist ORHAR?','ORHAR ist eine unabhängige Marke, die Apps und Werke zum Bibellesen, Beten und Entdecken biblischer Geschichten entwickelt.',
-    'Sind die Apps schon verfügbar?','Orhar Quest befindet sich im internen Test. Orhar Bible und Orhar TTS sind fertig und gehen bald in den internen Test. Abonniere die ORHAR-Neuigkeiten, um vom Start zu erfahren.'
+    'Sind die Apps schon verfügbar?','Orhar Quest und Orhar TTS sind bei Google Play für Android verfügbar. Orhar Bible befindet sich im internen Test. Abonniere die ORHAR-Neuigkeiten, um von der Veröffentlichung zu erfahren.'
   ],
   it: [
     'La Montagna di Luce','La Parola al cuore di ogni giorno.',
@@ -58,7 +58,7 @@ const translations = {
     'Una luce per ogni passo.','ORHAR unisce la luce e la montagna. La vetta racchiusa nella O del suo nome esprime una convinzione: la Parola può illuminare ogni passo quotidiano.',
     'L’universo ORHAR cresce.','Tutte le novità','Qualche risposta prima di iniziare.',
     'Che cos’è ORHAR?','ORHAR è un marchio indipendente che sviluppa applicazioni e creazioni per leggere la Bibbia, pregare e scoprire i racconti biblici.',
-    'Le applicazioni sono già disponibili?','Orhar Quest è in test interno. Orhar Bible e Orhar TTS sono pronte e passeranno presto al test interno. Iscriviti alle novità ORHAR per essere informato del lancio.'
+    'Le applicazioni sono già disponibili?','Orhar Quest e Orhar TTS sono disponibili su Google Play per Android. Orhar Bible è in test interno. Iscriviti alle novità ORHAR per essere informato dell’uscita.'
   ],
   pt: [
     'A Montanha de Luz','A Palavra no coração de cada dia.',
@@ -70,7 +70,7 @@ const translations = {
     'Uma luz para cada passo.','ORHAR une a luz e a montanha. O cume inscrito no O do seu nome exprime uma convicção: a Palavra pode iluminar cada passo do quotidiano.',
     'O universo ORHAR cresce.','Todas as novidades','Algumas respostas antes de começar.',
     'O que é ORHAR?','ORHAR é uma marca independente que desenvolve aplicações e criações para ler a Bíblia, rezar e descobrir as histórias bíblicas.',
-    'As aplicações já estão disponíveis?','Orhar Quest está em teste interno. Orhar Bible e Orhar TTS estão prontas e passam em breve a teste interno. Subscreva as novidades ORHAR para ser informado do lançamento.'
+    'As aplicações já estão disponíveis?','O Orhar Quest e o Orhar TTS estão disponíveis no Google Play para Android. O Orhar Bible está em teste interno. Subscreva as novidades ORHAR para ser informado do lançamento.'
   ],
   pl: [
     'Góra Światła','Słowo w sercu codzienności.',
@@ -82,7 +82,7 @@ const translations = {
     'Światło na każdy krok.','ORHAR łączy światło i górę. Szczyt wpisany w literę O w nazwie wyraża przekonanie: Słowo może rozświetlać każdy krok codzienności.',
     'Uniwersum ORHAR się rozwija.','Wszystkie aktualności','Kilka odpowiedzi na początek.',
     'Czym jest ORHAR?','ORHAR to niezależna marka tworząca aplikacje i dzieła do czytania Biblii, modlitwy i odkrywania biblijnych opowieści.',
-    'Czy aplikacje są już dostępne?','Orhar Quest jest w testach wewnętrznych. Orhar Bible i Orhar TTS są gotowe i wkrótce trafią do testów wewnętrznych. Zapisz się na wiadomości ORHAR, aby poznać datę ich premiery.'
+    'Czy aplikacje są już dostępne?','Orhar Quest i Orhar TTS są dostępne w Google Play na Androida. Orhar Bible jest w testach wewnętrznych. Zapisz się na wiadomości ORHAR, aby dowiedzieć się o premierze.'
   ]
 };
 const ttsTitle = {"fr": "Votre téléphone lit à voix haute.", "en": "Your phone, reading aloud.", "es": "Tu teléfono, leyendo en voz alta.", "de": "Dein Telefon liest vor.", "it": "Il tuo telefono legge ad alta voce.", "pt": "O teu telemóvel a ler em voz alta.", "pl": "Twój telefon czyta na głos."};

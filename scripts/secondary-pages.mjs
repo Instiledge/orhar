@@ -1,6 +1,6 @@
 import {productCopy} from './product-copy.mjs';
 import { writeFileSync, readFileSync } from 'node:fs';
-import { playButton } from './play-links.mjs';
+import { playButton, playUrl } from './play-links.mjs';
 import { resolve } from 'node:path';
 import { questTranslations, youtubeUrl } from './quest-content.mjs';
 import { questPrayer } from './quest-prayer.mjs';
@@ -62,13 +62,13 @@ export const localizedScreenshotPaths = Object.fromEntries(
 const galleryCardIndex = {home:0,bible:1,reader:2,parobible:3,mypath:4,plan:5,quiz:6,books:7,meditbrary:8};
 
 export const copy = {
- en:{back:'Home',eyebrow:'Real app screens · Version 1.3',title:'See ORHAR as it is today.',intro:'Explore a curated selection of real app screens, captured in English from the current release.',get:'Get ORHAR',gallery:'Gallery',download:'Take the Word with you.',downloadBody:'Bible reading, liturgical journey, plans, prayers, spiritual books, Meditbrary and voice experiences — together in ORHAR.',store:'Download on Google Play',view:'Explore the app',note:'Availability may vary by country and release phase. An iOS link will be added when publicly available.',cards:['A home for today','A complete Bible library','Focused Scripture reading','ParoBible and Catechism','The daily liturgical path','Reading plans','SianAQuiz','Spiritual books','Meditbrary','Prayers','Voice experience','Bible chapters']},
- fr:{back:'Accueil',eyebrow:'Captures réelles · Version 1.3',title:'ORHAR, tel qu’il vit aujourd’hui.',intro:'Découvrez une sélection de vrais écrans de l’app, capturés en français dans sa version actuelle.',get:'Obtenir ORHAR',gallery:'Galerie',download:'Emportez la Parole avec vous.',downloadBody:'Lecture biblique, parcours liturgique, plans, prières, livres spirituels, Meditbrary et expériences vocales réunis dans ORHAR.',store:'Télécharger sur Google Play',view:'Explorer l’app',note:'La disponibilité peut varier selon le pays et la phase de diffusion. Le lien iOS sera ajouté lorsqu’il sera public.',cards:['Un accueil pour aujourd’hui','Bibliothèque biblique','Lecture attentive','ParoBible et Catéchisme','Le parcours liturgique','Plans de lecture','SianAQuiz','Livres spirituels','Meditbrary','Prières','Expérience vocale','Chapitres bibliques']},
- es:{back:'Inicio',eyebrow:'Capturas reales · Versión 1.3',title:'ORHAR, como es hoy.',intro:'Descubre una selección de pantallas reales de la app, capturadas en español en su versión actual.',get:'Descargar ORHAR',gallery:'Galería',download:'Lleva la Palabra contigo.',downloadBody:'Lectura bíblica, camino litúrgico, planes, oraciones, libros espirituales, Meditbrary y experiencias de voz en ORHAR.',store:'Descargar en Google Play',view:'Explorar la app',note:'La disponibilidad puede variar según el país y la fase de lanzamiento. Añadiremos el enlace de iOS cuando sea público.',cards:['Un inicio para hoy','Biblioteca bíblica','Lectura de la Escritura','ParoBible y Catecismo','Camino litúrgico diario','Planes de lectura','SianAQuiz','Libros espirituales','Meditbrary','Oraciones','Experiencia de voz','Capítulos de la Biblia']},
- de:{back:'Startseite',eyebrow:'Echte App-Bilder · Version 1.3',title:'So sieht ORHAR heute aus.',intro:'Entdecke eine Auswahl echter App-Bildschirme, aufgenommen auf Deutsch mit der aktuellen Version.',get:'ORHAR herunterladen',gallery:'Galerie',download:'Nimm das Wort mit.',downloadBody:'Bibellektüre, liturgischer Weg, Lesepläne, Gebete, geistliche Bücher, Meditbrary und Stimmerlebnisse – alles in ORHAR.',store:'Bei Google Play herunterladen',view:'App entdecken',note:'Die Verfügbarkeit kann je nach Land und Veröffentlichungsphase variieren. Ein iOS-Link folgt, sobald er öffentlich verfügbar ist.',cards:['Startseite für heute','Bibelbibliothek','Konzentriertes Lesen','ParoBible und Katechismus','Täglicher liturgischer Weg','Lesepläne','SianAQuiz','Geistliche Bücher','Meditbrary','Gebete','Stimmerlebnis','Bibelkapitel']},
- it:{back:'Inizio',eyebrow:'Schermate reali · Versione 1.3',title:'ORHAR, com’è oggi.',intro:'Scopri una selezione di schermate reali dell’app, catturate in italiano nella versione attuale.',get:'Scarica ORHAR',gallery:'Galleria',download:'Porta la Parola con te.',downloadBody:'Lettura biblica, cammino liturgico, piani, preghiere, libri spirituali, Meditbrary ed esperienze vocali riuniti in ORHAR.',store:'Scarica da Google Play',view:'Esplora l’app',note:'La disponibilità può variare secondo il Paese e la fase di distribuzione. Il link iOS sarà aggiunto quando sarà pubblico.',cards:['Una schermata per oggi','Biblioteca biblica','Lettura della Scrittura','ParoBible e Catechismo','Cammino liturgico quotidiano','Piani di lettura','SianAQuiz','Libri spirituali','Meditbrary','Preghiere','Esperienza vocale','Capitoli della Bibbia']},
- pt:{back:'Início',eyebrow:'Telas reais · Versão 1.3',title:'ORHAR, como ele é hoje.',intro:'Explore uma seleção de telas reais do app, capturadas em português na versão atual.',get:'Baixar ORHAR',gallery:'Galeria',download:'Leve a Palavra com você.',downloadBody:'Leitura bíblica, caminho litúrgico, planos, orações, livros espirituais, Meditbrary e experiências de voz reunidos no ORHAR.',store:'Baixar no Google Play',view:'Explorar o app',note:'A disponibilidade pode variar conforme o país e a fase de lançamento. O link para iOS será adicionado quando estiver público.',cards:['Um início para hoje','Biblioteca bíblica','Leitura da Escritura','ParoBible e Catecismo','Caminho litúrgico diário','Planos de leitura','SianAQuiz','Livros espirituais','Meditbrary','Orações','Experiência de voz','Capítulos da Bíblia']},
- pl:{back:'Strona główna',eyebrow:'Prawdziwe ekrany · Wersja 1.3',title:'Tak wygląda ORHAR dzisiaj.',intro:'Poznaj wybrane prawdziwe ekrany aplikacji, zrzuty w języku polskim z aktualnej wersji.',get:'Pobierz ORHAR',gallery:'Galeria',download:'Zabierz Słowo ze sobą.',downloadBody:'Lektura Biblii, droga liturgiczna, plany, modlitwy, książki duchowe, Meditbrary i funkcje głosowe — wszystko w ORHAR.',store:'Pobierz z Google Play',view:'Poznaj aplikację',note:'Dostępność może się różnić zależnie od kraju i etapu publikacji. Link do iOS dodamy, gdy będzie publiczny.',cards:['Ekran na dziś','Biblioteka Biblii','Uważna lektura Pisma','ParoBible i Katechizm','Codzienna droga liturgiczna','Plany czytania','SianAQuiz','Książki duchowe','Meditbrary','Modlitwy','Funkcje głosowe','Rozdziały Biblii']}
+ en:{back:'Home',eyebrow:'Real app screens',title:'See ORHAR as it is today.',intro:'Explore a curated selection of real app screens, captured in English.',get:'Get ORHAR',gallery:'Gallery',download:'Take the Word with you.',downloadBody:'Bible reading, liturgical journey, plans, prayers, spiritual books, Meditbrary and voice experiences — together in ORHAR.',store:'Download on Google Play',view:'Explore the app',note:'Availability may vary by country and release phase. An iOS link will be added when publicly available.',cards:['A home for today','A complete Bible library','Focused Scripture reading','ParoBible and Catechism','The daily liturgical path','Reading plans','SianAQuiz','Spiritual books','Meditbrary','Prayers','Voice experience','Bible chapters']},
+ fr:{back:'Accueil',eyebrow:'Captures réelles',title:'ORHAR, tel qu’il vit aujourd’hui.',intro:'Découvrez une sélection de vrais écrans de l’app, capturés en français.',get:'Obtenir ORHAR',gallery:'Galerie',download:'Emportez la Parole avec vous.',downloadBody:'Lecture biblique, parcours liturgique, plans, prières, livres spirituels, Meditbrary et expériences vocales réunis dans ORHAR.',store:'Télécharger sur Google Play',view:'Explorer l’app',note:'La disponibilité peut varier selon le pays et la phase de diffusion. Le lien iOS sera ajouté lorsqu’il sera public.',cards:['Un accueil pour aujourd’hui','Bibliothèque biblique','Lecture attentive','ParoBible et Catéchisme','Le parcours liturgique','Plans de lecture','SianAQuiz','Livres spirituels','Meditbrary','Prières','Expérience vocale','Chapitres bibliques']},
+ es:{back:'Inicio',eyebrow:'Capturas reales',title:'ORHAR, como es hoy.',intro:'Descubre una selección de pantallas reales de la app, capturadas en español.',get:'Descargar ORHAR',gallery:'Galería',download:'Lleva la Palabra contigo.',downloadBody:'Lectura bíblica, camino litúrgico, planes, oraciones, libros espirituales, Meditbrary y experiencias de voz en ORHAR.',store:'Descargar en Google Play',view:'Explorar la app',note:'La disponibilidad puede variar según el país y la fase de lanzamiento. Añadiremos el enlace de iOS cuando sea público.',cards:['Un inicio para hoy','Biblioteca bíblica','Lectura de la Escritura','ParoBible y Catecismo','Camino litúrgico diario','Planes de lectura','SianAQuiz','Libros espirituales','Meditbrary','Oraciones','Experiencia de voz','Capítulos de la Biblia']},
+ de:{back:'Startseite',eyebrow:'Echte App-Bilder',title:'So sieht ORHAR heute aus.',intro:'Entdecke eine Auswahl echter App-Bildschirme, aufgenommen auf Deutsch.',get:'ORHAR herunterladen',gallery:'Galerie',download:'Nimm das Wort mit.',downloadBody:'Bibellektüre, liturgischer Weg, Lesepläne, Gebete, geistliche Bücher, Meditbrary und Stimmerlebnisse – alles in ORHAR.',store:'Bei Google Play herunterladen',view:'App entdecken',note:'Die Verfügbarkeit kann je nach Land und Veröffentlichungsphase variieren. Ein iOS-Link folgt, sobald er öffentlich verfügbar ist.',cards:['Startseite für heute','Bibelbibliothek','Konzentriertes Lesen','ParoBible und Katechismus','Täglicher liturgischer Weg','Lesepläne','SianAQuiz','Geistliche Bücher','Meditbrary','Gebete','Stimmerlebnis','Bibelkapitel']},
+ it:{back:'Inizio',eyebrow:'Schermate reali',title:'ORHAR, com’è oggi.',intro:'Scopri una selezione di schermate reali dell’app, catturate in italiano.',get:'Scarica ORHAR',gallery:'Galleria',download:'Porta la Parola con te.',downloadBody:'Lettura biblica, cammino liturgico, piani, preghiere, libri spirituali, Meditbrary ed esperienze vocali riuniti in ORHAR.',store:'Scarica da Google Play',view:'Esplora l’app',note:'La disponibilità può variare secondo il Paese e la fase di distribuzione. Il link iOS sarà aggiunto quando sarà pubblico.',cards:['Una schermata per oggi','Biblioteca biblica','Lettura della Scrittura','ParoBible e Catechismo','Cammino liturgico quotidiano','Piani di lettura','SianAQuiz','Libri spirituali','Meditbrary','Preghiere','Esperienza vocale','Capitoli della Bibbia']},
+ pt:{back:'Início',eyebrow:'Telas reais',title:'ORHAR, como ele é hoje.',intro:'Explore uma seleção de telas reais do app, capturadas em português.',get:'Baixar ORHAR',gallery:'Galeria',download:'Leve a Palavra com você.',downloadBody:'Leitura bíblica, caminho litúrgico, planos, orações, livros espirituais, Meditbrary e experiências de voz reunidos no ORHAR.',store:'Baixar no Google Play',view:'Explorar o app',note:'A disponibilidade pode variar conforme o país e a fase de lançamento. O link para iOS será adicionado quando estiver público.',cards:['Um início para hoje','Biblioteca bíblica','Leitura da Escritura','ParoBible e Catecismo','Caminho litúrgico diário','Planos de leitura','SianAQuiz','Livros espirituais','Meditbrary','Orações','Experiência de voz','Capítulos da Bíblia']},
+ pl:{back:'Strona główna',eyebrow:'Prawdziwe ekrany',title:'Tak wygląda ORHAR dzisiaj.',intro:'Poznaj wybrane prawdziwe ekrany aplikacji w języku polskim.',get:'Pobierz ORHAR',gallery:'Galeria',download:'Zabierz Słowo ze sobą.',downloadBody:'Lektura Biblii, droga liturgiczna, plany, modlitwy, książki duchowe, Meditbrary i funkcje głosowe — wszystko w ORHAR.',store:'Pobierz z Google Play',view:'Poznaj aplikację',note:'Dostępność może się różnić zależnie od kraju i etapu publikacji. Link do iOS dodamy, gdy będzie publiczny.',cards:['Ekran na dziś','Biblioteka Biblii','Uważna lektura Pisma','ParoBible i Katechizm','Codzienna droga liturgiczna','Plany czytania','SianAQuiz','Książki duchowe','Meditbrary','Modlitwy','Funkcje głosowe','Rozdziały Biblii']}
 };
 
 export const navGalleryLabels = Object.fromEntries(
@@ -110,7 +110,7 @@ export const demoLabels = {
     nav: 'Demo',
     title: 'Interactive Demo',
     eyebrow: 'Taste the App · Interactive Experience',
-    intro: 'Explore ORHAR through real interactive modules: cinematic video teaser, SianAQuiz with biblical verses, and upcoming audio & scripture previews.',
+    intro: 'Explore ORHAR through real interactive modules: cinematic video teaser, SianAQuiz with biblical verses, and audio & scripture previews.',
     videoTitle: 'Cinematic App Teaser',
     videoSubtitle: 'A visual discovery of the spiritual journey and the serene design of ORHAR.',
     audioTitle: 'Voice & Meditation Experience',
@@ -752,7 +752,8 @@ function shell(code, title, body, pageSlug = 'preview', metaDesc = '') {
       "@type": "SoftwareApplication",
       "name": "Orhar TTS",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Android, iOS",
+      "operatingSystem": "Android",
+      "downloadUrl": playUrl('orhar-tts'),
       "description": desc,
       "url": canonicalUrl
     });
@@ -761,7 +762,8 @@ function shell(code, title, body, pageSlug = 'preview', metaDesc = '') {
       "@type": "SoftwareApplication",
       "name": "Orhar Quest",
       "applicationCategory": "GameApplication",
-      "operatingSystem": "Android, iOS",
+      "operatingSystem": "Android",
+      "downloadUrl": playUrl('orhar-quest'),
       "description": desc,
       "url": canonicalUrl,
       "offers": {
@@ -811,12 +813,12 @@ export function writeSecondaryPages(root) {
         <div>
           <p class="eyebrow">${q.heroBadge}</p>
           <h1>${q.heroTitle}</h1>
-          <p class="quest-subtitle">${q.heroSubtitle}</p><p class="availability-note">${productCopy[code][4]}</p>
+          <p class="quest-subtitle">${q.heroSubtitle}</p><p class="availability-note">${productCopy[code][7]}</p>
           <p class="hero-copy">${q.heroDesc}</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#quest-trailer" data-trailer-open><i class="fa-brands fa-youtube" aria-hidden="true"></i> ${q.heroCtaTrailer}</a>
+            ${playButton('orhar-quest', code, false)}
+            <a class="button button-secondary" href="#quest-trailer" data-trailer-open><i class="fa-brands fa-youtube" aria-hidden="true"></i> ${q.heroCtaTrailer}</a>
             <a class="button button-secondary" href="/${code}/?app=orhar-quest#newsletter">${q.heroCtaWaitlist}</a>
-            ${playButton('orhar-quest', code)}
           </div>
         </div>
         <div class="quest-hero-visual">
@@ -880,7 +882,7 @@ export function writeSecondaryPages(root) {
         <div class="gallery quest-gallery" id="quest-gallery">${questSlides}</div>
       </div>
     </section>`;
-    writeFileSync(resolve(root, code, 'quest.html'), applyChrome(shell(code, `${q.heroTitle} — ${q.heroSubtitle}`, questPage, 'quest', q.heroDesc), code, 'quest'));
+    writeFileSync(resolve(root, code, 'quest.html'), applyChrome(shell(code, `${q.heroTitle} — ${q.heroSubtitle}`, questPage, 'quest', q.heroDesc), code, 'quest').replace('app-id=com.orhar.bible', 'app-id=com.orhar.quest'));
 
     // 2c. Orhar TTS Dedicated Page (tts.html)
     const t = ttsTranslations[code];
@@ -892,12 +894,12 @@ export function writeSecondaryPages(root) {
         <div>
           <p class="eyebrow">${t.heroBadge}</p>
           <h1>Orhar TTS</h1>
-          <p class="quest-subtitle">${t.heroSubtitle}</p><p class="availability-note">${productCopy[code][4]}</p>
+          <p class="quest-subtitle">${t.heroSubtitle}</p><p class="availability-note">${productCopy[code][7]}</p>
           <p class="hero-copy">${t.heroDesc}</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#tts-how">${t.ctaHow}</a>
+            ${playButton('orhar-tts', code, false)}
+            <a class="button button-secondary" href="#tts-how">${t.ctaHow}</a>
             <a class="button button-secondary" href="/${code}/?app=orhar-tts#newsletter">${t.ctaNotify}</a>
-            ${playButton('orhar-tts', code)}
           </div>
         </div>
         <div class="quest-hero-visual">

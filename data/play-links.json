@@ -1,6 +1,6 @@
 {
-  "_comment": "Liens Google Play des 3 apps. Tant que 'url' est null, le site affiche un bouton « Bientôt sur Google Play » (non cliquable). Le jour de la mise en production, renseigner 'url' (ex. https://play.google.com/store/apps/details?id=com.orhar.bible) puis lancer : node scripts/build-homepages.mjs",
+  "_comment": "Liens Google Play des 3 apps. Tant que 'url' est null, le site affiche un bouton « Bientôt sur Google Play » (non cliquable). À la mise en production d'Orhar Bible, renseigner son 'url' et adapter les textes qui la disent en test interne, puis lancer : npm run build",
   "orhar-bible": { "packageId": "com.orhar.bible", "url": null },
-  "orhar-quest": { "packageId": "com.orhar.quest", "url": null },
-  "orhar-tts":   { "packageId": "org.orhar.tts",  "url": null }
+  "orhar-quest": { "packageId": "com.orhar.quest", "url": "https://play.google.com/store/apps/details?id=com.orhar.quest" },
+  "orhar-tts":   { "packageId": "org.orhar.tts",  "url": "https://play.google.com/store/apps/details?id=org.orhar.tts" }
 }

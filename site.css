@@ -1,4 +1,4 @@
-@import url("/navigation.css?v=ae2407fe6382ef98");
+@import url("/navigation.css?v=8f08ef7570e56f4a");
 :root {
   color-scheme: light;
   --ink: #13263d;
@@ -13,7 +13,7 @@
   --line: rgba(19, 38, 61, .13);
   --shadow: 0 24px 80px rgba(18, 35, 57, .14);
   --radius: 28px;
-  --orhar-bg-art: url("/assets/responsive/background_light-800.webp?v=ae2407fe6382ef98");
+  --orhar-bg-art: url("/assets/responsive/background_light-800.webp?v=8f08ef7570e56f4a");
   --orhar-bg-opacity: .18;
   --display: "Cormorant Garamond", Georgia, serif;
   --body: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -32,7 +32,7 @@ html[data-theme="dark"] {
   --coral: #f0998e;
   --line: rgba(255,255,255,.14);
   --shadow: 0 26px 90px rgba(0,0,0,.38);
-  --orhar-bg-art: url("/assets/responsive/background_dark-800.webp?v=ae2407fe6382ef98");
+  --orhar-bg-art: url("/assets/responsive/background_dark-800.webp?v=8f08ef7570e56f4a");
   --orhar-bg-opacity: .28;
 }
 
@@ -2155,29 +2155,29 @@ html[data-theme="dark"] .status-pill {
 .universe-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 
 .quest-page {
-  --orhar-bg-art: url('/assets/responsive/quest/galilee-light-941.webp?v=ae2407fe6382ef98');
+  --orhar-bg-art: url('/assets/responsive/quest/galilee-light-941.webp?v=8f08ef7570e56f4a');
   background-image: linear-gradient(color-mix(in srgb, var(--paper) 88%, transparent), color-mix(in srgb, var(--paper) 88%, transparent)), var(--orhar-bg-art);
   background-position: center bottom;
   background-size: cover;
   background-attachment: fixed;
 }
-html[data-theme="dark"] .quest-page { --orhar-bg-art: url('/assets/responsive/quest/galilee-dark-941.webp?v=ae2407fe6382ef98'); }
+html[data-theme="dark"] .quest-page { --orhar-bg-art: url('/assets/responsive/quest/galilee-dark-941.webp?v=8f08ef7570e56f4a'); }
 .bible-page {
-  --orhar-bg-art: url('/assets/responsive/background_light-800.webp?v=ae2407fe6382ef98');
+  --orhar-bg-art: url('/assets/responsive/background_light-800.webp?v=8f08ef7570e56f4a');
   background-image: linear-gradient(color-mix(in srgb, var(--paper) 90%, transparent), color-mix(in srgb, var(--paper) 90%, transparent)), var(--orhar-bg-art);
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
 }
-html[data-theme="dark"] .bible-page { --orhar-bg-art: url('/assets/responsive/background_dark-800.webp?v=ae2407fe6382ef98'); }
+html[data-theme="dark"] .bible-page { --orhar-bg-art: url('/assets/responsive/background_dark-800.webp?v=8f08ef7570e56f4a'); }
 .tts-page {
-  --orhar-bg-art: url('/assets/responsive/tts/orhar-tts-web-light-1440.webp?v=ae2407fe6382ef98');
+  --orhar-bg-art: url('/assets/responsive/tts/orhar-tts-web-light-1440.webp?v=8f08ef7570e56f4a');
   background-image: linear-gradient(color-mix(in srgb, var(--paper) 90%, transparent), color-mix(in srgb, var(--paper) 90%, transparent)), var(--orhar-bg-art);
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
 }
-html[data-theme="dark"] .tts-page { --orhar-bg-art: url('/assets/responsive/tts/orhar-tts-web-dark-1440.webp?v=ae2407fe6382ef98'); }
+html[data-theme="dark"] .tts-page { --orhar-bg-art: url('/assets/responsive/tts/orhar-tts-web-dark-1440.webp?v=8f08ef7570e56f4a'); }
 .quest-hero {
   position: relative; isolation: isolate;
   padding: 76px 0 68px;
@@ -2353,8 +2353,8 @@ html[data-theme="dark"] .gallery .shot { background: #121d2d; }
   background: radial-gradient(ellipse at 78% 30%, rgba(213,183,125,.13), transparent 46%), linear-gradient(130deg,#091728,#19304a);
 }
 .brand-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--orhar-bg-art) 60% top / cover no-repeat; opacity: .3; -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 62%), linear-gradient(to bottom, #000 62%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 8%, #000 62%), linear-gradient(to bottom, #000 62%, transparent 100%); mask-composite: intersect; pointer-events: none; }
-.brand-home { --orhar-bg-art: url('/assets/responsive/brand/orhar-bandeau-light-1440.webp?v=ae2407fe6382ef98'); }
-html[data-theme="dark"] .brand-home { --orhar-bg-art: url('/assets/responsive/brand/orhar-bandeau-dark-1440.webp?v=ae2407fe6382ef98'); }
+.brand-home { --orhar-bg-art: url('/assets/responsive/brand/orhar-bandeau-light-1440.webp?v=8f08ef7570e56f4a'); }
+html[data-theme="dark"] .brand-home { --orhar-bg-art: url('/assets/responsive/brand/orhar-bandeau-dark-1440.webp?v=8f08ef7570e56f4a'); }
 .brand-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 52px; align-items: center; padding-top: 95px; padding-bottom: 80px; }
 .brand-hero-copy h1 { margin: 0; max-width: 700px; font: 600 clamp(3.5rem,6.1vw,6.6rem)/1.02 var(--display); letter-spacing: -.025em; }
 .brand-hero-copy > p:not(.eyebrow) { max-width: 580px; color: rgba(255,255,255,.74); font-size: 1.05rem; line-height: 1.85; margin: 26px 0 0; }
@@ -2385,8 +2385,8 @@ html[data-theme="dark"] .brand-home { --orhar-bg-art: url('/assets/responsive/br
 .brand-bible-phones img:first-child { transform: rotate(-8deg) translateY(28px); margin-right: -15%; }
 .brand-bible-phones img:last-child { transform: rotate(5deg); }
 .brand-quest-section { padding-top: 0; }
-.brand-quest-card { min-height: 470px; background: linear-gradient(100deg,var(--paper-deep) 48%,color-mix(in srgb,var(--paper-deep) 65%,transparent)),url('/assets/responsive/quest/galilee-light-941.webp?v=ae2407fe6382ef98') right center/50% auto no-repeat; }
-html[data-theme="dark"] .brand-quest-card { background-image: linear-gradient(100deg,var(--paper-deep) 48%,color-mix(in srgb,var(--paper-deep) 65%,transparent)),url('/assets/responsive/quest/galilee-dark-941.webp?v=ae2407fe6382ef98'); }
+.brand-quest-card { min-height: 470px; background: linear-gradient(100deg,var(--paper-deep) 48%,color-mix(in srgb,var(--paper-deep) 65%,transparent)),url('/assets/responsive/quest/galilee-light-941.webp?v=8f08ef7570e56f4a') right center/50% auto no-repeat; }
+html[data-theme="dark"] .brand-quest-card { background-image: linear-gradient(100deg,var(--paper-deep) 48%,color-mix(in srgb,var(--paper-deep) 65%,transparent)),url('/assets/responsive/quest/galilee-dark-941.webp?v=8f08ef7570e56f4a'); }
 .brand-quest-art { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; }
 .brand-quest-logo { width: 47%; height: auto; filter: drop-shadow(0 10px 20px rgba(0,0,0,.13)); }
 .brand-quest-phone { width: 43%; height: auto; max-width: 180px; border: 5px solid #172b46; border-radius: 24px; transform: rotate(5deg); box-shadow: 0 22px 40px rgba(0,0,0,.22); }
@@ -2459,11 +2459,11 @@ html[data-theme="dark"] .brand-tts-card { background: linear-gradient(105deg, va
 @media (max-width: 960px) { .apps-hub-grid { grid-template-columns: 1fr; } }
 #tts-shots .shot img{aspect-ratio:1/2}
 /* ORHAR mark: navy glyph, always on an ivory tile */
-img[src="/assets/brand/orhar-mark.webp?v=ae2407fe6382ef98"]{background:#fffaf0;border-radius:22%}
+img[src="/assets/brand/orhar-mark.webp?v=8f08ef7570e56f4a"]{background:#fffaf0;border-radius:22%}
 
 /* Home emblem: the bare mark, navy on light and ivory on dark. */
-.brand-spirit-emblem img[src="/assets/brand/orhar-mark.webp?v=ae2407fe6382ef98"] { background: transparent; border-radius: 0; box-shadow: none; }
-html[data-theme="dark"] .brand-spirit-emblem img[src="/assets/brand/orhar-mark.webp?v=ae2407fe6382ef98"] { filter: brightness(0) invert(.96) sepia(.12); }
+.brand-spirit-emblem img[src="/assets/brand/orhar-mark.webp?v=8f08ef7570e56f4a"] { background: transparent; border-radius: 0; box-shadow: none; }
+html[data-theme="dark"] .brand-spirit-emblem img[src="/assets/brand/orhar-mark.webp?v=8f08ef7570e56f4a"] { filter: brightness(0) invert(.96) sepia(.12); }
 /* Home questions use the whole block. */
 .brand-home .faq-accordion { max-width: none; }
 .brand-home .faq-question { justify-content: space-between; gap: 18px; padding: 22px 28px; text-align: left; }
@@ -2486,10 +2486,10 @@ html[data-theme="dark"] .brand-spirit-emblem img[src="/assets/brand/orhar-mark.w
 #bible-trailer { scroll-margin-top: calc(var(--site-header-height, 79px) + 60px); }
 
 /* Home: app blocks share the Quest watermark treatment (art on the right, fading into the card) */
-.brand-featured-app { background: linear-gradient(100deg,var(--paper-deep) 44%,color-mix(in srgb,var(--paper-deep) 40%,transparent)) 0 0/auto no-repeat,url('/assets/responsive/background_light-800.webp?v=ae2407fe6382ef98') right center/auto 100% no-repeat var(--paper-deep); }
-html[data-theme="dark"] .brand-featured-app { background: linear-gradient(100deg,var(--paper-deep) 44%,color-mix(in srgb,var(--paper-deep) 40%,transparent)) 0 0/auto no-repeat,url('/assets/responsive/background_dark-800.webp?v=ae2407fe6382ef98') right center/auto 100% no-repeat var(--paper-deep); }
-.brand-tts-card { background: linear-gradient(100deg,var(--paper-deep) 46%,color-mix(in srgb,var(--paper-deep) 45%,transparent)) 0 0/auto no-repeat,url('/assets/responsive/tts/orhar-tts-web-light-1440.webp?v=ae2407fe6382ef98') right center/auto 100% no-repeat var(--paper-deep); }
-html[data-theme="dark"] .brand-tts-card { background: linear-gradient(100deg,var(--paper-deep) 46%,color-mix(in srgb,var(--paper-deep) 45%,transparent)) 0 0/auto no-repeat,url('/assets/responsive/tts/orhar-tts-web-dark-1440.webp?v=ae2407fe6382ef98') right center/auto 100% no-repeat var(--paper-deep); }
+.brand-featured-app { background: linear-gradient(100deg,var(--paper-deep) 44%,color-mix(in srgb,var(--paper-deep) 40%,transparent)) 0 0/auto no-repeat,url('/assets/responsive/background_light-800.webp?v=8f08ef7570e56f4a') right center/auto 100% no-repeat var(--paper-deep); }
+html[data-theme="dark"] .brand-featured-app { background: linear-gradient(100deg,var(--paper-deep) 44%,color-mix(in srgb,var(--paper-deep) 40%,transparent)) 0 0/auto no-repeat,url('/assets/responsive/background_dark-800.webp?v=8f08ef7570e56f4a') right center/auto 100% no-repeat var(--paper-deep); }
+.brand-tts-card { background: linear-gradient(100deg,var(--paper-deep) 46%,color-mix(in srgb,var(--paper-deep) 45%,transparent)) 0 0/auto no-repeat,url('/assets/responsive/tts/orhar-tts-web-light-1440.webp?v=8f08ef7570e56f4a') right center/auto 100% no-repeat var(--paper-deep); }
+html[data-theme="dark"] .brand-tts-card { background: linear-gradient(100deg,var(--paper-deep) 46%,color-mix(in srgb,var(--paper-deep) 45%,transparent)) 0 0/auto no-repeat,url('/assets/responsive/tts/orhar-tts-web-dark-1440.webp?v=8f08ef7570e56f4a') right center/auto 100% no-repeat var(--paper-deep); }
 @media (max-width: 700px) {
   .brand-featured-app, .brand-tts-card { background-size: auto, cover; background-position: 0 0, center; }
 }
@@ -2516,13 +2516,13 @@ html[data-theme="dark"] .brand-tts-card { background: linear-gradient(100deg,var
 
 /* Responsive backgrounds */
 @media (max-width: 768px) {
-:root, .bible-page { --orhar-bg-art: url('/assets/responsive/background_light-768.webp?v=ae2407fe6382ef98'); }
-html[data-theme="dark"], html[data-theme="dark"] .bible-page { --orhar-bg-art: url('/assets/responsive/background_dark-768.webp?v=ae2407fe6382ef98'); }
-.brand-home { --orhar-bg-art: url('/assets/responsive/brand/orhar-bandeau-light-768.webp?v=ae2407fe6382ef98'); }
-.quest-page { --orhar-bg-art: url('/assets/responsive/quest/galilee-light-768.webp?v=ae2407fe6382ef98'); }
-.tts-page { --orhar-bg-art: url('/assets/responsive/tts/orhar-tts-web-light-768.webp?v=ae2407fe6382ef98'); }
-html[data-theme="dark"] .brand-home { --orhar-bg-art: url('/assets/responsive/brand/orhar-bandeau-dark-768.webp?v=ae2407fe6382ef98'); }
-html[data-theme="dark"] .quest-page { --orhar-bg-art: url('/assets/responsive/quest/galilee-dark-768.webp?v=ae2407fe6382ef98'); }
-html[data-theme="dark"] .tts-page { --orhar-bg-art: url('/assets/responsive/tts/orhar-tts-web-dark-768.webp?v=ae2407fe6382ef98'); }
+:root, .bible-page { --orhar-bg-art: url('/assets/responsive/background_light-768.webp?v=8f08ef7570e56f4a'); }
+html[data-theme="dark"], html[data-theme="dark"] .bible-page { --orhar-bg-art: url('/assets/responsive/background_dark-768.webp?v=8f08ef7570e56f4a'); }
+.brand-home { --orhar-bg-art: url('/assets/responsive/brand/orhar-bandeau-light-768.webp?v=8f08ef7570e56f4a'); }
+.quest-page { --orhar-bg-art: url('/assets/responsive/quest/galilee-light-768.webp?v=8f08ef7570e56f4a'); }
+.tts-page { --orhar-bg-art: url('/assets/responsive/tts/orhar-tts-web-light-768.webp?v=8f08ef7570e56f4a'); }
+html[data-theme="dark"] .brand-home { --orhar-bg-art: url('/assets/responsive/brand/orhar-bandeau-dark-768.webp?v=8f08ef7570e56f4a'); }
+html[data-theme="dark"] .quest-page { --orhar-bg-art: url('/assets/responsive/quest/galilee-dark-768.webp?v=8f08ef7570e56f4a'); }
+html[data-theme="dark"] .tts-page { --orhar-bg-art: url('/assets/responsive/tts/orhar-tts-web-dark-768.webp?v=8f08ef7570e56f4a'); }
 }
 /* End responsive backgrounds */

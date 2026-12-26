@@ -14,6 +14,7 @@ const questSeasons = JSON.parse(readFileSync(resolve(root, 'data/quest-seasons.j
 const questChapters = JSON.parse(readFileSync(resolve(root, 'data/quest-chapters.json'), 'utf8'));
 const questGallery = JSON.parse(readFileSync(resolve(root, 'data/quest-gallery.json'), 'utf8'));
 const questApp = JSON.parse(readFileSync(resolve(root, 'data/apps.json'), 'utf8')).apps.find(app => app.id === 'orhar-quest');
+const playLinks = JSON.parse(readFileSync(resolve(root, 'data/play-links.json'), 'utf8'));
 const newsCount = JSON.parse(readFileSync(resolve(root,'actuality-data.json'),'utf8')).updates.length;
 let checks = 0;
 function assert(condition, message) { if (!condition) throw new Error(message); checks++; }
@@ -138,6 +139,14 @@ for (const code of languages) {
   assert((news.match(/class="news-card reveal"/g)||[]).length===newsCount, `${code}: news incomplete`);
   assert(news.includes('BreadcrumbList'), `${code}/actuality.html: BreadcrumbList schema missing`);
   assert(news.includes('google-play-app'), `${code}/actuality.html: google-play-app meta missing`);
+  // Published apps must offer their Google Play link; Orhar Bible never shows a version number.
+  const ttsPage = readFileSync(resolve(root,code,'tts.html'),'utf8'), appsPage = readFileSync(resolve(root,code,'app.html'),'utf8');
+  for (const [app, page] of [['orhar-quest', questPage], ['orhar-tts', ttsPage]]) {
+    const url = playLinks[app].url;
+    assert(url && [page, home, appsPage].every(html => html.includes(`href="${url}"`)), `${code}: Google Play link missing for ${app}`);
+    assert(!page.includes('play-soon'), `${code}: ${app} still announced as coming soon`);
+  }
+  for (const html of [home, bible, gallery, news, appdemo, appsPage]) assert(!/ORHAR 1\.\d|(?:Version|Versión|Versione|Versão|Wersja) 1\.\d|<strong>1\.\d/.test(html), `${code}: Orhar Bible version number displayed`);
   if (code !== 'en') assert(!home.includes('A home shaped around today'), `${code}: English fallback found`);
 }
 for (const name of oldShots) assert(!existsSync(resolve(root,'screenshots',name)), `Old screenshot retained: ${name}`);

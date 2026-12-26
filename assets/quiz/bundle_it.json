@@ -119,7 +119,7 @@
   {
     "id": 4359,
     "originalId": "4359|II|E|40|intermediate|MCQ",
-    "question": "Quale titolo un giovane dà a Gesù in Matteo 19?",
+    "question": "Quale titolo un giovane dà a Gesù?",
     "difficulty": "intermediate",
     "questionType": "MCQ",
     "sectionCode": "II",
@@ -309,7 +309,7 @@
     "createdAt": "2026-04-14T05:29:28.664122Z",
     "answers": [
       {
-        "text": "Sul Monte degli Ulivi",
+        "text": "Nella città di Gerico",
         "correct": false
       },
       {
@@ -714,7 +714,7 @@
   {
     "id": 4846,
     "originalId": "4846|II|E|44|beginner|MCQ",
-    "question": "Dove Gesù apparve ai discepoli dopo la Sua risurrezione secondo Giovanni 21?",
+    "question": "Dove appare Gesù risorto ai discepoli andati a pescare?",
     "difficulty": "beginner",
     "questionType": "MCQ",
     "sectionCode": "II",
@@ -761,7 +761,7 @@
   {
     "id": 4229,
     "originalId": "4229|II|E|39|advanced|MCQ",
-    "question": "Quali due qualità animali Gesù raccomandò ai discepoli perseguitati?",
+    "question": "Quali due animali Gesù dà come esempio?",
     "difficulty": "advanced",
     "questionType": "MCQ",
     "sectionCode": "II",
@@ -771,19 +771,19 @@
     "createdAt": "2026-04-14T05:29:28.660559Z",
     "answers": [
       {
-        "text": "Leoni tra gli agnelli",
+        "text": "Il leone e l'aquila",
         "correct": false
       },
       {
-        "text": "Pecore tra i lupi",
+        "text": "Il serpente e la colomba",
         "correct": true
       },
       {
-        "text": "Colombe tra le volpi",
+        "text": "La volpe e il bue",
         "correct": false
       },
       {
-        "text": "Aquile tra i serpenti",
+        "text": "L'agnello e l'orso",
         "correct": false
       }
     ],
@@ -869,7 +869,7 @@
         "correct": false
       },
       {
-        "text": "La gelosia",
+        "text": "La pigrizia",
         "correct": true
       }
     ],

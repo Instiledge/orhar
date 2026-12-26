@@ -40,31 +40,31 @@
     <meta name="twitter:creator" content="@orhar_app">
 
     <!-- ========== FAVICONS ========== -->
-    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=8f08ef7570e56f4a">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-96x96.png?v=8f08ef7570e56f4a">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8f08ef7570e56f4a">
-    <link rel="mask-icon" href="/safari-pinned-tab.svg?v=8f08ef7570e56f4a" color="#1A2E4A">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=4ab12a4f424195d4">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-96x96.png?v=4ab12a4f424195d4">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4ab12a4f424195d4">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg?v=4ab12a4f424195d4" color="#1A2E4A">
     <meta name="msapplication-TileColor" content="#1A2E4A">
     <meta name="msapplication-config" content="/browserconfig.xml">
 
     <!-- ========== PWA ========== -->
-    <link rel="manifest" href="/manifest.json?v=8f08ef7570e56f4a">
+    <link rel="manifest" href="/manifest.json?v=4ab12a4f424195d4">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="ORHAR">
 
     <!-- ========== iOS SPLASH SCREEN ========== -->
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png?v=8f08ef7570e56f4a" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
-    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png?v=8f08ef7570e56f4a" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
-    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png?v=8f08ef7570e56f4a" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)">
-    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png?v=8f08ef7570e56f4a" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png?v=4ab12a4f424195d4" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png?v=4ab12a4f424195d4" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
+    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png?v=4ab12a4f424195d4" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)">
+    <link rel="apple-touch-startup-image" href="/apple-splash-2048.png?v=4ab12a4f424195d4" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
     
     <!-- ========== SERVICE WORKER ========== -->
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/service-worker.js?v=8f08ef7570e56f4a', { updateViaCache: 'none' })
+                navigator.serviceWorker.register('/service-worker.js?v=4ab12a4f424195d4', { updateViaCache: 'none' })
                     .then(registration => registration.update())
                     .then(() => console.log('ORHAR: Service Worker registered'))
                     .catch(() => console.log('ORHAR: Service Worker registration failed'));
@@ -646,15 +646,15 @@
             font-size: 14px;
         }
     </style>
-    <link rel="stylesheet" href="/legacy-layout.css?v=8f08ef7570e56f4a">
-    <script src="/site.js?v=8f08ef7570e56f4a" defer></script>
+    <link rel="stylesheet" href="/legacy-layout.css?v=4ab12a4f424195d4">
+    <script src="/site.js?v=4ab12a4f424195d4" defer></script>
 </head>
 <body>
 
     <header>
         <a href="/" class="logo-container">
-            <img src="/assets/brand/orhar-mark.webp?v=8f08ef7570e56f4a" alt="ORHAR Logo" class="logo-img" onerror="this.style.display='none'">
-            <img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp?v=8f08ef7570e56f4a" alt="ORHAR" width="768" height="134">
+            <img src="/assets/brand/orhar-mark.webp?v=4ab12a4f424195d4" alt="ORHAR Logo" class="logo-img" onerror="this.style.display='none'">
+            <img class="brand-wordmark" src="/assets/brand/orhar-wordmark.webp?v=4ab12a4f424195d4" alt="ORHAR" width="768" height="134">
         </a>
         <nav class="nav-links">
             <a href="/" data-i18n="nav_home">Home</a>
@@ -679,7 +679,7 @@
             <div class="legal-badge" data-i18n="l_badge">✦ Transparency & Gratitude</div>
             <h1 data-i18n="l_title">Open Source Licenses</h1>
         </div>
-        <p class="eff-date" data-i18n="l_date">Last Updated: April 2026</p>
+        <p class="eff-date" data-i18n="l_date">Last Updated: December 2026</p>
 
         <!-- ========== DYNAMIC CONTENT ========== -->
         <div id="legal-content"></div>
@@ -776,7 +776,7 @@ SOFTWARE.`;
                 nav_prev: "Preview",
                 l_badge: "✦ Transparency & Gratitude",
                 l_title: "Open Source Licenses",
-                l_date: "Last Updated: April 2026",
+                l_date: "Last Updated: December 2026",
                 legal_title: "Legal & Transparency",
                 legal_sub: "Your trust matters. Read our policies and licenses.",
                 foot_made: "Made with ❤️ for the life of prayer.",
@@ -916,9 +916,27 @@ SOFTWARE.`;
                     <div class="license-box">
                         <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Bible Translations</div>
                         <div class="license-type">Various (Public Domain / Licensed Sources)</div>
-                        <div class="license-description">ORHAR provides access to multiple Bible translations. Most are in the public domain or used under explicit permission. Users should refer to individual Bible version attributions within the app for specific copyright and usage terms.</div>
+                        <div class="license-description">ORHAR provides access to multiple Bible translations. Most are in the public domain or used under explicit permission. Translations whose license requires a credit are listed below.</div>
                     </div>
 
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Sainte Bible néo-Crampon Libre</div>
+                        <div class="license-type">CC BY-SA 4.0</div>
+                        <div class="license-description">French Bible in our apps. Text formatted for the apps. Adapted versions of this text remain under the same license.</div>
+                        <div class="license-details"><span>© 2022 Fraternité de Tibériade</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">License</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=francl" target="_blank" rel="noopener noreferrer">Source</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Uwspółcześniona Biblia Gdańska</div>
+                        <div class="license-type">CC BY-ND 4.0</div>
+                        <div class="license-description">Polish Bible in our apps. Text formatted for the apps. The license does not allow sharing modified versions of the text.</div>
+                        <div class="license-details"><span>© 2018 Fundacja Wrota Nadziei</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener noreferrer">License</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=polubg" target="_blank" rel="noopener noreferrer">Source</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-music"></i></span> Music and ambient sounds</div>
+                        <div class="license-type">Powered by Stability AI</div>
+                        <div class="license-description">Most of the music and ambient sounds in Orhar Bible, Orhar Quest, this website and our videos were created by ORHAR with the help of Stable Audio 3.</div>
+                        <div class="license-details"><span><i class="fas fa-globe"></i> <a href="https://stability.ai" target="_blank" rel="noopener noreferrer">stability.ai</a></span></div>
+                    </div>
                     <div class="license-box">
                         <div class="license-name"><span class="lib-icon"><i class="fas fa-church"></i></span> Catechism of the Catholic Church (CEC)</div>
                         <div class="license-type">Copyright © Libreria Editrice Vaticana</div>
@@ -949,7 +967,7 @@ SOFTWARE.`;
                 nav_prev: "Aperçu",
                 l_badge: "✦ Transparence & Gratitude",
                 l_title: "Licences Open Source",
-                l_date: "Dernière mise à jour : Avril 2026",
+                l_date: "Dernière mise à jour : Décembre 2026",
                 legal_title: "Légal & Transparence",
                 legal_sub: "Votre confiance compte. Consultez nos politiques et licences.",
                 foot_made: "Fait avec ❤️ pour la vie de prière.",
@@ -1077,9 +1095,27 @@ SOFTWARE.`;
                     <div class="license-box">
                         <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Traductions de la Bible</div>
                         <div class="license-type">Divers (Domaine Public / Sources Sous Licence)</div>
-                        <div class="license-description">ORHAR donne accès à plusieurs traductions de la Bible. La plupart sont dans le domaine public ou utilisées avec autorisation explicite. Les utilisateurs doivent se référer aux attributions individuelles dans l'application.</div>
+                        <div class="license-description">ORHAR donne accès à plusieurs traductions de la Bible. La plupart sont dans le domaine public ou utilisées avec autorisation explicite. Les traductions dont la licence demande un crédit sont citées ci-dessous.</div>
                     </div>
 
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Sainte Bible néo-Crampon Libre</div>
+                        <div class="license-type">CC BY-SA 4.0</div>
+                        <div class="license-description">Bible en français de nos applications. Texte mis en forme pour les applications. Les versions adaptées de ce texte restent sous la même licence.</div>
+                        <div class="license-details"><span>© 2022 Fraternité de Tibériade</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licence</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=francl" target="_blank" rel="noopener noreferrer">Source</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Uwspółcześniona Biblia Gdańska</div>
+                        <div class="license-type">CC BY-ND 4.0</div>
+                        <div class="license-description">Bible en polonais de nos applications. Texte mis en forme pour les applications. La licence ne permet pas de diffuser une version modifiée du texte.</div>
+                        <div class="license-details"><span>© 2018 Fundacja Wrota Nadziei</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener noreferrer">Licence</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=polubg" target="_blank" rel="noopener noreferrer">Source</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-music"></i></span> Musiques et ambiances sonores</div>
+                        <div class="license-type">Powered by Stability AI</div>
+                        <div class="license-description">La plupart des musiques et ambiances d’Orhar Bible, d’Orhar Quest, de ce site et de nos vidéos ont été créées par ORHAR avec l’aide de Stable Audio 3.</div>
+                        <div class="license-details"><span><i class="fas fa-globe"></i> <a href="https://stability.ai" target="_blank" rel="noopener noreferrer">stability.ai</a></span></div>
+                    </div>
                     <div class="license-box">
                         <div class="license-name"><span class="lib-icon"><i class="fas fa-church"></i></span> Catéchisme de l'Église Catholique (CEC)</div>
                         <div class="license-type">Copyright © Libreria Editrice Vaticana</div>
@@ -1110,7 +1146,7 @@ SOFTWARE.`;
                 nav_prev: "Vista Previa",
                 l_badge: "✦ Transparencia y Gratitud",
                 l_title: "Licencias de Código Abierto",
-                l_date: "Última actualización: Abril de 2026",
+                l_date: "Última actualización: Diciembre de 2026",
                 legal_title: "Legal y Transparencia",
                 legal_sub: "Tu confianza importa. Lee nuestras políticas y licencias.",
                 foot_made: "Hecho con ❤️ para la vida de oración.",
@@ -1238,9 +1274,27 @@ SOFTWARE.`;
                     <div class="license-box">
                         <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Traducciones de la Biblia</div>
                         <div class="license-type">Varias (Dominio Público / Fuentes con Licencia)</div>
-                        <div class="license-description">ORHAR proporciona acceso a múltiples traducciones de la Biblia. La mayoría son de dominio público o se usan con permiso explícito. Consulte las atribuciones individuales en la aplicación.</div>
+                        <div class="license-description">ORHAR proporciona acceso a múltiples traducciones de la Biblia. La mayoría son de dominio público o se usan con permiso explícito. Las traducciones cuya licencia exige un crédito se citan a continuación.</div>
                     </div>
 
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Sainte Bible néo-Crampon Libre</div>
+                        <div class="license-type">CC BY-SA 4.0</div>
+                        <div class="license-description">Biblia en francés de nuestras aplicaciones. Texto formateado para las aplicaciones. Las versiones adaptadas de este texto conservan la misma licencia.</div>
+                        <div class="license-details"><span>© 2022 Fraternité de Tibériade</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licencia</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=francl" target="_blank" rel="noopener noreferrer">Fuente</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Uwspółcześniona Biblia Gdańska</div>
+                        <div class="license-type">CC BY-ND 4.0</div>
+                        <div class="license-description">Biblia en polaco de nuestras aplicaciones. Texto formateado para las aplicaciones. La licencia no permite difundir versiones modificadas del texto.</div>
+                        <div class="license-details"><span>© 2018 Fundacja Wrota Nadziei</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener noreferrer">Licencia</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=polubg" target="_blank" rel="noopener noreferrer">Fuente</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-music"></i></span> Música y sonidos de ambiente</div>
+                        <div class="license-type">Powered by Stability AI</div>
+                        <div class="license-description">La mayor parte de la música y de los sonidos de ambiente de Orhar Bible, Orhar Quest, este sitio y nuestros vídeos fue creada por ORHAR con la ayuda de Stable Audio 3.</div>
+                        <div class="license-details"><span><i class="fas fa-globe"></i> <a href="https://stability.ai" target="_blank" rel="noopener noreferrer">stability.ai</a></span></div>
+                    </div>
                     <div class="license-box">
                         <div class="license-name"><span class="lib-icon"><i class="fas fa-church"></i></span> Catecismo de la Iglesia Católica (CEC)</div>
                         <div class="license-type">Copyright © Libreria Editrice Vaticana</div>
@@ -1271,7 +1325,7 @@ SOFTWARE.`;
                 nav_prev: "Vorschau",
                 l_badge: "✦ Transparenz & Dankbarkeit",
                 l_title: "Open Source Lizenzen",
-                l_date: "Zuletzt aktualisiert: April 2026",
+                l_date: "Zuletzt aktualisiert: Dezember 2026",
                 legal_title: "Rechtliches & Transparenz",
                 legal_sub: "Dein Vertrauen zählt. Lies unsere Richtlinien und Lizenzen.",
                 foot_made: "Gemacht mit ❤️ für das Leben im Gebet.",
@@ -1362,7 +1416,25 @@ SOFTWARE.`;
                     </div>
 
                     <h2 class="category-header"><i class="fas fa-book-open"></i> Inhalte & Daten</h2>
-                    <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Bibelübersetzungen</div><div class="license-type">Gemeinfrei / Lizenziert</div><div class="license-description">ORHAR bietet Zugang zu mehreren Bibelübersetzungen. Bitte die individuellen Angaben in der App beachten.</div></div>
+                    <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Bibelübersetzungen</div><div class="license-type">Gemeinfrei / Lizenziert</div><div class="license-description">ORHAR bietet Zugang zu mehreren Bibelübersetzungen. Übersetzungen, deren Lizenz eine Nennung verlangt, sind unten aufgeführt.</div></div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Sainte Bible néo-Crampon Libre</div>
+                        <div class="license-type">CC BY-SA 4.0</div>
+                        <div class="license-description">Französische Bibel in unseren Apps. Text für die Apps formatiert. Bearbeitete Fassungen dieses Textes bleiben unter derselben Lizenz.</div>
+                        <div class="license-details"><span>© 2022 Fraternité de Tibériade</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Lizenz</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=francl" target="_blank" rel="noopener noreferrer">Quelle</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Uwspółcześniona Biblia Gdańska</div>
+                        <div class="license-type">CC BY-ND 4.0</div>
+                        <div class="license-description">Polnische Bibel in unseren Apps. Text für die Apps formatiert. Die Lizenz erlaubt keine Verbreitung veränderter Fassungen des Textes.</div>
+                        <div class="license-details"><span>© 2018 Fundacja Wrota Nadziei</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener noreferrer">Lizenz</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=polubg" target="_blank" rel="noopener noreferrer">Quelle</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-music"></i></span> Musik und Klangwelten</div>
+                        <div class="license-type">Powered by Stability AI</div>
+                        <div class="license-description">Der Großteil der Musik und Klangwelten in Orhar Bible, Orhar Quest, auf dieser Website und in unseren Videos wurde von ORHAR mit Hilfe von Stable Audio 3 erstellt.</div>
+                        <div class="license-details"><span><i class="fas fa-globe"></i> <a href="https://stability.ai" target="_blank" rel="noopener noreferrer">stability.ai</a></span></div>
+                    </div>
                     <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-church"></i></span> Katechismus (CEC)</div><div class="license-type">Copyright © Libreria Editrice Vaticana</div><div class="license-description">Der vollständige Text wird für nicht-kommerzielle, lehrreiche und andächtige Nutzung bereitgestellt.</div></div>
 
                     <div class="highlight-box mit-section">
@@ -1383,7 +1455,7 @@ SOFTWARE.`;
                 nav_prev: "Anteprima",
                 l_badge: "✦ Trasparenza & Gratitudine",
                 l_title: "Licenze Open Source",
-                l_date: "Ultimo aggiornamento: Aprile 2026",
+                l_date: "Ultimo aggiornamento: Dicembre 2026",
                 legal_title: "Legale & Trasparenza",
                 legal_sub: "La tua fiducia conta. Leggi le nostre politiche e licenze.",
                 foot_made: "Fatto con ❤️ per la vita di preghiera.",
@@ -1474,7 +1546,25 @@ SOFTWARE.`;
                     </div>
 
                     <h2 class="category-header"><i class="fas fa-book-open"></i> Contenuti & Dati</h2>
-                    <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Traduzioni della Bibbia</div><div class="license-type">Dominio Pubblico / Concesse in Licenza</div><div class="license-description">ORHAR fornisce accesso a molteplici traduzioni. Consultare le attribuzioni nell'app.</div></div>
+                    <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Traduzioni della Bibbia</div><div class="license-type">Dominio Pubblico / Concesse in Licenza</div><div class="license-description">ORHAR fornisce accesso a molteplici traduzioni. Le traduzioni la cui licenza richiede un credito sono citate qui sotto.</div></div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Sainte Bible néo-Crampon Libre</div>
+                        <div class="license-type">CC BY-SA 4.0</div>
+                        <div class="license-description">Bibbia in francese delle nostre app. Testo formattato per le app. Le versioni adattate di questo testo restano sotto la stessa licenza.</div>
+                        <div class="license-details"><span>© 2022 Fraternité de Tibériade</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licenza</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=francl" target="_blank" rel="noopener noreferrer">Fonte</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Uwspółcześniona Biblia Gdańska</div>
+                        <div class="license-type">CC BY-ND 4.0</div>
+                        <div class="license-description">Bibbia in polacco delle nostre app. Testo formattato per le app. La licenza non consente di diffondere versioni modificate del testo.</div>
+                        <div class="license-details"><span>© 2018 Fundacja Wrota Nadziei</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener noreferrer">Licenza</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=polubg" target="_blank" rel="noopener noreferrer">Fonte</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-music"></i></span> Musica e suoni d’ambiente</div>
+                        <div class="license-type">Powered by Stability AI</div>
+                        <div class="license-description">La maggior parte della musica e dei suoni d’ambiente di Orhar Bible, Orhar Quest, di questo sito e dei nostri video è stata creata da ORHAR con l’aiuto di Stable Audio 3.</div>
+                        <div class="license-details"><span><i class="fas fa-globe"></i> <a href="https://stability.ai" target="_blank" rel="noopener noreferrer">stability.ai</a></span></div>
+                    </div>
                     <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-church"></i></span> Catechismo (CEC)</div><div class="license-type">Copyright © Libreria Editrice Vaticana</div><div class="license-description">Il testo completo è fornito per uso non commerciale, educativo e devozionale.</div></div>
 
                     <div class="highlight-box mit-section">
@@ -1495,7 +1585,7 @@ SOFTWARE.`;
                 nav_prev: "Pré-visualizar",
                 l_badge: "✦ Transparência & Gratidão",
                 l_title: "Licenças de Código Aberto",
-                l_date: "Última atualização: Abril de 2026",
+                l_date: "Última atualização: Dezembro de 2026",
                 legal_title: "Legal & Transparência",
                 legal_sub: "Sua confiança importa. Leia nossas políticas e licenças.",
                 foot_made: "Feito com ❤️ para a vida de oração.",
@@ -1586,7 +1676,25 @@ SOFTWARE.`;
                     </div>
 
                     <h2 class="category-header"><i class="fas fa-book-open"></i> Conteúdo & Dados</h2>
-                    <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Traduções da Bíblia</div><div class="license-type">Domínio Público / Licenciadas</div><div class="license-description">ORHAR fornece acesso a múltiplas traduções. Consulte as atribuições no aplicativo.</div></div>
+                    <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Traduções da Bíblia</div><div class="license-type">Domínio Público / Licenciadas</div><div class="license-description">ORHAR fornece acesso a múltiplas traduções. As traduções cuja licença exige um crédito são citadas abaixo.</div></div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Sainte Bible néo-Crampon Libre</div>
+                        <div class="license-type">CC BY-SA 4.0</div>
+                        <div class="license-description">Bíblia em francês das nossas aplicações. Texto formatado para as aplicações. As versões adaptadas deste texto mantêm a mesma licença.</div>
+                        <div class="license-details"><span>© 2022 Fraternité de Tibériade</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=francl" target="_blank" rel="noopener noreferrer">Fonte</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Uwspółcześniona Biblia Gdańska</div>
+                        <div class="license-type">CC BY-ND 4.0</div>
+                        <div class="license-description">Bíblia em polaco das nossas aplicações. Texto formatado para as aplicações. A licença não permite divulgar versões modificadas do texto.</div>
+                        <div class="license-details"><span>© 2018 Fundacja Wrota Nadziei</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener noreferrer">Licença</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=polubg" target="_blank" rel="noopener noreferrer">Fonte</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-music"></i></span> Música e sons ambiente</div>
+                        <div class="license-type">Powered by Stability AI</div>
+                        <div class="license-description">A maior parte da música e dos sons ambiente do Orhar Bible, do Orhar Quest, deste site e dos nossos vídeos foi criada pela ORHAR com a ajuda do Stable Audio 3.</div>
+                        <div class="license-details"><span><i class="fas fa-globe"></i> <a href="https://stability.ai" target="_blank" rel="noopener noreferrer">stability.ai</a></span></div>
+                    </div>
                     <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-church"></i></span> Catecismo (CEC)</div><div class="license-type">Copyright © Libreria Editrice Vaticana</div><div class="license-description">O texto completo é fornecido para uso não comercial, educacional e devocional.</div></div>
 
                     <div class="highlight-box mit-section">
@@ -1607,7 +1715,7 @@ SOFTWARE.`;
                 nav_prev: "Podgląd",
                 l_badge: "✦ Przejrzystość & Wdzięczność",
                 l_title: "Licencje Open Source",
-                l_date: "Ostatnia aktualizacja: Kwiecień 2026",
+                l_date: "Ostatnia aktualizacja: Grudzień 2026",
                 legal_title: "Prawne i Przejrzystość",
                 legal_sub: "Twoje zaufanie ma znaczenie. Przeczytaj nasze zasady i licencje.",
                 foot_made: "Stworzone z ❤️ dla życia modlitewnego.",
@@ -1698,7 +1806,25 @@ SOFTWARE.`;
                     </div>
 
                     <h2 class="category-header"><i class="fas fa-book-open"></i> Treści & Dane</h2>
-                    <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Tłumaczenia Biblii</div><div class="license-type">Domena Publiczna / Licencjonowane</div><div class="license-description">ORHAR zapewnia dostęp do wielu tłumaczeń. Szczegóły w atrybucjach w aplikacji.</div></div>
+                    <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Tłumaczenia Biblii</div><div class="license-type">Domena Publiczna / Licencjonowane</div><div class="license-description">ORHAR zapewnia dostęp do wielu tłumaczeń. Przekłady, których licencja wymaga podania źródła, wymieniono poniżej.</div></div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Sainte Bible néo-Crampon Libre</div>
+                        <div class="license-type">CC BY-SA 4.0</div>
+                        <div class="license-description">Francuska Biblia w naszych aplikacjach. Tekst sformatowany na potrzeby aplikacji. Zmienione wersje tego tekstu pozostają na tej samej licencji.</div>
+                        <div class="license-details"><span>© 2022 Fraternité de Tibériade</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licencja</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=francl" target="_blank" rel="noopener noreferrer">Źródło</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-bible"></i></span> Uwspółcześniona Biblia Gdańska</div>
+                        <div class="license-type">CC BY-ND 4.0</div>
+                        <div class="license-description">Polska Biblia w naszych aplikacjach. Tekst sformatowany na potrzeby aplikacji. Licencja nie pozwala rozpowszechniać zmienionych wersji tekstu.</div>
+                        <div class="license-details"><span>© 2018 Fundacja Wrota Nadziei</span><span><i class="fas fa-scale-balanced"></i> <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener noreferrer">Licencja</a></span><span><i class="fas fa-globe"></i> <a href="https://ebible.org/details.php?id=polubg" target="_blank" rel="noopener noreferrer">Źródło</a></span></div>
+                    </div>
+                    <div class="license-box">
+                        <div class="license-name"><span class="lib-icon"><i class="fas fa-music"></i></span> Muzyka i dźwięki tła</div>
+                        <div class="license-type">Powered by Stability AI</div>
+                        <div class="license-description">Większość muzyki i dźwięków tła w Orhar Bible, Orhar Quest, na tej stronie i w naszych filmach została stworzona przez ORHAR z pomocą Stable Audio 3.</div>
+                        <div class="license-details"><span><i class="fas fa-globe"></i> <a href="https://stability.ai" target="_blank" rel="noopener noreferrer">stability.ai</a></span></div>
+                    </div>
                     <div class="license-box"><div class="license-name"><span class="lib-icon"><i class="fas fa-church"></i></span> Katechizm (CEC)</div><div class="license-type">Copyright © Libreria Editrice Vaticana</div><div class="license-description">Pełny tekst udostępniany do użytku niekomercyjnego, edukacyjnego i dewocyjnego.</div></div>
 
                     <div class="highlight-box mit-section">

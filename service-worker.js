@@ -1,9 +1,9 @@
 // ORHAR: a small shared shell, then cache only pages the visitor actually opens.
-const RELEASE = '945d8d05690536ac';
+const RELEASE = 'fc334008721988ee';
 const CACHE_NAME = `orhar-cache-${RELEASE}`;
 const CORE_ASSETS = [
-  '/site.css?v=945d8d05690536ac', '/navigation.css?v=945d8d05690536ac', '/site.js?v=945d8d05690536ac',
-  '/assets/brand/orhar-mark.webp?v=945d8d05690536ac', '/assets/brand/orhar-wordmark.webp?v=945d8d05690536ac'
+  '/site.css?v=fc334008721988ee', '/navigation.css?v=fc334008721988ee', '/site.js?v=fc334008721988ee',
+  '/assets/brand/orhar-mark.webp?v=fc334008721988ee', '/assets/brand/orhar-wordmark.webp?v=fc334008721988ee'
 ];
 const MAX_ENTRIES = 60;
 const offlineMessages = {

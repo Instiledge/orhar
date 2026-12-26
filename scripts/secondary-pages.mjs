@@ -37,13 +37,13 @@ export const brandStory = {
 };
 
 const localeScreens = {
-  en: ['home','bible','reader','parobible','plan','quiz','books','mypath','meditbrary'],
-  fr: ['home','bible','reader','parobible','plan','quiz','books','mypath','meditbrary'],
-  es: ['home','bible','reader','parobible','plan','quiz','books','mypath','meditbrary'],
-  de: ['home','bible','reader','parobible','plan','quiz','books','mypath','meditbrary'],
-  it: ['home','bible','reader','parobible','plan','quiz','books','mypath','meditbrary'],
-  pt: ['home','bible','reader','parobible','plan','quiz','books','mypath','meditbrary'],
-  pl: ['home','bible','reader','parobible','plan','quiz','books','mypath','meditbrary']
+  en: ['home','bible','reader','plan','quiz','books','mypath','meditbrary'],
+  fr: ['home','bible','reader','plan','quiz','books','mypath','meditbrary'],
+  es: ['home','bible','reader','plan','quiz','books','mypath','meditbrary'],
+  de: ['home','bible','reader','plan','quiz','books','mypath','meditbrary'],
+  it: ['home','bible','reader','plan','quiz','books','mypath','meditbrary'],
+  pt: ['home','bible','reader','plan','quiz','books','mypath','meditbrary'],
+  pl: ['home','bible','reader','plan','quiz','books','mypath','meditbrary']
 };
 const localeScreenFiles = {
   en: {home:'001-home_en.png',bible:'002-bible-selection_en.png',reader:'003-bible-reader_en.png',parobible:'004-parobible_en.png',plan:'005-reading-plan_en.png',quiz:'006-quiz_en.png',books:'007-books_en.png',mypath:'008-my-path_en.png',meditbrary:'009-meditbrary_en.png'},
@@ -56,7 +56,7 @@ const localeScreenFiles = {
 };
 export const localizedScreenshotPaths = Object.fromEntries(
   Object.entries(localeScreenFiles).map(([locale, files]) => [locale,
-    Object.fromEntries(Object.entries(files).map(([module]) => [module, `/screenshots/locales/${locale}/app-${module}-2026.webp${['parobible', 'meditbrary'].includes(module) ? '?v=20261120' : ''}`]))
+    Object.fromEntries(Object.entries(files).filter(([module]) => module !== 'parobible').map(([module]) => [module, `/screenshots/locales/${locale}/app-${module}-2026.webp${['parobible', 'meditbrary'].includes(module) ? '?v=20261120' : ''}`]))
   ])
 );
 const galleryCardIndex = {home:0,bible:1,reader:2,parobible:3,mypath:4,plan:5,quiz:6,books:7,meditbrary:8};

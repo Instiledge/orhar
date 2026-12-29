@@ -1,6 +1,50 @@
 {
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-29",
   "updates": [
+    {
+      "id": "update-009",
+      "date": "2026-12-29",
+      "apps": [
+        "orhar-bible"
+      ],
+      "translations": {
+        "fr": {
+          "badge": "🙏 Nouveauté",
+          "title": "Parcours de prière arrive dans Orhar Bible",
+          "content": "Priez seul, à deux, en famille ou en groupe : suivez un parcours prêt à l’emploi ou composez le vôtre avec des prières, des versets et un temps de silence, puis écoutez-le à voix haute. Vous pouvez indiquer son moment (matin, soir, Avent, Carême…) et le partager avec la communauté. Avec Premium, vos parcours vous suivent d’un appareil à l’autre. Disponible dans la prochaine version de l’app, encore en test interne."
+        },
+        "en": {
+          "badge": "🙏 New",
+          "title": "Prayer journeys are coming to Orhar Bible",
+          "content": "Pray alone, as a pair, as a family or in a group: follow a ready-made journey or compose your own with prayers, verses and a time of silence, then listen to it read aloud. You can set its moment (morning, evening, Advent, Lent…) and share it with the community. With Premium, your journeys follow you from one device to another. Available in the next version of the app, which is still in internal testing."
+        },
+        "es": {
+          "badge": "🙏 Novedad",
+          "title": "Los recorridos de oración llegan a Orhar Bible",
+          "content": "Reza a solas, en pareja, en familia o en grupo: sigue un recorrido ya preparado o crea el tuyo con oraciones, versículos y un tiempo de silencio, y escúchalo en voz alta. Puedes indicar su momento (mañana, noche, Adviento, Cuaresma…) y compartirlo con la comunidad. Con Premium, tus recorridos te acompañan de un dispositivo a otro. Disponible en la próxima versión de la app, todavía en prueba interna."
+        },
+        "de": {
+          "badge": "🙏 Neu",
+          "title": "Gebetswege kommen in Orhar Bible",
+          "content": "Bete allein, zu zweit, als Familie oder in der Gruppe: Folge einem fertigen Weg oder stelle deinen eigenen aus Gebeten, Versen und einer Zeit der Stille zusammen und lass ihn dir vorlesen. Du kannst seinen Zeitpunkt angeben (Morgen, Abend, Advent, Fastenzeit …) und ihn mit der Gemeinschaft teilen. Mit Premium begleiten dich deine Wege von Gerät zu Gerät. Verfügbar in der nächsten Version der App, die sich noch im internen Test befindet."
+        },
+        "it": {
+          "badge": "🙏 Novità",
+          "title": "I percorsi di preghiera arrivano in Orhar Bible",
+          "content": "Prega da solo, in due, in famiglia o in gruppo: segui un percorso già pronto o componi il tuo con preghiere, versetti e un tempo di silenzio, poi ascoltalo ad alta voce. Puoi indicarne il momento (mattino, sera, Avvento, Quaresima…) e condividerlo con la comunità. Con Premium, i tuoi percorsi ti seguono da un dispositivo all’altro. Disponibile nella prossima versione dell’app, ancora in test interno."
+        },
+        "pt": {
+          "badge": "🙏 Novidade",
+          "title": "Os percursos de oração chegam ao Orhar Bible",
+          "content": "Reze sozinho, a dois, em família ou em grupo: siga um percurso pronto ou monte o seu com orações, versículos e um tempo de silêncio, e ouça-o em voz alta. Você pode indicar o momento (manhã, noite, Advento, Quaresma…) e compartilhá-lo com a comunidade. Com o Premium, seus percursos acompanham você de um aparelho para outro. Disponível na próxima versão do app, ainda em teste interno."
+        },
+        "pl": {
+          "badge": "🙏 Nowość",
+          "title": "Ścieżki modlitwy trafiają do Orhar Bible",
+          "content": "Módl się samemu, we dwoje, w rodzinie lub w grupie: skorzystaj z gotowej ścieżki albo ułóż własną z modlitw, wersetów i chwili ciszy, a potem posłuchaj jej na głos. Możesz wskazać jej porę (rano, wieczór, Adwent, Wielki Post…) i podzielić się nią ze wspólnotą. Z Premium twoje ścieżki są z tobą na każdym urządzeniu. Dostępne w następnej wersji aplikacji, która jest jeszcze w testach wewnętrznych."
+        }
+      }
+    },
     {
       "id": "update-008",
       "date": "2026-12-26",

@@ -1,6 +1,6 @@
 # ORHAR — The Mountain of Light ⛰️✨
 
-The localized entrance now presents the **ORHAR brand**. **Orhar Bible** is the flagship application at `/[lang]/bible`; **Orhar Quest** is at `/[lang]/quest` and **Orhar TTS** at `/[lang]/tts`; both are available on Google Play. Orhar Bible is in internal testing. Their galleries, demos, audio previews and trailers remain accessible through the shared application hierarchy.
+The localized entrance now presents the **ORHAR brand**. **Orhar Bible** is the flagship application at `/[lang]/bible`; **Orhar Quest** is at `/[lang]/quest` and **Orhar TTS** at `/[lang]/tts`; Orhar Bible, Orhar Quest and Orhar TTS are available on Google Play. Their galleries, demos, audio previews and trailers remain accessible through the shared application hierarchy.
 
 Local preview with production-style clean URLs and audio/video range requests:
 
@@ -199,7 +199,7 @@ To keep the GitHub repository and GitHub Pages site lightweight and fast:
 ## 📱 Mobile Application
 
 - [Orhar Quest](https://play.google.com/store/apps/details?id=com.orhar.quest) (`com.orhar.quest`) and [Orhar TTS](https://play.google.com/store/apps/details?id=org.orhar.tts) (`org.orhar.tts`) are available on Google Play.
-- Orhar Bible (`com.orhar.bible`) is in internal testing.
+- Orhar Bible (`com.orhar.bible`) is available on Google Play.
 
 Store links are set in `data/play-links.json`.
 
@@ -220,7 +220,7 @@ Store links are set in `data/play-links.json`.
 | 🌐 **Official Website** | [orhar.com](https://orhar.com) |
 | 📧 **Contact & Support** | [contact@orhar.com](mailto:contact@orhar.com) |
 | 🔒 **Security Inquiries** | [contact@orhar.com](mailto:contact@orhar.com) |
-| 📱 **Applications** | Orhar Quest and Orhar TTS on Google Play; Orhar Bible in internal testing. |
+| 📱 **Applications** | Orhar Bible, Orhar Quest and Orhar TTS on Google Play. |
 
 ---
 

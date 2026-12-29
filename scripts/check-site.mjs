@@ -141,6 +141,7 @@ for (const code of languages) {
   assert(news.includes('google-play-app'), `${code}/actuality.html: google-play-app meta missing`);
   // Published apps must offer their Google Play link; Orhar Bible never shows a version number.
   const ttsPage = readFileSync(resolve(root,code,'tts.html'),'utf8'), appsPage = readFileSync(resolve(root,code,'app.html'),'utf8');
+  assert(playLinks['orhar-bible'].url && [bible, appsPage].every(html => html.includes(`href="${playLinks['orhar-bible'].url}"`) && !html.includes('play-soon')), `${code}: Google Play link missing for orhar-bible`);
   for (const [app, page] of [['orhar-quest', questPage], ['orhar-tts', ttsPage]]) {
     const url = playLinks[app].url;
     assert(url && [page, home, appsPage].every(html => html.includes(`href="${url}"`)), `${code}: Google Play link missing for ${app}`);

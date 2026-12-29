@@ -49,7 +49,7 @@ export const questTranslations = {
     trailerDesc: "Discover the Bible stories and hands-on puzzles in the official trailer.",
     appsHubEyebrow: 'ORHAR Apps',
     appsHubTitle: 'Three apps, one light',
-    appsHubIntro: 'Orhar Quest and Orhar TTS are available on Google Play for Android. Orhar Bible is in internal testing. Join the newsletter to hear about its release.',
+    appsHubIntro: 'Orhar Bible, Orhar Quest and Orhar TTS are available on Google Play for Android.',
     appsHubNotify: 'Be notified of announcements',
     slideLang: 'en'
   },
@@ -101,7 +101,7 @@ export const questTranslations = {
     trailerDesc: "Découvrez les récits bibliques et les puzzles tactiles dans la bande-annonce officielle.",
     appsHubEyebrow: 'Applications ORHAR',
     appsHubTitle: 'Trois applications, une même lumière',
-    appsHubIntro: 'Orhar Quest et Orhar TTS sont disponibles sur Google Play pour Android. Orhar Bible est en test interne. Inscrivez-vous pour être prévenu de sa sortie.',
+    appsHubIntro: 'Orhar Bible, Orhar Quest et Orhar TTS sont disponibles sur Google Play pour Android.',
     appsHubNotify: 'Être prévenu des annonces',
     slideLang: 'fr'
   },
@@ -153,7 +153,7 @@ export const questTranslations = {
     trailerDesc: "Descubre los relatos bíblicos y los rompecabezas táctiles en el tráiler oficial.",
     appsHubEyebrow: 'Apps ORHAR',
     appsHubTitle: 'Tres aplicaciones, una misma luz',
-    appsHubIntro: 'Orhar Quest y Orhar TTS están disponibles en Google Play para Android. Orhar Bible está en pruebas internas. Únete al boletín para enterarte de su lanzamiento.',
+    appsHubIntro: 'Orhar Bible, Orhar Quest y Orhar TTS están disponibles en Google Play para Android.',
     appsHubNotify: 'Avisarme de los anuncios',
     slideLang: 'es'
   },
@@ -205,7 +205,7 @@ export const questTranslations = {
     trailerDesc: "Entdecke die biblischen Geschichten und die interaktiven Rätsel im offiziellen Trailer.",
     appsHubEyebrow: 'ORHAR-Apps',
     appsHubTitle: 'Drei Apps, ein Licht',
-    appsHubIntro: 'Orhar Quest und Orhar TTS sind bei Google Play für Android verfügbar. Orhar Bible befindet sich im internen Test. Abonniere den Newsletter, um von der Veröffentlichung zu erfahren.',
+    appsHubIntro: 'Orhar Bible, Orhar Quest und Orhar TTS sind bei Google Play für Android verfügbar.',
     appsHubNotify: 'Über Ankündigungen benachrichtigen',
     slideLang: 'de'
   },
@@ -257,7 +257,7 @@ export const questTranslations = {
     trailerDesc: "Scopri i racconti biblici e i puzzle tattili nel trailer ufficiale.",
     appsHubEyebrow: 'App ORHAR',
     appsHubTitle: 'Tre app, una stessa luce',
-    appsHubIntro: 'Orhar Quest e Orhar TTS sono disponibili su Google Play per Android. Orhar Bible è in test interno. Iscriviti per sapere quando uscirà.',
+    appsHubIntro: 'Orhar Bible, Orhar Quest e Orhar TTS sono disponibili su Google Play per Android.',
     appsHubNotify: 'Avvisami degli annunci',
     slideLang: 'it'
   },
@@ -309,7 +309,7 @@ export const questTranslations = {
     trailerDesc: "Descubra as histórias bíblicas e os puzzles táteis no trailer oficial.",
     appsHubEyebrow: 'Apps ORHAR',
     appsHubTitle: 'Três aplicações, uma mesma luz',
-    appsHubIntro: 'O Orhar Quest e o Orhar TTS estão disponíveis no Google Play para Android. O Orhar Bible está em teste interno. Inscreve-te para seres avisado do lançamento.',
+    appsHubIntro: 'O Orhar Bible, o Orhar Quest e o Orhar TTS estão disponíveis no Google Play para Android.',
     appsHubNotify: 'Avisar dos anúncios',
     slideLang: 'pt'
   },
@@ -361,7 +361,7 @@ export const questTranslations = {
     trailerDesc: "Odkryj opowieści biblijne i łamigłówki dotykowe w oficjalnym zwiastunie.",
     appsHubEyebrow: 'Aplikacje ORHAR',
     appsHubTitle: 'Trzy aplikacje, jedno światło',
-    appsHubIntro: 'Orhar Quest i Orhar TTS są dostępne w Google Play na Androida. Orhar Bible jest w testach wewnętrznych. Zapisz się, aby dowiedzieć się o premierze.',
+    appsHubIntro: 'Orhar Bible, Orhar Quest i Orhar TTS są dostępne w Google Play na Androida.',
     appsHubNotify: 'Powiadom o ogłoszeniach',
     slideLang: 'pl'
   }

@@ -7,12 +7,12 @@
     {
       "id": "orhar-bible",
       "packageId": "com.orhar.bible",
-      "status": "internal-testing",
+      "status": "available",
       "platforms": [
         "Android",
         "iOS"
       ],
-      "icon": "/logo.png?v=2fd49b35172601af",
+      "icon": "/logo.png?v=d03849c9eab237e5",
       "routes": {
         "home": "/{lang}/bible",
         "preview": "/{lang}/preview.html",
@@ -26,43 +26,43 @@
           "tag": "Flagship App · Android & iOS",
           "description": "Offline Bible reading, liturgy, guided prayers, flexible plans, SianAQuiz, and contemplative Masterpieces.",
           "discover": "Explore Orhar Bible",
-          "status": "In internal testing"
+          "status": "Available on Google Play"
         },
         "fr": {
           "tag": "Application phare · Android & iOS",
           "description": "Lecture biblique hors ligne, liturgie, prières guidées, plans flexibles, SianAQuiz et Masterpieces contemplatifs.",
           "discover": "Découvrir Orhar Bible",
-          "status": "En test interne"
+          "status": "Disponible sur Google Play"
         },
         "es": {
           "tag": "App principal · Android & iOS",
           "description": "Lectura bíblica sin conexión, liturgia, oraciones guiadas, planes flexibles, SianAQuiz y Masterpieces contemplativos.",
           "discover": "Explorar Orhar Bible",
-          "status": "En pruebas internas"
+          "status": "Disponible en Google Play"
         },
         "de": {
           "tag": "Haupt-App · Android & iOS",
           "description": "Offline-Bibellektüre, Liturgie, geführte Gebete, flexible Lesepläne, SianAQuiz und kontemplative Masterpieces.",
           "discover": "Orhar Bible entdecken",
-          "status": "Im internen Test"
+          "status": "Verfügbar bei Google Play"
         },
         "it": {
           "tag": "App principale · Android & iOS",
           "description": "Lettura biblica offline, liturgia, preghiere guidate, piani flessibili, SianAQuiz e Masterpieces contemplativi.",
           "discover": "Scopri Orhar Bible",
-          "status": "In test interno"
+          "status": "Disponibile su Google Play"
         },
         "pt": {
           "tag": "App principal · Android & iOS",
           "description": "Leitura bíblica offline, liturgia, orações guiadas, planos flexíveis, SianAQuiz e Masterpieces contemplativos.",
           "discover": "Explorar Orhar Bible",
-          "status": "Em teste interno"
+          "status": "Disponível no Google Play"
         },
         "pl": {
           "tag": "Główna aplikacja · Android i iOS",
           "description": "Czytanie Biblii offline, liturgia, prowadzone modlitwy, elastyczne plany, SianAQuiz i kontemplacyjne Masterpieces.",
           "discover": "Poznaj Orhar Bible",
-          "status": "W testach wewnętrznych"
+          "status": "Dostępna w Google Play"
         }
       }
     },
@@ -73,10 +73,10 @@
       "platforms": [
         "Android"
       ],
-      "icon": "/assets/quest/quest-logo.webp?v=2fd49b35172601af",
-      "logoText": "/assets/quest/quest-logo-text.webp?v=2fd49b35172601af",
-      "mascot": "/assets/quest/mascot-lamp.webp?v=2fd49b35172601af",
-      "trailerThumb": "/assets/quest/quest-trailer-thumb.webp?v=2fd49b35172601af",
+      "icon": "/assets/quest/quest-logo.webp?v=d03849c9eab237e5",
+      "logoText": "/assets/quest/quest-logo-text.webp?v=d03849c9eab237e5",
+      "mascot": "/assets/quest/mascot-lamp.webp?v=d03849c9eab237e5",
+      "trailerThumb": "/assets/quest/quest-trailer-thumb.webp?v=d03849c9eab237e5",
       "trailers": {
         "en": "M1YNMJeorsU",
         "fr": "EB7XIiti0sY"
@@ -139,8 +139,8 @@
       "platforms": [
         "Android"
       ],
-      "icon": "/assets/tts/tts-icon.webp?v=2fd49b35172601af",
-      "logo": "/assets/tts/tts-logo.webp?v=2fd49b35172601af",
+      "icon": "/assets/tts/tts-icon.webp?v=d03849c9eab237e5",
+      "logo": "/assets/tts/tts-logo.webp?v=d03849c9eab237e5",
       "routes": {
         "home": "/{lang}/tts",
         "download": "/{lang}/app.html"
